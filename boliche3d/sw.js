@@ -1,6 +1,6 @@
 /* Service worker: guarda tudo no aparelho para funcionar offline. */
 const PREFIX = 'joguinho-boliche3d-';
-const CACHE = PREFIX + 'v28';
+const CACHE = PREFIX + 'v29';
 const FILES = [
   "./",
   "./index.html",
