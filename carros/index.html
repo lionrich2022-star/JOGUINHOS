@@ -429,5 +429,37 @@ if('serviceWorker' in navigator){
   window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
 </script>
+<!-- Ajuda: Como jogar -->
+<style>
+#ajudaBtn{position:fixed;left:8px;top:45%;z-index:9998;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(10,12,40,.85);color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);padding:0}
+#ajudaBox{position:fixed;inset:0;z-index:9999;background:rgba(5,6,15,.82);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#ajudaBox.on{display:flex}
+#ajudaCard{max-width:440px;width:100%;max-height:88vh;overflow:auto;background:#141634;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:20px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;text-align:left}
+#ajudaCard h2{margin:0 0 6px;font-size:20px}
+#ajudaCard h3{margin:14px 0 4px;font-size:14px;color:#ffd166;text-transform:uppercase;letter-spacing:.04em}
+#ajudaCard p{margin:0}
+#ajudaCard ul{margin:0;padding-left:20px}
+#ajudaCard li{margin:2px 0}
+#ajudaFechar{margin-top:16px;width:100%;padding:11px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff6ec7,#ffd166);color:#1a0b2e;font-weight:800;font-size:15px;cursor:pointer}
+</style>
+<button id="ajudaBtn" aria-label="Como jogar" title="Como jogar">❓</button>
+<div id="ajudaBox" role="dialog" aria-modal="true" aria-labelledby="ajudaTit"><div id="ajudaCard">
+<h2 id="ajudaTit">Como jogar: Corrida das Fases</h2>
+<p>Passar pelas 5 fases pegando moedas e sem bater nos carros. Você tem 3 vidas (❤️).</p>
+<h3>No computador</h3><ul><li>Setas ← → (ou A e D) trocam de pista.</li><li>P ou Espaço pausa.</li><li>Escolha a cor do seu carro antes de começar.</li></ul>
+<h3>No celular</h3><ul><li>Use os botões ◀ e ▶ para trocar de pista.</li><li>⏸ pausa a corrida.</li></ul>
+<h3>Dicas</h3><ul><li>Mude de pista com antecedência, antes do carro chegar perto.</li><li>As moedas são pontos a mais: pegue as que estiverem no caminho.</li></ul>
+<button id="ajudaFechar">Entendi</button>
+</div></div>
+<script>
+(function(){var b=document.getElementById('ajudaBtn'),bx=document.getElementById('ajudaBox');
+function abre(e){if(e){e.stopPropagation();}bx.classList.add('on');}
+function fecha(){bx.classList.remove('on');}
+b.addEventListener('click',abre);
+document.getElementById('ajudaFechar').addEventListener('click',fecha);
+bx.addEventListener('click',function(e){if(e.target===bx)fecha();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bx.classList.contains('on'))fecha();});
+})();
+</script>
 </body>
 </html>
