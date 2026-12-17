@@ -105,6 +105,12 @@ footer{color:var(--muted);font-size:.78rem;font-weight:600;text-align:center}
 .moeda.prata{background:radial-gradient(circle at 35% 30%,#fff,#a9b0bd 70%);color:#20242e}
 #carteira{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .acoes{display:flex;gap:8px}.acoes .big-btn{flex:2;font-size:1.05rem}.acoes .sec-btn{flex:1}
+.icon-btn.desl{opacity:.45;position:relative}.icon-btn.desl::after{content:"";position:absolute;left:7px;right:7px;top:50%;height:3px;border-radius:3px;background:var(--bad);transform:rotate(-45deg)}
+@media(max-width:430px){.hbtns{gap:5px}.icon-btn{width:38px;height:40px}h1{font-size:1.1rem}}@media(max-width:345px){.hbtns{gap:3px}.icon-btn{width:36px}h1{font-size:.98rem}}
+.ouvir-jogo{align-self:center;justify-self:center;border:2px solid var(--line);background:var(--panel);border-radius:99px;min-height:44px;padding:6px 18px;font-weight:800;font-size:.95rem;cursor:pointer;margin:0 auto}
+#cartaoEdge{border:2px solid var(--accent);background:var(--accent-soft);border-radius:18px;padding:12px 14px;display:grid;gap:6px;text-align:left}#cartaoEdge[hidden]{display:none}#cartaoEdge p{margin:0;font-weight:600;font-size:.94rem;line-height:1.4}#cartaoEdge div{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+#cartaoEdge a,#cartaoEdge button{min-height:42px;display:inline-flex;align-items:center;border-radius:99px;padding:0 18px;font-weight:800;font-size:.92rem;text-decoration:none;cursor:pointer;border:2px solid var(--line);background:var(--panel);color:var(--text);font-family:inherit}#cartaoEdge a{background:#6d28d9;border-color:#6d28d9;color:#fff}
+#recadoVoz{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10000;background:#14152e;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:10px 20px;font-weight:800;font-size:.95rem;width:max-content;max-width:90vw;text-align:center}#recadoVoz[hidden]{display:none}
 
 </style>
 </head>
@@ -114,6 +120,7 @@ footer{color:var(--muted);font-size:.78rem;font-weight:600;text-align:center}
   <div class="hbtns">
     <a class="icon-btn" href="../" aria-label="Todos os joguinhos" title="Todos os joguinhos">🏠</a>
     <button class="icon-btn" id="ajudaBtn" aria-label="Como jogar" title="Como jogar">❓</button>
+    <button class="icon-btn" id="narraBtn" aria-label="Narração com voz">🗣️</button>
     <button class="icon-btn" id="soundBtn" aria-label="Ligar ou desligar o som" title="Som">🔊</button>
     <button class="icon-btn" id="themeBtn" aria-label="Trocar tema" title="Trocar tema">☀️</button>
   </div>
@@ -270,12 +277,73 @@ var SLUG="mercadinho";
   }
   $("soundBtn").textContent = somLigado?"🔊":"🔇";
   $("soundBtn").addEventListener("click",function(){ somLigado=!somLigado; lsSet(SLUG+"-som",somLigado?"on":"off"); $("soundBtn").textContent=somLigado?"🔊":"🔇"; som("clique"); });
+  /* ---- narração com a voz do aparelho: de graça e sem arquivos de áudio ---- */
+  var SSN=window.speechSynthesis,temFala=!!(SSN&&window.SpeechSynthesisUtterance),narraLig=lsGet("joguinhos-narra")!=="off",filaN=0,falaAtual=null,narrAtiva=false,narrFim=null;
+  function vozesN(){ try{ return temFala?SSN.getVoices():[]; }catch(e){ return []; } }
+  /* as vozes "Natural" do Edge são as mais bonitas, mas precisam de internet */
+  function melhorVoz(re,so){ var v=vozesN().filter(function(x){ return re.test(x.lang)&&(!so||x.localService); }); if(navigator.onLine===false&&v.some(function(x){ return x.localService; })) v=v.filter(function(x){ return x.localService; });
+    function nota(x){ return (/natural/i.test(x.name)?8:0)+(/francisca|\bana\b/i.test(x.name)?2:0)+(/google/i.test(x.name)?3:0)+(/BR|US/i.test(x.lang)?20:0); } return v.sort(function(a,b){ return nota(b)-nota(a); })[0]||null; }
+  function reais(i,c){ i=+i;c=+c; var r=i?i+(i===1?" real":" reais"):"",t=c?c+(c===1?" centavo":" centavos"):""; return r&&t?r+" e "+t:r||t||"zero reais"; }
+  function paraFala(t){
+    return String(t).replace(/\+\s?\d+ pontos?/g,"").replace(/R\$\s?(\d+),(\d\d)/g,function(m,i,c){ return reais(i,c); }).replace(/_+/g," espaço ").replace(/(\d) ?[×x] ?(?=\d)/g,"$1 vezes ").replace(/(\d) ?÷ ?(?=\d)/g,"$1 dividido por ").replace(/(\d) ?− ?(?=\d)/g,"$1 menos ").replace(/(\d) ?\+ ?(?=\d)/g,"$1 mais ").replace(/ − /g," menos ").replace(/ = \?/g,"?").replace(/ = /g," é igual a ")
+      .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2190-\u21FF\u2300-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3]/g,"").replace(/\s+/g," ").trim();
+  }
+  function semVozPt(){ var v=vozesN(); return !temFala||(v.length>0&&!melhorVoz(/^pt/i)); }
+  function fimNarra(){ narrAtiva=false; falaAtual=null; var f=narrFim; narrFim=null; if(f) f(); }
+  function pararNarra(){ filaN++; if(temFala&&(SSN.speaking||SSN.pending)) SSN.cancel(); fimNarra(); }
+  /* partes: texto, ou lista de textos e {en:"palavra em inglês"}. opc.forca fala mesmo com a narração desligada */
+  function narra(partes,opc){
+    opc=opc||{}; if(!temFala) return; var ocupada=SSN.speaking||SSN.pending; pararNarra(); if((!narraLig&&!opc.forca)||semVozPt()) return;
+    var eu=filaN,ps=[].concat(partes).map(function(p){ return p.en?p:{pt:paraFala(p)}; }).filter(function(p){ return p.en?!!melhorVoz(/^en/i):!!p.pt; }),k=0; if(!ps.length) return;
+    narrAtiva=true; narrFim=opc.fim||null;
+    function prox(so){
+      if(eu!==filaN) return; if(k>=ps.length){ fimNarra(); return; }
+      var p=ps[k],u=new SpeechSynthesisUtterance(p.en||p.pt),v=melhorVoz(p.en?/^en/i:/^pt/i,so===true),comecou=false,acabou=false; falaAtual=u;
+      u.lang=p.en?"en-US":"pt-BR"; if(v) u.voice=v; u.rate=p.en?.75:1; if(p.en) u.pitch=1.15;
+      function segueN(){ if(acabou||eu!==filaN) return; acabou=true; k++; prox(); }
+      u.onstart=function(){ comecou=true; }; u.onend=segueN;
+      /* voz da internet falhou: tenta a voz guardada no aparelho */
+      u.onerror=function(){ if(acabou||eu!==filaN) return; if(!comecou&&so!==true&&melhorVoz(p.en?/^en/i:/^pt/i,true)){ acabou=true; prox(true); } else segueN(); };
+      SSN.speak(u);
+      /* nunca deixa o jogo esperando uma voz que não veio */
+      setTimeout(function(){ if(!comecou&&!SSN.speaking) segueN(); },3000); setTimeout(segueN,6000+u.text.length*140);
+    }
+    var espera=opc.espera||(ocupada?80:0); if(espera) setTimeout(prox,espera); else prox();
+  }
+  if(temFala) vozesN();
+  function recadoVoz(t){ var r=$("recadoVoz"); if(!r){ r=document.createElement("div"); r.id="recadoVoz"; r.setAttribute("role","status"); document.body.appendChild(r); } r.textContent=t; r.hidden=false; clearTimeout(r.t); r.t=setTimeout(function(){ r.hidden=true; },4200); }
+  function pintaNarra(){ var b=$("narraBtn"); b.classList.toggle("desl",!narraLig); b.setAttribute("aria-pressed",narraLig); if($("vozD")) $("vozD").classList.toggle("desl",!narraLig); b.title=narraLig?"Narração ligada":"Narração desligada"; }
+  (function(){
+    var b=$("narraBtn"); pintaNarra();
+    b.addEventListener("click",function(){ narraLig=!narraLig; lsSet("joguinhos-narra",narraLig?"on":"off"); pintaNarra(); if(!narraLig){ pararNarra(); recadoVoz("Narração desligada"); } else if(semVozPt()) recadoVoz("Este aparelho não tem voz em português."); else { recadoVoz("Narração ligada"); narra("Narração ligada!"); } if($("cartaoEdge")) $("cartaoEdge").hidden=!narraLig; });
+    /* botão para ouvir as instruções, para quem ainda não sabe ler */
+    var lead=document.querySelector("#inicio .lead"),o=document.createElement("button"); o.type="button"; o.className="ouvir-jogo"; o.id="ouvirJogo"; function texto(f){ o.textContent=f?"⏹️ Parar":"🗣️ Ouvir como se joga"; } texto(false);
+    if(temFala) lead.insertAdjacentElement("afterend",o);
+    o.addEventListener("click",function(){
+      if(narrAtiva){ pararNarra(); return; } if(semVozPt()){ recadoVoz("Este aparelho não tem voz em português."); return; }
+      var cel=window.matchMedia&&matchMedia("(pointer:coarse)").matches,ps=[lead.textContent]; Array.prototype.forEach.call(document.querySelectorAll("#ajudaCard h3"),function(h){ if(h.textContent===(cel?"No computador":"No celular")) return; if(h.textContent==="Dicas") ps.push("Dicas."); Array.prototype.forEach.call(h.nextElementSibling.children,function(l){ ps.push(l.textContent); }); });
+      texto(true); narra(ps,{forca:true,fim:function(){ texto(false); }});
+    });
+    /* no computador, o Microsoft Edge tem vozes mais naturais: sugere uma vez */
+    var ua=navigator.userAgent,comp=!/Android|iPhone|iPad|iPod|Mobile/i.test(ua)&&!(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+    if(comp&&!/Edg\//.test(ua)&&temFala&&lsGet("joguinhos-edge")!=="visto"){
+      var c=document.createElement("aside"); c.id="cartaoEdge"; c.setAttribute("aria-label","Dica de voz"); c.hidden=!narraLig;
+      var t=document.createElement("b"),p=document.createElement("p"),d=document.createElement("div"),f=document.createElement("button"); t.textContent="🗣️ Quer uma voz mais bonita?"; p.textContent="No computador, a narração fica mais natural no navegador Microsoft Edge."; f.type="button"; f.textContent="Agora não"; f.id="edgeFechar";
+      f.addEventListener("click",function(){ lsSet("joguinhos-edge","visto"); c.remove(); });
+      if(/Windows/.test(ua)&&/^http/.test(location.protocol)){ var a=document.createElement("a"); a.id="edgeAbrir"; a.href="microsoft-edge:"+location.href; a.textContent="Abrir no Edge"; a.addEventListener("click",pararNarra); d.appendChild(a); }
+      d.appendChild(f); c.appendChild(t); c.appendChild(p); c.appendChild(d); $("inicio").appendChild(c); o.insertAdjacentElement(temFala?"afterend":"beforebegin",c);
+    }
+    document.addEventListener("click",function(e){ if(e.target.id==="ajudaBtn"||e.target.id==="outro"||e.target.id==="sair") pararNarra(); },true);
+    window.addEventListener("pagehide",pararNarra); document.addEventListener("visibilitychange",function(){ if(document.hidden) pararNarra(); });
+  })();
+  /* lê o resultado final quando a musiquinha acaba */
+  function narraFim(){ pararNarra(); var eu=filaN; setTimeout(function(){ if(eu===filaN&&!$("fim").hidden) narra([$("fimTit").textContent,$("fimInfo").textContent.replace(/ × /," a ")]); },900); }
   /* peças repetidas dos jogos de 10 rodadas */
   function botoes(cx,lista,certa,quando){
     cx.textContent=""; lista.forEach(function(r,n){ var b=document.createElement("button"); b.className="resp"; b.dataset.r=r; b.textContent=r; b.addEventListener("click",function(){ quando(r); }); cx.appendChild(b); });
   }
   function marcaResp(cx,certa,r){ Array.prototype.forEach.call(cx.children,function(b){ b.disabled=true; b.classList.add(b.dataset.r===String(certa)?"certa":b.dataset.r===String(r)?"errada":"fora"); }); }
-  function saber(t,d){ var s=$("saber"),b=document.createElement("b"); b.textContent=t; s.textContent=""; s.appendChild(b); s.appendChild(document.createTextNode(d||"")); s.hidden=false; }
+  function saber(t,d,fala){ var s=$("saber"),b=document.createElement("b"); b.textContent=t; s.textContent=""; s.appendChild(b); s.appendChild(document.createTextNode(d||"")); s.hidden=false; if(fala!=="") narra(fala||[t,d||""],{espera:450}); }
   function segue(txt){ var p=$("proxima"); p.textContent=txt; p.hidden=false; p.focus({preventScroll:true}); p.scrollIntoView({block:"end",behavior:"smooth"}); }
   function final(ac,total,pontos,erros,RK){
     telas("fim"); var r=RK.submit(pontos,0),q=total?ac/total:0;
@@ -284,7 +352,7 @@ var SLUG="mercadinho";
     $("fimInfo").textContent="Acertou "+ac+" de "+total+" e fez "+pontos+" pontos."; $("fimRank").textContent=RK.line(r);
     $("revisar").hidden=!erros.length; $("revLista").textContent="";
     erros.slice(0,10).forEach(function(e){ var l=document.createElement("li"),s=document.createElement("strong"); l.textContent=e[0]+" "; s.textContent=e[1]; l.appendChild(s); $("revLista").appendChild(l); });
-    if(q>=.4) som("vitoria");
+    if(q>=.4) som("vitoria"); narraFim();
   }
   function ligaBotoes(comecar){ $("comecar").addEventListener("click",comecar); $("denovo").addEventListener("click",comecar); $("outro").addEventListener("click",function(){ telas("inicio"); }); }
 
@@ -313,6 +381,7 @@ function mostra(){
   var c=$("carteira"); c.textContent=""; DIN[nivel].forEach(function(v){ c.appendChild(peca(v,function(){ if(!aberto||bandeja.length>=24) return; som("clique"); bandeja.push(v); pinta(); },"Colocar")); });
   $("num").textContent=(i+1)+"/"+TOTAL; $("pts").textContent=pontos; $("seg").textContent=seguidas;
   $("carteira").hidden=$("acoes").hidden=false; $("saber").hidden=$("proxima").hidden=true; pinta(); window.scrollTo(0,0);
+  narra(itens.map(function(x){ return x[1]+", "+rs(x[2])+"."; }).concat(n>1&&(nivel===1||modo==="troco")?["Total, "+rs(conta)+"."]:[],pago?["O cliente pagou com "+rs(pago)+"."]:[],[$("enun").textContent]).join(" "));
 }
 function linha(cx,e,n,p){ var d=document.createElement("div"),a=document.createElement("i"),s=document.createElement("span"),b=document.createElement("b"); a.textContent=e;s.textContent=n;b.textContent=p; d.appendChild(a);d.appendChild(s);d.appendChild(b);cx.appendChild(d); return d; }
 function pinta(){
@@ -382,7 +451,7 @@ if('serviceWorker' in navigator){
 <p>Montar o valor certinho com as notas e moedas.</p>
 <h3>No computador</h3><ul><li>Clique no dinheiro para colocar na bandeja.</li><li>Clique no dinheiro da bandeja para tirar.</li><li>Clique em Pronto! quando o valor estiver certo.</li></ul>
 <h3>No celular</h3><ul><li>Toque no dinheiro para colocar na bandeja.</li><li>Toque no dinheiro da bandeja para tirar.</li><li>Toque em Pronto! quando o valor estiver certo.</li></ul>
-<h3>Dicas</h3><ul><li>Comece pelas notas maiores.</li><li>O troco é o que o cliente pagou menos o valor da compra.</li><li>Você tem duas chances em cada compra.</li></ul>
+<h3>Dicas</h3><ul><li>Comece pelas notas maiores.</li><li>O troco é o que o cliente pagou menos o valor da compra.</li><li>Você tem duas chances em cada compra.</li><li>O botão 🗣️ liga e desliga a narração.</li></ul>
 <button id="ajudaFechar">Entendi</button>
 </div></div>
 <script>

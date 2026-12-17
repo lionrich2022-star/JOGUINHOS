@@ -1,6 +1,6 @@
 /* Service worker: guarda tudo no aparelho para funcionar offline. */
 const PREFIX = 'joguinhos-hub-';
-const CACHE = PREFIX + 'v31';
+const CACHE = PREFIX + 'v32';
 const FILES = [
   "./",
   "./index.html",
