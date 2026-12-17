@@ -10,6 +10,7 @@ O QUE TEM NESTA PASTA
 - cacapalavras/ ....... Caça-Palavras (6 temas e 3 tamanhos)
 - ingles2/ ............ Inglês com a Clarinha 2 (ouvir em inglês e tocar na figura)
 - duelo/ .............. Quiz em Dupla (dois jogadores, um contra o outro)
+- gincana/ ............ Gincana ao Vivo (quiz ao vivo no telão, cada um responde pelo celular)
 - quiz/ .............. Quiz do Saber (120 perguntas de 8 assuntos)
 - foguete/ ........... Foguete da Tabuada (contas)
 - palavra/ ........... Palavra Secreta (descobrir palavras pela dica)
@@ -57,7 +58,7 @@ site com endereço https. Qualquer hospedagem de site simples serve:
       npx vercel --prod
 - GitHub Pages: suba a pasta num repositório e ligue o Pages.
 
-Depois é só abrir o link. A página inicial mostra os 37 jogos.
+Depois é só abrir o link. A página inicial mostra os 38 jogos.
 
 
 2) INSTALAR NO CELULAR

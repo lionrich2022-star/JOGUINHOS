@@ -1,6 +1,6 @@
 /* Service worker: guarda tudo no aparelho para funcionar offline. */
 const PREFIX = 'joguinhos-hub-';
-const CACHE = PREFIX + 'v34';
+const CACHE = PREFIX + 'v35';
 const FILES = [
   "./",
   "./index.html",
@@ -114,6 +114,20 @@ const FILES = [
   "./duelo/fonts/nunito-latin-600-normal.woff2",
   "./duelo/fonts/nunito-latin-700-normal.woff2",
   "./duelo/fonts/nunito-latin-800-normal.woff2",
+  "./gincana/",
+  "./gincana/index.html",
+  "./gincana/fonts.css",
+  "./gincana/manifest.webmanifest",
+  "./gincana/icons/icon-192.png",
+  "./gincana/icons/icon-512.png",
+  "./gincana/icons/apple-touch-icon.png",
+  "./gincana/icons/icon.svg",
+  "./gincana/fonts/baloo-2-latin-600-normal.woff2",
+  "./gincana/fonts/baloo-2-latin-700-normal.woff2",
+  "./gincana/fonts/baloo-2-latin-800-normal.woff2",
+  "./gincana/fonts/nunito-latin-600-normal.woff2",
+  "./gincana/fonts/nunito-latin-700-normal.woff2",
+  "./gincana/fonts/nunito-latin-800-normal.woff2",
   "./quiz/",
   "./quiz/index.html",
   "./quiz/fonts.css",
