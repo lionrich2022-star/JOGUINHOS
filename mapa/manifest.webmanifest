@@ -1,7 +1,7 @@
 {
-  "id": "./",
+  "id": "/mapa/",
   "name": "Mapa do Brasil",
-  "short_name": "Mapa",
+  "short_name": "Mapa Brasil",
   "description": "Conheça os estados, as siglas e as capitais do Brasil.",
   "start_url": "./",
   "scope": "./",

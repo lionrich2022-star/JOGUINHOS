@@ -1,7 +1,7 @@
 {
-  "id": "./",
+  "id": "/duelo/",
   "name": "Quiz em Dupla",
-  "short_name": "Dupla",
+  "short_name": "Quiz Dupla",
   "description": "Dois jogadores no mesmo celular: quem acerta primeiro ganha.",
   "start_url": "./",
   "scope": "./",

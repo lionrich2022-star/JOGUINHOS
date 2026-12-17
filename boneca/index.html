@@ -115,7 +115,7 @@ footer{margin-top:auto;padding-top:6px;color:var(--muted);font-size:.72rem;font-
 <meta name="theme-color" content="#1a1020">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Vista a Boneca">
+<meta name="apple-mobile-web-app-title" content="Boneca">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <style>
@@ -686,24 +686,47 @@ footer{margin-top:auto;padding-top:6px;color:var(--muted);font-size:.72rem;font-
   RK.init(); renderTabs(); renderPanel(); renderDoll();
 })();
 </script>
+<!-- Instalar como aplicativo -->
+<style>
+#installWrap button{display:inline-block;margin-top:8px;background:#6d28d9;color:#fff;border:none;border-radius:99px;min-height:44px;padding:8px 20px;font-weight:800;font-size:.95rem;text-decoration:none;cursor:pointer}
+#instBox{position:fixed;inset:0;z-index:10001;background:rgba(5,6,15,.82);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}#instBox.on{display:flex}
+#instCard{max-width:400px;width:100%;max-height:90vh;overflow:auto;box-sizing:border-box;background:#141634;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px 20px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;text-align:center}
+#instCard img{width:88px;height:88px;border-radius:20px;display:block;margin:0 auto 10px}#instCard h2{margin:0 0 6px;font-size:21px;line-height:1.25;color:#fff}#instCard p{margin:0;color:#fff}
+#instCard ol{margin:12px 0 0;padding-left:24px;text-align:left}#instCard li{margin:6px 0}
+#instCard button{display:block;width:100%;min-height:50px;margin-top:12px;border:0;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}#instJa{background:linear-gradient(135deg,#ff6ec7,#ffd166);color:#1a0b2e}#instNao{background:#2a2d5c;color:#fff}#instCard [hidden]{display:none}
+</style>
+<div id="instBox" role="dialog" aria-modal="true" aria-labelledby="instTit"><div id="instCard"><img src="icons/icon-192.png" alt="" width="88" height="88"><h2 id="instTit">Instalar Vista a Boneca</h2><p id="instTxt"></p><ol id="instPassos" hidden></ol><button id="instJa" type="button" hidden>📲 Instalar agora</button><button id="instNao" type="button">Agora não</button></div></div>
 <script>
 (function(){
-  var wrap=document.getElementById('installWrap'), btn=document.getElementById('installBtn');
+  var $=function(i){ return document.getElementById(i); },wrap=$('installWrap'),btn=$('installBtn'),box=$('instBox'),ua=navigator.userAgent,HUB=false,deferred=null,feito=false,espera=false;
   if(!wrap||!btn) return;
-  var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone;
-  if(standalone) return;
-  var deferred=null;
-  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; wrap.hidden=false; });
-  btn.addEventListener('click',function(){
-    if(!deferred) return;
-    deferred.prompt();
-    deferred.userChoice.then(function(){ deferred=null; wrap.hidden=true; });
-  });
-  window.addEventListener('appinstalled',function(){ wrap.hidden=true; });
-  if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
-    btn.textContent='📲 No iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início';
-    btn.disabled=true; wrap.hidden=false;
+  if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone){ document.documentElement.classList.add('instalado'); return; }
+  var ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);
+  function passos(){
+    if(/Claude\//.test(ua)||/FBAN|FBAV|Instagram|WhatsApp|; wv\)/i.test(ua)) return ['Este navegador não instala aplicativos.',[ios?'Abra este endereço no Safari.':'Abra este endereço no Chrome ou no Edge.','Toque em Instalar outra vez.']];
+    if(ios) return ['No iPhone e no iPad é assim:',['Toque no botão Compartilhar (o quadrado com a seta para cima).','Escolha Adicionar à Tela de Início.','Toque em Adicionar.']];
+    if(android) return ['Pelo menu do navegador:',['Toque nos três pontinhos ⋮, no canto da tela.','Escolha Instalar aplicativo ou Adicionar à tela inicial.','Se aparecer Abrir, ele já está instalado.']];
+    if(/Firefox\//.test(ua)) return ['O Firefox não instala este aplicativo.',['Abra este endereço no Microsoft Edge ou no Chrome.','Clique em Instalar outra vez.']];
+    if(/Macintosh/.test(ua)&&/Safari\//.test(ua)&&!/Chrome|Edg/.test(ua)) return ['No Safari do Mac é assim:',['Abra o menu Arquivo.','Escolha Adicionar ao Dock.']];
+    return ['Pelo navegador:',['Clique no ícone de instalar, no fim da barra de endereço.','Confirme em Instalar.','Se aparecer Abrir no aplicativo, ele já está instalado.']];
   }
+  function pinta(){
+    var t=$('instTxt'),l=$('instPassos'),j=$('instJa'); j.hidden=true; l.hidden=true; l.textContent='';
+    if(feito){ $('instTit').textContent='Pronto!'; t.textContent='Vista a Boneca já está no seu aparelho. Procure o ícone junto com os seus aplicativos.'; $('instNao').textContent='Fechar'; return; }
+    if(deferred){ t.textContent=HUB?'Fica com todos os jogos num aplicativo só. Quer também um ícone para cada jogo? Instale os jogos separados primeiro.':'O jogo vira um aplicativo, com ícone próprio, e funciona sem internet.'; j.hidden=false; return; }
+    if(espera){ t.textContent='Preparando...'; return; }
+    var p=passos(); t.textContent=p[0]; if(!HUB&&!ios&&/menu|navegador:/.test(p[0])) p[1].push('Se você já tem o aplicativo Joguinhos, este jogo já está dentro dele.'); p[1].forEach(function(x){ var i=document.createElement('li'); i.textContent=x; l.appendChild(i); }); l.hidden=false;
+  }
+  function abre(){ if(!deferred&&!feito&&!ios){ espera=true; setTimeout(function(){ espera=false; pinta(); },2500); } pinta(); box.classList.add('on'); $('instNao').focus(); }
+  function fecha(){ box.classList.remove('on'); if(location.hash==='#instalar') history.replaceState(null,'',location.pathname+location.search); }
+  btn.textContent=HUB?'📲 Instalar no aparelho':'📲 Instalar este jogo'; wrap.hidden=false;
+  btn.addEventListener('click',abre); $('instNao').addEventListener('click',fecha); box.addEventListener('click',function(e){ if(e.target===box) fecha(); });
+  document.addEventListener('keydown',function(e){ if(box.classList.contains('on')){ e.stopPropagation(); if(e.key==='Escape') fecha(); } },true);
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; feito=false; pinta(); });
+  $('instJa').addEventListener('click',function(){ var d=deferred; if(!d) return; deferred=null; d.prompt(); d.userChoice.then(function(r){ if(r.outcome==='accepted'){ feito=true; pinta(); } else fecha(); }); });
+  window.addEventListener('appinstalled',function(){ feito=true; wrap.hidden=true; pinta(); });
+  if(location.hash==='#instalar') abre();
+  window.addEventListener('hashchange',function(){ if(location.hash==='#instalar') abre(); });
 })();
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });

@@ -1,7 +1,7 @@
 {
-  "id": "./",
+  "id": "/relogio/",
   "name": "Que Horas São?",
-  "short_name": "Horas",
+  "short_name": "Que Horas?",
   "description": "Aprenda a ler e a montar as horas no relógio de ponteiros.",
   "start_url": "./",
   "scope": "./",

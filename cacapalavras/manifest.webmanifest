@@ -1,7 +1,7 @@
 {
-  "id": "./",
+  "id": "/cacapalavras/",
   "name": "Caça-Palavras",
-  "short_name": "Caça",
+  "short_name": "Caça-Palavras",
   "description": "Ache as palavras escondidas. São 6 temas e 3 tamanhos.",
   "start_url": "./",
   "scope": "./",
