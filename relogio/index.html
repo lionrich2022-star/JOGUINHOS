@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Que Horas São?</title>
+<meta name="description" content="Aprenda a ler e a montar as horas no relógio de ponteiros.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1026">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Horas">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{
+  --rkw:520px;
+  --bg:#f1f3fb;--panel:#fff;--line:#d8ddf0;--text:#1d2342;--muted:#5b6388;--accent:#7c3aed;--accent-soft:#ede9fe;
+  --good:#15803d;--good-soft:#dcfce7;--bad:#dc2626;--bad-soft:#fee2e2;--shadow:0 10px 30px rgba(29,35,66,.12);
+  --font-display:"Baloo 2","Nunito",system-ui,sans-serif;--font-body:"Nunito",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1026;--panel:#1a1c3f;--line:#2b2f63;--text:#edf0ff;--muted:#9aa3d0;--accent:#a78bfa;--accent-soft:#2a2355;
+  --good:#4ade80;--good-soft:#123a2a;--bad:#f87171;--bad-soft:#45192a;--shadow:0 10px 30px rgba(0,0,0,.45);color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);display:flex;flex-direction:column;align-items:center;
+  min-height:100dvh;padding:14px 14px 16px;gap:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+header{width:min(100%,520px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-family:var(--font-display);font-size:clamp(1.15rem,5vw,1.6rem);line-height:1.15;text-wrap:balance;
+  background:linear-gradient(90deg,#a78bfa,#f472b6,#fbbf24,#4ade80);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+:root:not([data-theme="dark"]) h1{background-image:linear-gradient(90deg,#6d28d9,#be185d,#b45309)}
+.hbtns{display:flex;gap:8px}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);font-size:1.1rem;line-height:1;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{width:min(100%,520px);display:flex;flex-direction:column;gap:12px;flex:1}
+.tela{display:flex;flex-direction:column;gap:12px}
+.lead{font-weight:700;color:var(--muted);text-align:center;text-wrap:balance}
+.rot{font-weight:800;font-size:.95rem}
+.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.op{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-weight:800;font-size:.86rem;cursor:pointer;padding:8px 4px;line-height:1.2;box-shadow:var(--shadow)}
+.op b{display:block;font-size:1.45rem;line-height:1.25;font-weight:400}
+.op.on{border-color:var(--accent);background:var(--accent-soft)}
+.seg{display:flex;gap:8px}.seg .op{flex:1}
+.big-btn{border:none;cursor:pointer;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.15rem;min-height:52px;padding:10px 26px;border-radius:999px;box-shadow:0 8px 20px rgba(124,58,237,.35);transition:transform .12s}
+.big-btn:active,.op:active{transform:scale(.97)}
+.sec-btn{border:2px solid var(--line);background:var(--panel);border-radius:999px;min-height:46px;padding:8px 18px;font-weight:800;cursor:pointer}
+.placar{display:flex;gap:8px}
+.chip{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px 8px;display:flex;flex-direction:column;align-items:center}
+.chip span{font-size:.72rem;font-weight:700;color:var(--muted)}
+.chip b{font-family:var(--font-display);font-size:1.15rem;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
+.nm-row{display:flex;gap:8px;align-items:center;justify-content:center}
+.nm-label{font-size:.9rem;font-weight:800;color:var(--muted)}
+.nm-input{flex:1;max-width:260px;font:inherit;font-weight:800;font-size:1rem;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--text)}
+.rk-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.rk-title{font-family:var(--font-display);font-weight:800;font-size:1.05rem}
+.rk-row{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;padding:4px 8px;border-radius:10px}
+.rk-row.me{background:var(--accent-soft)}
+.rk-pos{width:2rem;text-align:center;flex:none}.rk-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-score{color:var(--accent);font-variant-numeric:tabular-nums;flex:none}
+.rk-empty{color:var(--muted);font-weight:700;font-size:.88rem}
+.rk-line{font-weight:800;color:var(--accent);text-align:center;text-wrap:balance}
+.fim{text-align:center;align-items:stretch}
+.fim .emoji{font-size:3.2rem;line-height:1.1}
+.fim .grande{font-family:var(--font-display);font-weight:800;font-size:1.7rem;line-height:1.15}
+.revisar{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left}
+.revisar h2{font-family:var(--font-display);font-size:1.05rem}
+.revisar li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-weight:600;font-size:.94rem;line-height:1.4}
+.revisar li:first-child{border-top:0}.revisar strong{color:var(--good)}
+footer{color:var(--muted);font-size:.78rem;font-weight:600;text-align:center}
+#installWrap button{background:none;border:none;color:var(--accent);font-weight:800;cursor:pointer;text-decoration:underline;padding:0}
+#installWrap button:disabled{cursor:default;text-decoration:none;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.cartao{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 16px 18px;box-shadow:var(--shadow)}
+.cartao-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.selo{font-weight:800;font-size:.86rem;color:var(--accent)}
+.ouvir{border:2px solid var(--line);background:transparent;border-radius:99px;min-height:40px;padding:4px 14px;font-weight:800;font-size:.86rem;cursor:pointer}
+#pergunta{font-family:var(--font-display);font-weight:700;font-size:clamp(1.2rem,5.4vw,1.5rem);line-height:1.28;text-wrap:balance}
+#opcoes{display:grid;gap:9px}
+.resp{display:flex;align-items:center;gap:12px;text-align:left;min-height:54px;padding:8px 14px;border-radius:16px;border:2px solid var(--line);background:var(--panel);font-weight:800;font-size:1.02rem;line-height:1.25;cursor:pointer}
+.resp i{font-style:normal;flex:none;width:32px;height:32px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--font-display)}
+.resp:disabled{cursor:default}.resp.fora{opacity:.28}
+.resp.certa{border-color:var(--good);background:var(--good-soft)}.resp.certa i{background:var(--good);color:var(--panel)}
+.resp.errada{border-color:var(--bad);background:var(--bad-soft)}.resp.errada i{background:var(--bad);color:var(--panel)}
+.ajudas{display:flex;gap:8px}.ajudas button{flex:1;font-size:.9rem}.ajudas button:disabled{opacity:.4;cursor:default}
+#saber{border-radius:16px;padding:12px 16px;background:var(--accent-soft);font-weight:700;line-height:1.4}
+#saber b{display:block;font-family:var(--font-display);font-size:1.15rem}
+
+.resp{width:100%}.duas{display:grid;grid-template-columns:1fr 1fr;gap:9px}.duas .resp{justify-content:center;text-align:center}
+#enun{font-family:var(--font-display);font-weight:700;font-size:clamp(1.15rem,5.2vw,1.45rem);line-height:1.25;text-align:center;text-wrap:balance}
+#relogio{display:block;width:min(100%,290px);height:auto;max-height:40dvh;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.mostra{fill:var(--panel);stroke:var(--accent)}.nr{font-family:var(--font-display);font-weight:800;font-size:17px;fill:var(--text);text-anchor:middle}
+.tr{stroke:var(--muted)}.ph{stroke:#ec4899}.pm{stroke:#3b82f6}.ph,.pm{stroke-linecap:round}
+.leg{display:flex;justify-content:center;gap:16px;font-weight:800;font-size:.86rem}.leg i{display:inline-block;width:20px;height:7px;border-radius:9px;margin-right:6px;vertical-align:2px}
+.mexe{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mexe div{display:flex;align-items:center;justify-content:space-between;gap:4px;border:2px solid var(--line);border-radius:16px;padding:6px;background:var(--panel);font-weight:800;font-size:.9rem}
+.mexe button{width:46px;height:46px;border-radius:12px;border:none;background:var(--accent-soft);font-size:1.4rem;font-weight:800;cursor:pointer}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>Que Horas São?</h1>
+  <div class="hbtns">
+    <a class="icon-btn" href="../" aria-label="Todos os joguinhos" title="Todos os joguinhos">🏠</a>
+    <button class="icon-btn" id="ajudaBtn" aria-label="Como jogar" title="Como jogar">❓</button>
+    <button class="icon-btn" id="soundBtn" aria-label="Ligar ou desligar o som" title="Som">🔊</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Trocar tema" title="Trocar tema">☀️</button>
+  </div>
+</header>
+<main>
+<section class="tela" id="inicio">
+  <p class="lead">Aprenda a ler o relógio de ponteiros!</p>
+  <div class="rot" id="rotModo">O que você quer fazer?</div>
+  <div class="seg" id="modos" role="group" aria-labelledby="rotModo"><button class="op on" data-v="ler"><b>👀</b>Ler as horas</button><button class="op" data-v="montar"><b>👆</b>Montar as horas</button></div>
+  <div class="rot" id="rotNiv">Nível</div>
+  <div class="seg" id="niveis" role="group" aria-labelledby="rotNiv"><button class="op on" data-v="1">Horas e meias</button><button class="op" data-v="2">De 15 em 15</button><button class="op" data-v="3">De 5 em 5</button></div>
+  <div class="nm-row"><label class="nm-label" for="nome">Jogador:</label><input class="nm-input" id="nome" maxlength="12" placeholder="Seu nome" autocomplete="off"></div>
+  <button class="big-btn" id="comecar">Começar</button>
+  <section class="rk-card" aria-label="Ranking"><div class="rk-title">🏆 Ranking</div><div id="rkList"></div></section>
+</section><section class="tela" id="jogo" hidden>
+<div class="placar"><div class="chip"><span>Pergunta</span><b id="num">1/10</b></div><div class="chip"><span>Pontos</span><b id="pts">0</b></div><div class="chip"><span>Seguidas</span><b id="seg">0</b></div></div>
+  <div id="enun" aria-live="polite"></div>
+  <svg id="relogio" viewBox="0 0 200 200" role="img" aria-label="Relógio de ponteiros"></svg>
+  <div class="leg"><span><i style="background:#ec4899"></i>Pequeno: horas</span><span><i style="background:#3b82f6"></i>Grande: minutos</span></div>
+  <div id="opcoes" class="duas"></div>
+  <div class="mexe" id="mexe"><div role="group" aria-label="Horas"><button data-h="-1" aria-label="Voltar uma hora">−</button>Horas<button data-h="1" aria-label="Avançar uma hora">+</button></div><div role="group" aria-label="Minutos"><button data-m="-1" aria-label="Voltar minutos">−</button>Minutos<button data-m="1" aria-label="Avançar minutos">+</button></div></div>
+  <button class="big-btn" id="pronto">Pronto!</button>
+  <div id="saber" role="status" hidden></div>
+  <button class="big-btn" id="proxima" hidden>Próxima</button>
+</section>
+<section class="tela fim" id="fim" hidden>
+  <div class="emoji" id="fimEmoji"></div><div class="grande" id="fimTit"></div>
+  <p class="lead" id="fimInfo"></p><div class="rk-line" id="fimRank"></div>
+  <button class="big-btn" id="denovo">Jogar de novo</button>
+  <button class="sec-btn" id="outro">Voltar ao começo</button>
+  <div class="revisar" id="revisar" hidden><h2>Para aprender</h2><ul id="revLista"></ul></div>
+</section>
+
+</main>
+<footer>Criado por Wesley de Jesus<span id="installWrap" hidden> · <button id="installBtn" type="button">📲 Instalar no aparelho</button></span></footer>
+<script>
+(function(){
+"use strict";
+var SLUG="relogio";
+  /* ===== Jogador e ranking (fica salvo neste aparelho) ===== */
+  var NAME_KEY = "joguinhos-jogador";
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function cleanName(n){ return String(n==null?"":n).replace(/\s+/g," ").trim().slice(0,12); }
+
+  function makeRanking(cfg){
+    var key = cfg.key, low = !!cfg.low;
+    function storeKey(){ return "joguinhos-rank-"+key; }
+    function readList(){
+      try{ var a = JSON.parse(lsGet(storeKey())||"[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+    }
+    function cmp(x,y){
+      return low ? (x.s-y.s)||((x.t||0)-(y.t||0)) : (y.s-x.s)||((x.d||0)-(y.d||0));
+    }
+    function nameNow(){ return cleanName(lsGet(NAME_KEY)) || "Jogador"; }
+    function rowsAll(){ return cfg.rows ? cfg.rows() : readList().sort(cmp); }
+    function render(){
+      var box = document.getElementById("rkList"); if(!box) return;
+      var rows = rowsAll().slice(0,5), me = nameNow().toLowerCase();
+      box.textContent = "";
+      if(!rows.length){
+        var e = document.createElement("div"); e.className = "rk-empty";
+        e.textContent = "Ninguém no ranking ainda. Seja o primeiro!"; box.appendChild(e); return;
+      }
+      var medals = ["🥇","🥈","🥉"];
+      rows.forEach(function(r,i){
+        var d = document.createElement("div");
+        d.className = "rk-row" + (String(r.n).toLowerCase()===me ? " me" : "");
+        var a = document.createElement("span"); a.className = "rk-pos"; a.textContent = medals[i] || (i+1)+"º";
+        var b = document.createElement("span"); b.className = "rk-name"; b.textContent = r.n;
+        var c = document.createElement("span"); c.className = "rk-score"; c.textContent = cfg.fmt ? cfg.fmt(r) : r.s;
+        d.appendChild(a); d.appendChild(b); d.appendChild(c); box.appendChild(d);
+      });
+    }
+    // registra a pontuação (guarda só a melhor de cada jogador) e devolve a posição
+    function submit(score, extra){
+      if(!(score>0)) return null;
+      var name = nameNow(), id = name.toLowerCase(), a = readList(), found = -1;
+      for(var i=0;i<a.length;i++){ if(String(a[i].n).toLowerCase()===id){ found = i; break; } }
+      var entry = {n:name, s:score, t:extra||0, d:Date.now()};
+      if(found>=0){ if(cmp(entry,a[found])<0) a[found] = entry; } else { a.push(entry); }
+      a.sort(cmp); a = a.slice(0,50);
+      lsSet(storeKey(), JSON.stringify(a));
+      var rows = rowsAll(), pos = 0;
+      for(var j=0;j<rows.length;j++){ if(String(rows[j].n).toLowerCase()===id){ pos = j+1; break; } }
+      render();
+      return {name:name, pos:pos};
+    }
+    function line(res){
+      if(!res || !res.pos) return "";
+      return res.pos===1 ? "🥇 "+res.name+" está em 1º lugar no ranking!" : "🏅 "+res.name+" está em "+res.pos+"º lugar no ranking";
+    }
+    function init(){
+      var inputs = document.querySelectorAll(".nm-input"), saved = cleanName(lsGet(NAME_KEY));
+      Array.prototype.forEach.call(inputs,function(inp){
+        inp.value = saved;
+        inp.addEventListener("input",function(){
+          lsSet(NAME_KEY, cleanName(inp.value));
+          Array.prototype.forEach.call(inputs,function(o){ if(o!==inp) o.value = inp.value; });
+          render();
+        });
+      });
+      render();
+    }
+    return {init:init, render:render, submit:submit, line:line, name:nameNow,
+            setKey:function(k){ key = k; render(); }};
+  }
+
+
+  function $(id){ return document.getElementById(id); }
+  function norm(t){ return String(t).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+  function sorteia(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function inteiro(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+  function telas(nome){ ["inicio","jogo","fim"].forEach(function(t){ $(t).hidden = t!==nome; }); window.scrollTo(0,0); }
+  function escolha(caixa,quando){
+    var bs=caixa.querySelectorAll("button");
+    Array.prototype.forEach.call(bs,function(b){
+      b.setAttribute("aria-pressed",b.classList.contains("on"));
+      b.addEventListener("click",function(){
+        Array.prototype.forEach.call(bs,function(o){ o.classList.toggle("on",o===b); o.setAttribute("aria-pressed",o===b); });
+        som("clique"); quando(b.dataset.v);
+      });
+    });
+  }
+  /* tema claro/escuro */
+  (function(){
+    var t=lsGet(SLUG+"-theme")||lsGet("hub-theme"); if(t==="light"||t==="dark") document.documentElement.setAttribute("data-theme",t);
+    function sinc(){ $("themeBtn").textContent = document.documentElement.getAttribute("data-theme")==="dark" ? "☀️" : "🌙"; }
+    sinc();
+    $("themeBtn").addEventListener("click",function(){
+      var n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+      document.documentElement.setAttribute("data-theme",n); lsSet(SLUG+"-theme",n); sinc();
+    });
+  })();
+  /* sons gerados no navegador */
+  var somLigado = lsGet(SLUG+"-som")!=="off", ctxA=null;
+  function nota(f,ini,dur,tipo,vol,ate){
+    var o=ctxA.createOscillator(),g=ctxA.createGain(),t=ctxA.currentTime+ini;
+    o.type=tipo||"sine"; o.frequency.setValueAtTime(f,t); if(ate) o.frequency.exponentialRampToValueAtTime(ate,t+dur);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||.15,t+.015); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(ctxA.destination); o.start(t); o.stop(t+dur+.02);
+  }
+  function som(q){
+    if(!somLigado) return;
+    try{
+      if(!ctxA){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return; ctxA=new C(); }
+      if(ctxA.state==="suspended") ctxA.resume();
+      if(q==="clique") nota(520,0,.07,"triangle",.08);
+      if(q==="certo"){ nota(660,0,.12,"triangle",.16); nota(880,.1,.2,"triangle",.16); }
+      if(q==="errado") nota(240,0,.28,"triangle",.14,130);
+      if(q==="estouro"){ nota(900,0,.07,"square",.07,180); nota(220,.05,.2,"triangle",.1,120); }
+      if(q==="tique") nota(1000,0,.04,"sine",.06);
+      if(q==="vitoria") [523,659,784,1047].forEach(function(f,i){ nota(f,i*.12,.25,"triangle",.15); });
+    }catch(e){}
+  }
+  $("soundBtn").textContent = somLigado?"🔊":"🔇";
+  $("soundBtn").addEventListener("click",function(){ somLigado=!somLigado; lsSet(SLUG+"-som",somLigado?"on":"off"); $("soundBtn").textContent=somLigado?"🔊":"🔇"; som("clique"); });
+  /* peças repetidas dos jogos de 10 rodadas */
+  function botoes(cx,lista,certa,quando){
+    cx.textContent=""; lista.forEach(function(r,n){ var b=document.createElement("button"); b.className="resp"; b.dataset.r=r; b.textContent=r; b.addEventListener("click",function(){ quando(r); }); cx.appendChild(b); });
+  }
+  function marcaResp(cx,certa,r){ Array.prototype.forEach.call(cx.children,function(b){ b.disabled=true; b.classList.add(b.dataset.r===String(certa)?"certa":b.dataset.r===String(r)?"errada":"fora"); }); }
+  function saber(t,d){ var s=$("saber"),b=document.createElement("b"); b.textContent=t; s.textContent=""; s.appendChild(b); s.appendChild(document.createTextNode(d||"")); s.hidden=false; }
+  function segue(txt){ var p=$("proxima"); p.textContent=txt; p.hidden=false; p.focus({preventScroll:true}); p.scrollIntoView({block:"end",behavior:"smooth"}); }
+  function final(ac,total,pontos,erros,RK){
+    telas("fim"); var r=RK.submit(pontos,0),q=total?ac/total:0;
+    $("fimEmoji").textContent=q===1?"🏆":q>=.7?"🌟":q>=.4?"👏":"💪";
+    $("fimTit").textContent=q===1?"Perfeito! Acertou tudo!":q>=.7?"Você mandou muito bem!":q>=.4?"Boa! Dá para subir mais!":"Continue tentando, você aprende rápido!";
+    $("fimInfo").textContent="Acertou "+ac+" de "+total+" e fez "+pontos+" pontos."; $("fimRank").textContent=RK.line(r);
+    $("revisar").hidden=!erros.length; $("revLista").textContent="";
+    erros.slice(0,10).forEach(function(e){ var l=document.createElement("li"),s=document.createElement("strong"); l.textContent=e[0]+" "; s.textContent=e[1]; l.appendChild(s); $("revLista").appendChild(l); });
+    if(q>=.4) som("vitoria");
+  }
+  function ligaBotoes(comecar){ $("comecar").addEventListener("click",comecar); $("denovo").addEventListener("click",comecar); $("outro").addEventListener("click",function(){ telas("inicio"); }); }
+
+var HORAS=["","uma","duas","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze"],MIN={5:"cinco",10:"dez",15:"quinze",20:"vinte",25:"vinte e cinco",30:"meia",35:"trinta e cinco",40:"quarenta",45:"quarenta e cinco",50:"cinquenta",55:"cinquenta e cinco"};
+var RK=makeRanking({key:"relogio",fmt:function(r){ return r.s+" pontos"; }}),modo="ler",nivel=1,i,pontos,seguidas,acertos,erros,alvo,ant="",H=12,M=0,aberto=false,passo=30;
+escolha($("modos"),function(v){ modo=v; }); escolha($("niveis"),function(v){ nivel=+v; });
+function dig(h,m){ return h+":"+("0"+m).slice(-2); }
+function fala(h,m){
+  var t=HORAS[h]+(m===0?(h===1?" hora":" horas")+" em ponto":" e "+MIN[m]);
+  if(m>30){ var p=h%12+1; t+=", ou "+MIN[60-m]+" para "+(p===1?"a uma":"as "+HORAS[p]); } return t;
+}
+var NS="http://www.w3.org/2000/svg",ph,pm;
+function el(n,a,c){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(c) e.setAttribute("class",c); $("relogio").appendChild(e); return e; }
+(function(){
+  el("circle",{cx:100,cy:100,r:94,"stroke-width":7},"mostra");
+  for(var k=0;k<60;k++){ var a=k*6*Math.PI/180,g=k%5===0; el("line",{x1:100+Math.sin(a)*(g?80:84),y1:100-Math.cos(a)*(g?80:84),x2:100+Math.sin(a)*88,y2:100-Math.cos(a)*88,"stroke-width":g?2.6:1},"tr"); }
+  for(k=1;k<=12;k++){ a=k*30*Math.PI/180; el("text",{x:100+Math.sin(a)*67,y:100-Math.cos(a)*67+6},"nr").textContent=k; }
+  ph=el("line",{x1:100,y1:100,x2:100,y2:66,"stroke-width":8.5},"ph"); pm=el("line",{x1:100,y1:100,x2:100,y2:44,"stroke-width":5},"pm"); el("circle",{cx:100,cy:100,r:6.5,fill:"#f59e0b"});
+})();
+function ponteiros(){ ph.setAttribute("transform","rotate("+((H%12)*30+M/2)+" 100 100)"); pm.setAttribute("transform","rotate("+M*6+" 100 100)"); $("relogio").setAttribute("aria-label",modo==="montar"||!aberto?"Relógio marcando "+dig(H,M):"Relógio: ponteiro pequeno perto do "+H+", ponteiro grande no "+(M/5||12)); }
+function comecar(){ i=0;pontos=0;seguidas=0;acertos=0;erros=[]; telas("jogo"); mostra(); }
+function sorteiaHora(){ return [inteiro(1,12),inteiro(0,60/passo-1)*passo]; }
+function mostra(){
+  passo=[0,30,15,5][nivel]; do{ alvo=sorteiaHora(); if(i===0&&nivel===1) alvo[1]=0; }while(dig(alvo[0],alvo[1])===ant||(modo==="montar"&&alvo[0]===12&&alvo[1]===0)); ant=dig(alvo[0],alvo[1]); aberto=true;
+  $("num").textContent=(i+1)+"/10"; $("pts").textContent=pontos; $("seg").textContent=seguidas; $("saber").hidden=$("proxima").hidden=true; $("opcoes").textContent=""; $("mexe").hidden=$("pronto").hidden=modo==="ler"; window.scrollTo(0,0);
+  if(modo==="ler"){
+    H=alvo[0];M=alvo[1]; $("enun").textContent="Que horas são?"; var o=[ant],c=[[M/5||12,(H%12)*5],[H%12+1,M],[H===1?12:H-1,M],[H,(M+passo)%60],[H%12+1,(M+passo)%60],[H%12+1,(M+60-passo)%60]];
+    /* a primeira opção errada troca os ponteiros: é o engano mais comum */
+    [c[0]].concat(sorteia(c.slice(1))).forEach(function(x){ var t=dig(x[0],x[1]); if(o.length<4&&o.indexOf(t)<0) o.push(t); });
+    botoes($("opcoes"),sorteia(o),ant,function(r){ responde(r===ant,r); });
+  } else { H=12;M=0; $("enun").textContent="Coloque os ponteiros em "+ant; }
+  ponteiros();
+}
+function responde(certo,r){
+  if(!aberto) return; aberto=false; var f=fala(alvo[0],alvo[1]),g=0; f=f.charAt(0).toUpperCase()+f.slice(1)+".";
+  if(modo==="ler") marcaResp($("opcoes"),ant,r); else { H=alvo[0];M=alvo[1]; } ponteiros();
+  if(certo){ acertos++;seguidas++; g=10*nivel+(seguidas>=3?5:0); pontos+=g; som("certo"); saber("Acertou! +"+g+" pontos",f); }
+  else { seguidas=0; som("errado"); erros.push([ant+":",f]); saber(modo==="ler"?"Quase! O certo é "+ant+".":"Quase! O certo é assim.",f); }
+  $("pts").textContent=pontos; $("seg").textContent=seguidas; $("mexe").hidden=$("pronto").hidden=true; segue(i<9?"Próxima pergunta":"Ver resultado");
+}
+$("pronto").addEventListener("click",function(){ responde(H===alvo[0]&&M===alvo[1],dig(H,M)); });
+Array.prototype.forEach.call(document.querySelectorAll("#mexe button"),function(b){ b.addEventListener("click",function(){ if(!aberto) return; if(b.dataset.h) H=(H-1+ +b.dataset.h+12)%12+1; else M=(M+ +b.dataset.m*passo+60)%60; som("tique"); ponteiros(); }); });
+/* arrastar: pega o ponteiro que estiver mais perto do dedo */
+var pega=null; function ang(e){ var r=$("relogio").getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2; return (Math.atan2(x,-y)*180/Math.PI+360)%360; }
+function dif(a,b){ var d=Math.abs(a-b)%360; return d>180?360-d:d; }
+$("relogio").addEventListener("pointerdown",function(e){ if(modo!=="montar"||!aberto) return; e.preventDefault(); var a=ang(e),r=this.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)/(r.width/2),dh=dif(a,(H%12)*30+M/2),dm=dif(a,M*6); pega=Math.abs(dh-dm)<12?(d<.42?"h":"m"):dh<dm?"h":"m"; try{ this.setPointerCapture(e.pointerId); }catch(x){} move(e); });
+function move(e){ if(!pega||!aberto) return; var a=ang(e); if(pega==="m") M=Math.round(a/(passo*6))*passo%60; else H=(Math.round((a-M/2+360)/30)%12)||12; ponteiros(); }
+$("relogio").addEventListener("pointermove",move); ["pointerup","pointercancel"].forEach(function(t){ $("relogio").addEventListener(t,function(){ if(pega) som("tique"); pega=null; }); });
+$("proxima").addEventListener("click",function(){ i++; if(i<10) mostra(); else final(acertos,10,pontos,erros,RK); });
+ligaBotoes(comecar); RK.init();
+
+})();
+</script>
+<script>
+(function(){
+  var wrap=document.getElementById('installWrap'), btn=document.getElementById('installBtn');
+  if(!wrap||!btn) return;
+  var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone;
+  if(standalone) return;
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; wrap.hidden=false; });
+  btn.addEventListener('click',function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; wrap.hidden=true; });
+  });
+  window.addEventListener('appinstalled',function(){ wrap.hidden=true; });
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
+    btn.textContent='📲 No iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início';
+    btn.disabled=true; wrap.hidden=false;
+  }
+})();
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
+
+<!-- Ajuda: Como jogar -->
+<style>
+#ajudaBox{position:fixed;inset:0;z-index:9999;background:rgba(5,6,15,.82);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#ajudaBox.on{display:flex}
+#ajudaCard{max-width:440px;width:100%;max-height:88vh;overflow:auto;background:#141634;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:20px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;text-align:left}
+#ajudaCard h2{margin:0 0 6px;font-size:20px}
+#ajudaCard h3{margin:14px 0 4px;font-size:14px;color:#ffd166;text-transform:uppercase;letter-spacing:.04em}
+#ajudaCard p{margin:0}
+#ajudaCard ul{margin:0;padding-left:20px}
+#ajudaCard li{margin:2px 0}
+#ajudaFechar{margin-top:16px;width:100%;padding:11px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff6ec7,#ffd166);color:#1a0b2e;font-weight:800;font-size:15px;cursor:pointer}
+</style>
+<div id="ajudaBox" role="dialog" aria-modal="true" aria-labelledby="ajudaTit"><div id="ajudaCard">
+<h2 id="ajudaTit">Como jogar: Que Horas São?</h2>
+<p>Ler as horas ou colocar os ponteiros no lugar certo.</p>
+<h3>No computador</h3><ul><li>Em Ler as horas, clique na resposta certa.</li><li>Em Montar as horas, arraste os ponteiros ou use os botões + e −.</li></ul>
+<h3>No celular</h3><ul><li>Em Ler as horas, toque na resposta certa.</li><li>Em Montar as horas, arraste os ponteiros com o dedo ou use os botões + e −.</li></ul>
+<h3>Dicas</h3><ul><li>O ponteiro pequeno mostra as horas.</li><li>O ponteiro grande mostra os minutos: cada número vale 5.</li><li>Na meia hora, o ponteiro pequeno fica no meio de dois números.</li></ul>
+<button id="ajudaFechar">Entendi</button>
+</div></div>
+<script>
+(function(){var b=document.getElementById('ajudaBtn'),bx=document.getElementById('ajudaBox');
+function abre(e){if(e){e.stopPropagation();}bx.classList.add('on');}
+function fecha(){bx.classList.remove('on');}
+b.addEventListener('click',abre);
+document.getElementById('ajudaFechar').addEventListener('click',fecha);
+bx.addEventListener('click',function(e){if(e.target===bx)fecha();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bx.classList.contains('on'))fecha();});
+})();
+</script>
+
+</body>
+</html>

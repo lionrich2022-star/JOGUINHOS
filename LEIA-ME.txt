@@ -3,6 +3,10 @@ JOGUINHOS (PWA) - Criado por Wesley de Jesus
 
 O QUE TEM NESTA PASTA
 - index.html ......... página inicial com todos os jogos
+- mapa/ ............... Mapa do Brasil (estados, siglas e capitais)
+- mercadinho/ ......... Mercadinho (pagar a compra e dar o troco)
+- relogio/ ............ Que Horas São? (ler o relógio de ponteiros)
+- lixo/ ............... Separe o Lixo (reciclagem e cores das lixeiras)
 - quiz/ .............. Quiz do Saber (120 perguntas de 8 assuntos)
 - foguete/ ........... Foguete da Tabuada (contas)
 - palavra/ ........... Palavra Secreta (descobrir palavras pela dica)
@@ -50,7 +54,7 @@ site com endereço https. Qualquer hospedagem de site simples serve:
       npx vercel --prod
 - GitHub Pages: suba a pasta num repositório e ligue o Pages.
 
-Depois é só abrir o link. A página inicial mostra os 30 jogos.
+Depois é só abrir o link. A página inicial mostra os 34 jogos.
 
 
 2) INSTALAR NO CELULAR

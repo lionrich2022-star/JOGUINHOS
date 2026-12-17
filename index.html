@@ -69,6 +69,10 @@ footer{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;font-
 </header>
 <p class="sub">Escolha um jogo. Depois de aberto uma vez, ele funciona sem internet.</p>
 <main class="grid">
+<a class="card" href="mapa/"><img src="mapa/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Mapa do Brasil</span><br><span class="d">Conheça os estados, as siglas e as capitais do Brasil.</span><span class="lead" id="lead-mapa"></span></span></a>
+<a class="card" href="mercadinho/"><img src="mercadinho/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Mercadinho</span><br><span class="d">Pague a compra e dê o troco com dinheiro de brinquedo.</span><span class="lead" id="lead-mercadinho"></span></span></a>
+<a class="card" href="relogio/"><img src="relogio/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Que Horas São?</span><br><span class="d">Aprenda a ler e a montar as horas no relógio de ponteiros.</span><span class="lead" id="lead-relogio"></span></span></a>
+<a class="card" href="lixo/"><img src="lixo/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Separe o Lixo</span><br><span class="d">Jogue cada coisa na lixeira certa e ajude a natureza.</span><span class="lead" id="lead-lixo"></span></span></a>
 <a class="card" href="quiz/"><img src="quiz/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Quiz do Saber</span><br><span class="d">Perguntas de geografia, ciências, história, Bíblia e muito mais.</span><span class="lead" id="lead-quiz"></span></span></a>
 <a class="card" href="foguete/"><img src="foguete/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Foguete da Tabuada</span><br><span class="d">Acerte as contas e leve o foguete até Netuno!</span><span class="lead" id="lead-foguete"></span></span></a>
 <a class="card" href="palavra/"><img src="palavra/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Palavra Secreta</span><br><span class="d">Descubra a palavra pela dica antes que os balões estourem.</span><span class="lead" id="lead-palavra"></span></span></a>
@@ -114,6 +118,7 @@ footer{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;font-
     var a=list(k).sort(function(x,y){ return low?(x.s-y.s):(y.s-x.s); }), el=document.getElementById("lead-"+slug);
     if(el&&a.length) el.textContent="🥇 "+a[0].n+" · "+a[0].s+suf;
   }
+  lead("mapa","mapa",false," pontos"); lead("mercadinho","mercadinho",false," pontos"); lead("relogio","relogio",false," pontos"); lead("lixo","lixo",false," pontos");
   lead("quiz","quiz",false," pontos"); lead("foguete","foguete",false," pontos"); lead("palavra","palavra",false," pontos");
   lead("cobrinha","cobrinha",false,""); lead("nave","nave",false,""); lead("blocos","blocos",false,"");
   lead("memoria","memoria-facil",true," jogadas"); lead("domino","domino-facil",false," vitórias"); (function(){ var a=list("moto-1").sort(function(x,y){return x.s-y.s}), el=document.getElementById("lead-moto"); if(el&&a.length){ var m=Math.floor(a[0].s/60000); el.textContent="🥇 "+a[0].n+" · "+m+":"+((a[0].s/1000-m*60)<10?"0":"")+(a[0].s/1000-m*60).toFixed(1); } })();
