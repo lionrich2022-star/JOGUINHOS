@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palavra Secreta</title>
+<meta name="description" content="Descubra a palavra pela dica antes que os balões estourem.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1026">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Palavra">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{
+  --rkw:520px;
+  --bg:#f1f3fb;--panel:#fff;--line:#d8ddf0;--text:#1d2342;--muted:#5b6388;--accent:#7c3aed;--accent-soft:#ede9fe;
+  --good:#15803d;--good-soft:#dcfce7;--bad:#dc2626;--bad-soft:#fee2e2;--shadow:0 10px 30px rgba(29,35,66,.12);
+  --font-display:"Baloo 2","Nunito",system-ui,sans-serif;--font-body:"Nunito",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1026;--panel:#1a1c3f;--line:#2b2f63;--text:#edf0ff;--muted:#9aa3d0;--accent:#a78bfa;--accent-soft:#2a2355;
+  --good:#4ade80;--good-soft:#123a2a;--bad:#f87171;--bad-soft:#45192a;--shadow:0 10px 30px rgba(0,0,0,.45);color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);display:flex;flex-direction:column;align-items:center;
+  min-height:100dvh;padding:14px 14px 16px;gap:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+header{width:min(100%,520px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-family:var(--font-display);font-size:clamp(1.15rem,5vw,1.6rem);line-height:1.15;text-wrap:balance;
+  background:linear-gradient(90deg,#a78bfa,#f472b6,#fbbf24,#4ade80);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+:root:not([data-theme="dark"]) h1{background-image:linear-gradient(90deg,#6d28d9,#be185d,#b45309)}
+.hbtns{display:flex;gap:8px}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);font-size:1.1rem;line-height:1;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{width:min(100%,520px);display:flex;flex-direction:column;gap:12px;flex:1}
+.tela{display:flex;flex-direction:column;gap:12px}
+.lead{font-weight:700;color:var(--muted);text-align:center;text-wrap:balance}
+.rot{font-weight:800;font-size:.95rem}
+.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.op{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-weight:800;font-size:.86rem;cursor:pointer;padding:8px 4px;line-height:1.2;box-shadow:var(--shadow)}
+.op b{display:block;font-size:1.45rem;line-height:1.25;font-weight:400}
+.op.on{border-color:var(--accent);background:var(--accent-soft)}
+.seg{display:flex;gap:8px}.seg .op{flex:1}
+.big-btn{border:none;cursor:pointer;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.15rem;min-height:52px;padding:10px 26px;border-radius:999px;box-shadow:0 8px 20px rgba(124,58,237,.35);transition:transform .12s}
+.big-btn:active,.op:active{transform:scale(.97)}
+.sec-btn{border:2px solid var(--line);background:var(--panel);border-radius:999px;min-height:46px;padding:8px 18px;font-weight:800;cursor:pointer}
+.placar{display:flex;gap:8px}
+.chip{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px 8px;display:flex;flex-direction:column;align-items:center}
+.chip span{font-size:.72rem;font-weight:700;color:var(--muted)}
+.chip b{font-family:var(--font-display);font-size:1.15rem;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
+.nm-row{display:flex;gap:8px;align-items:center;justify-content:center}
+.nm-label{font-size:.9rem;font-weight:800;color:var(--muted)}
+.nm-input{flex:1;max-width:260px;font:inherit;font-weight:800;font-size:1rem;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--text)}
+.rk-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.rk-title{font-family:var(--font-display);font-weight:800;font-size:1.05rem}
+.rk-row{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;padding:4px 8px;border-radius:10px}
+.rk-row.me{background:var(--accent-soft)}
+.rk-pos{width:2rem;text-align:center;flex:none}.rk-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-score{color:var(--accent);font-variant-numeric:tabular-nums;flex:none}
+.rk-empty{color:var(--muted);font-weight:700;font-size:.88rem}
+.rk-line{font-weight:800;color:var(--accent);text-align:center;text-wrap:balance}
+.fim{text-align:center;align-items:stretch}
+.fim .emoji{font-size:3.2rem;line-height:1.1}
+.fim .grande{font-family:var(--font-display);font-weight:800;font-size:1.7rem;line-height:1.15}
+.revisar{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left}
+.revisar h2{font-family:var(--font-display);font-size:1.05rem}
+.revisar li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-weight:600;font-size:.94rem;line-height:1.4}
+.revisar li:first-child{border-top:0}.revisar strong{color:var(--good)}
+footer{color:var(--muted);font-size:.78rem;font-weight:600;text-align:center}
+#installWrap button{background:none;border:none;color:var(--accent);font-weight:800;cursor:pointer;text-decoration:underline;padding:0}
+#installWrap button:disabled{cursor:default;text-decoration:none;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.cena{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);height:clamp(170px,31dvh,280px);background:linear-gradient(#5ab4f5,#cdebff)}
+:root[data-theme="dark"] .cena{background:linear-gradient(#141a55,#4a4aa8)}
+.cena svg{overflow:visible;display:block;width:100%;height:100%}
+#grupo{transition:transform .5s}#grupo.caiu{transform:translateY(74px);transition:transform 1.1s cubic-bezier(.4,0,.7,1)}
+.balao{transition:opacity .2s,transform .25s;transform-box:fill-box;transform-origin:center}.balao.foi{opacity:0;transform:scale(1.7)}
+.dica{text-align:center;font-weight:700;line-height:1.35;text-wrap:balance}.dica b{color:var(--accent)}
+#letras{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.letra{width:clamp(24px,7.6vw,42px);aspect-ratio:4/5;border-radius:10px;background:var(--panel);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:clamp(1.15rem,5.4vw,1.7rem);line-height:1}
+.letra.ok{border-color:var(--good);background:var(--good-soft)}.letra.faltou{border-color:var(--bad);background:var(--bad-soft)}
+#letras.comprida .letra{width:clamp(20px,6.1vw,36px);font-size:clamp(1rem,4.6vw,1.45rem)}#letras.comprida{gap:3px}
+#teclado{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.tecla{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font-family:var(--font-display);font-weight:800;font-size:1.15rem;cursor:pointer;padding:0}
+.tecla:active{transform:scale(.94)}.tecla.certa{background:var(--good-soft);border-color:var(--good)}.tecla.errada{opacity:.3}
+.tecla:disabled{cursor:default}
+#recado{border-radius:16px;padding:12px 16px;background:var(--accent-soft);text-align:center;font-weight:700}#recado b{display:block;font-family:var(--font-display);font-size:1.25rem}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>Palavra Secreta</h1>
+  <div class="hbtns">
+    <a class="icon-btn" href="../" aria-label="Todos os joguinhos" title="Todos os joguinhos">🏠</a>
+    <button class="icon-btn" id="ajudaBtn" aria-label="Como jogar" title="Como jogar">❓</button>
+    <button class="icon-btn" id="soundBtn" aria-label="Ligar ou desligar o som" title="Som">🔊</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Trocar tema" title="Trocar tema">☀️</button>
+  </div>
+</header>
+<main>
+<section class="tela" id="inicio">
+  <p class="lead">Leia a dica e descubra a palavra, letra por letra. Cada erro estoura um balão do ursinho!</p>
+  <div class="rot" id="rotTema">Escolha o assunto</div>
+  <div class="temas" id="temas" role="group" aria-labelledby="rotTema"></div>
+  <div class="nm-row"><label class="nm-label" for="nome">Jogador:</label><input class="nm-input" id="nome" maxlength="12" placeholder="Seu nome" autocomplete="off"></div>
+  <button class="big-btn" id="comecar">Começar</button>
+  <section class="rk-card" aria-label="Ranking"><div class="rk-title">🏆 Ranking</div><div id="rkList"></div></section>
+</section>
+<section class="tela" id="jogo" hidden>
+  <div class="placar"><div class="chip"><span>Palavras</span><b id="qtd">0</b></div><div class="chip"><span>Pontos</span><b id="pts">0</b></div><div class="chip"><span>Balões</span><b id="bal">6</b></div></div>
+  <div class="cena"><svg viewBox="0 0 406 280" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ursinho voando segurado por balões">
+<g fill="#fff" opacity=".55"><ellipse cx="70" cy="70" rx="34" ry="12"/><ellipse cx="86" cy="60" rx="20" ry="13"/><ellipse cx="330" cy="104" rx="36" ry="12"/><ellipse cx="316" cy="94" rx="20" ry="13"/></g>
+<path d="M-900 250 Q-300 215 0 246 Q100 222 206 240 T406 234 Q800 262 1300 236 V290 H-900z" fill="#4caf63"/><path d="M-900 262 Q-300 240 0 258 Q120 244 230 256 T406 250 Q800 270 1300 252 V290 H-900z" fill="#3b934f"/>
+<rect x="148" y="246" width="110" height="20" rx="10" fill="#f472b6"/><rect x="156" y="250" width="94" height="6" rx="3" fill="#fff" opacity=".4"/>
+<g id="grupo"><g class="balao" id="b0"><path d="M150 65 L203 124" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none"/><ellipse cx="150" cy="44" rx="17" ry="21" fill="#ef4444"/><ellipse cx="144" cy="36" rx="4" ry="6" fill="#fff" opacity=".55"/><path d="M146 69l4-5 4 5z" fill="#ef4444"/></g><g class="balao" id="b1"><path d="M176 51 L203 124" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none"/><ellipse cx="176" cy="30" rx="17" ry="21" fill="#f59e0b"/><ellipse cx="170" cy="22" rx="4" ry="6" fill="#fff" opacity=".55"/><path d="M172 55l4-5 4 5z" fill="#f59e0b"/></g><g class="balao" id="b2"><path d="M204 45 L203 124" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none"/><ellipse cx="204" cy="24" rx="17" ry="21" fill="#22c55e"/><ellipse cx="198" cy="16" rx="4" ry="6" fill="#fff" opacity=".55"/><path d="M200 49l4-5 4 5z" fill="#22c55e"/></g><g class="balao" id="b3"><path d="M232 51 L203 124" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none"/><ellipse cx="232" cy="30" rx="17" ry="21" fill="#06b6d4"/><ellipse cx="226" cy="22" rx="4" ry="6" fill="#fff" opacity=".55"/><path d="M228 55l4-5 4 5z" fill="#06b6d4"/></g><g class="balao" id="b4"><path d="M256 67 L203 124" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none"/><ellipse cx="256" cy="46" rx="17" ry="21" fill="#8b5cf6"/><ellipse cx="250" cy="38" rx="4" ry="6" fill="#fff" opacity=".55"/><path d="M252 71l4-5 4 5z" fill="#8b5cf6"/></g><g class="balao" id="b5"><path d="M204 79 L203 124" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none"/><ellipse cx="204" cy="58" rx="17" ry="21" fill="#ec4899"/><ellipse cx="198" cy="50" rx="4" ry="6" fill="#fff" opacity=".55"/><path d="M200 83l4-5 4 5z" fill="#ec4899"/></g><g><ellipse cx="203" cy="158" rx="21" ry="23" fill="#b9793f"/><ellipse cx="203" cy="162" rx="13" ry="15" fill="#eac595"/>
+<ellipse cx="191" cy="180" rx="9" ry="7" fill="#a5672f"/><ellipse cx="215" cy="180" rx="9" ry="7" fill="#a5672f"/>
+<path d="M188 150 Q176 138 199 124" stroke="#b9793f" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M218 150 Q230 138 207 124" stroke="#b9793f" stroke-width="9" stroke-linecap="round" fill="none"/>
+<circle cx="189" cy="122" r="7" fill="#a5672f"/><circle cx="217" cy="122" r="7" fill="#a5672f"/><circle cx="203" cy="134" r="18" fill="#c98849"/><ellipse cx="203" cy="140" rx="9" ry="7" fill="#f3d9b1"/><ellipse cx="203" cy="137" rx="3.4" ry="2.4" fill="#3b2314"/><circle cx="196" cy="131" r="2.3" fill="#3b2314"/><circle cx="210" cy="131" r="2.3" fill="#3b2314"/><path id="boca" d="M199 142 Q203 146 207 142" stroke="#3b2314" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></div>
+  <p class="dica" id="dica"></p>
+  <div id="letras" role="img"></div>
+  <div id="teclado"></div>
+  <div id="recado" role="status" hidden></div>
+  <button class="big-btn" id="proxima" hidden>Próxima palavra</button>
+</section>
+<section class="tela fim" id="fim" hidden>
+  <div class="emoji">🧸</div><div class="grande" id="fimTit"></div><p class="lead" id="fimInfo"></p><div class="rk-line" id="fimRank"></div>
+  <button class="big-btn" id="denovo">Jogar de novo</button><button class="sec-btn" id="outro">Escolher outro assunto</button>
+</section>
+
+</main>
+<footer>Criado por Wesley de Jesus<span id="installWrap" hidden> · <button id="installBtn" type="button">📲 Instalar no aparelho</button></span></footer>
+<script>
+(function(){
+"use strict";
+var SLUG="palavra";
+  /* ===== Jogador e ranking (fica salvo neste aparelho) ===== */
+  var NAME_KEY = "joguinhos-jogador";
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function cleanName(n){ return String(n==null?"":n).replace(/\s+/g," ").trim().slice(0,12); }
+
+  function makeRanking(cfg){
+    var key = cfg.key, low = !!cfg.low;
+    function storeKey(){ return "joguinhos-rank-"+key; }
+    function readList(){
+      try{ var a = JSON.parse(lsGet(storeKey())||"[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+    }
+    function cmp(x,y){
+      return low ? (x.s-y.s)||((x.t||0)-(y.t||0)) : (y.s-x.s)||((x.d||0)-(y.d||0));
+    }
+    function nameNow(){ return cleanName(lsGet(NAME_KEY)) || "Jogador"; }
+    function rowsAll(){ return cfg.rows ? cfg.rows() : readList().sort(cmp); }
+    function render(){
+      var box = document.getElementById("rkList"); if(!box) return;
+      var rows = rowsAll().slice(0,5), me = nameNow().toLowerCase();
+      box.textContent = "";
+      if(!rows.length){
+        var e = document.createElement("div"); e.className = "rk-empty";
+        e.textContent = "Ninguém no ranking ainda. Seja o primeiro!"; box.appendChild(e); return;
+      }
+      var medals = ["🥇","🥈","🥉"];
+      rows.forEach(function(r,i){
+        var d = document.createElement("div");
+        d.className = "rk-row" + (String(r.n).toLowerCase()===me ? " me" : "");
+        var a = document.createElement("span"); a.className = "rk-pos"; a.textContent = medals[i] || (i+1)+"º";
+        var b = document.createElement("span"); b.className = "rk-name"; b.textContent = r.n;
+        var c = document.createElement("span"); c.className = "rk-score"; c.textContent = cfg.fmt ? cfg.fmt(r) : r.s;
+        d.appendChild(a); d.appendChild(b); d.appendChild(c); box.appendChild(d);
+      });
+    }
+    // registra a pontuação (guarda só a melhor de cada jogador) e devolve a posição
+    function submit(score, extra){
+      if(!(score>0)) return null;
+      var name = nameNow(), id = name.toLowerCase(), a = readList(), found = -1;
+      for(var i=0;i<a.length;i++){ if(String(a[i].n).toLowerCase()===id){ found = i; break; } }
+      var entry = {n:name, s:score, t:extra||0, d:Date.now()};
+      if(found>=0){ if(cmp(entry,a[found])<0) a[found] = entry; } else { a.push(entry); }
+      a.sort(cmp); a = a.slice(0,50);
+      lsSet(storeKey(), JSON.stringify(a));
+      var rows = rowsAll(), pos = 0;
+      for(var j=0;j<rows.length;j++){ if(String(rows[j].n).toLowerCase()===id){ pos = j+1; break; } }
+      render();
+      return {name:name, pos:pos};
+    }
+    function line(res){
+      if(!res || !res.pos) return "";
+      return res.pos===1 ? "🥇 "+res.name+" está em 1º lugar no ranking!" : "🏅 "+res.name+" está em "+res.pos+"º lugar no ranking";
+    }
+    function init(){
+      var inputs = document.querySelectorAll(".nm-input"), saved = cleanName(lsGet(NAME_KEY));
+      Array.prototype.forEach.call(inputs,function(inp){
+        inp.value = saved;
+        inp.addEventListener("input",function(){
+          lsSet(NAME_KEY, cleanName(inp.value));
+          Array.prototype.forEach.call(inputs,function(o){ if(o!==inp) o.value = inp.value; });
+          render();
+        });
+      });
+      render();
+    }
+    return {init:init, render:render, submit:submit, line:line, name:nameNow,
+            setKey:function(k){ key = k; render(); }};
+  }
+
+
+  function $(id){ return document.getElementById(id); }
+  function norm(t){ return String(t).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+  function sorteia(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function inteiro(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+  function telas(nome){ ["inicio","jogo","fim"].forEach(function(t){ $(t).hidden = t!==nome; }); window.scrollTo(0,0); }
+  function escolha(caixa,quando){
+    var bs=caixa.querySelectorAll("button");
+    Array.prototype.forEach.call(bs,function(b){
+      b.setAttribute("aria-pressed",b.classList.contains("on"));
+      b.addEventListener("click",function(){
+        Array.prototype.forEach.call(bs,function(o){ o.classList.toggle("on",o===b); o.setAttribute("aria-pressed",o===b); });
+        som("clique"); quando(b.dataset.v);
+      });
+    });
+  }
+  /* tema claro/escuro */
+  (function(){
+    var t=lsGet(SLUG+"-theme")||lsGet("hub-theme"); if(t==="light"||t==="dark") document.documentElement.setAttribute("data-theme",t);
+    function sinc(){ $("themeBtn").textContent = document.documentElement.getAttribute("data-theme")==="dark" ? "☀️" : "🌙"; }
+    sinc();
+    $("themeBtn").addEventListener("click",function(){
+      var n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+      document.documentElement.setAttribute("data-theme",n); lsSet(SLUG+"-theme",n); sinc();
+    });
+  })();
+  /* sons gerados no navegador */
+  var somLigado = lsGet(SLUG+"-som")!=="off", ctxA=null;
+  function nota(f,ini,dur,tipo,vol,ate){
+    var o=ctxA.createOscillator(),g=ctxA.createGain(),t=ctxA.currentTime+ini;
+    o.type=tipo||"sine"; o.frequency.setValueAtTime(f,t); if(ate) o.frequency.exponentialRampToValueAtTime(ate,t+dur);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||.15,t+.015); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(ctxA.destination); o.start(t); o.stop(t+dur+.02);
+  }
+  function som(q){
+    if(!somLigado) return;
+    try{
+      if(!ctxA){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return; ctxA=new C(); }
+      if(ctxA.state==="suspended") ctxA.resume();
+      if(q==="clique") nota(520,0,.07,"triangle",.08);
+      if(q==="certo"){ nota(660,0,.12,"triangle",.16); nota(880,.1,.2,"triangle",.16); }
+      if(q==="errado") nota(240,0,.28,"triangle",.14,130);
+      if(q==="estouro"){ nota(900,0,.07,"square",.07,180); nota(220,.05,.2,"triangle",.1,120); }
+      if(q==="tique") nota(1000,0,.04,"sine",.06);
+      if(q==="vitoria") [523,659,784,1047].forEach(function(f,i){ nota(f,i*.12,.25,"triangle",.15); });
+    }catch(e){}
+  }
+  $("soundBtn").textContent = somLigado?"🔊":"🔇";
+  $("soundBtn").addEventListener("click",function(){ somLigado=!somLigado; lsSet(SLUG+"-som",somLigado?"on":"off"); $("soundBtn").textContent=somLigado?"🔊":"🔇"; som("clique"); });
+
+var PAL={
+animais:["🦁","Animais",[["TARTARUGA","Anda devagar e carrega a casa nas costas"],["ELEFANTE","Tem tromba e orelhas enormes"],["COELHO","Tem orelhas compridas e dá pulinhos"],["GOLFINHO","Mamífero muito esperto que vive no mar"],["FORMIGA","Pequenina, trabalha em grupo e leva folhas"],["JACARÉ","Réptil de boca grande que vive nos rios"],["TUCANO","Ave de bico grande e colorido"],["CAMELO","Tem corcovas e vive no deserto"],["PINGUIM","Ave que não voa, mas nada muito bem"],["MACACO","Adora pular de galho em galho"],["CORUJA","Ave que enxerga bem à noite"],["CAVALO","Galopa, e muita gente monta nele"],["CAPIVARA","O maior roedor do mundo"],["TAMANDUÁ","Come formigas com a língua comprida"]]],
+comidas:["🍎","Comidas",[["BANANA","Fruta amarela que o macaco adora"],["MELANCIA","Grande, verde por fora e vermelha por dentro"],["ABACAXI","Fruta que tem uma coroa"],["CENOURA","Legume laranja que cresce debaixo da terra"],["PEQUI","Fruto do Cerrado, com espinhos no caroço"],["FEIJÃO","Parceiro do arroz no prato"],["MILHO","Vira pipoca, pamonha e canjica"],["QUEIJO","Feito com leite, é famoso em Minas"],["MORANGO","Fruta vermelha com sementinhas por fora"],["TOMATE","Vermelho, vira molho de macarrão"],["MANDIOCA","Raiz que também se chama aipim ou macaxeira"],["LIMÃO","Fruta bem azeda"],["BATATA","Frita, cozida ou em purê"],["MARACUJÁ","Fruta azedinha do suco que dizem que acalma"]]],
+lugares:["🌎","Lugares",[["BRASIL","País onde fica a Amazônia"],["SALINAS","Cidade mineira conhecida pela cachaça"],["PORTUGAL","País de onde veio a nossa língua"],["BAHIA","Estado do acarajé"],["JAPÃO","País do sushi e do judô"],["EGITO","País das pirâmides e dos faraós"],["PARIS","Cidade da Torre Eiffel"],["MANAUS","Capital do Amazonas"],["ARGENTINA","País vizinho, famoso pelo tango"],["ITÁLIA","País da pizza, com formato de bota"],["PANTANAL","Enorme planície alagada do Brasil"],["RECIFE","Capital de Pernambuco"],["FORTALEZA","Capital do Ceará"],["ÁFRICA","Continente onde vivem leões e girafas"]]],
+profissoes:["👩‍⚕️","Profissões",[["PROFESSORA","Ensina os alunos na escola"],["BOMBEIRO","Apaga incêndios e salva pessoas"],["PINTOR","Deixa as paredes de cor nova"],["DENTISTA","Cuida dos dentes"],["PADEIRO","Acorda cedo para fazer o pão"],["MÉDICO","Cuida de quem está doente"],["PEDREIRO","Constrói casas e muros"],["AGRICULTOR","Planta e colhe os alimentos"],["COZINHEIRA","Prepara a comida"],["MOTORISTA","Dirige carro, ônibus ou caminhão"],["ELETRICISTA","Instala tomadas e lâmpadas"],["VETERINÁRIA","Médica dos animais"],["ASTRONAUTA","Viaja para o espaço"],["FOTÓGRAFO","Registra momentos com a câmera"]]],
+escola:["✏️","Escola e casa",[["CADERNO","Onde escrevemos a lição"],["BORRACHA","Apaga o que o lápis escreveu"],["TESOURA","Serve para cortar papel"],["MOCHILA","Leva o material nas costas"],["LIVRO","Cheio de páginas e histórias"],["GELADEIRA","Deixa a comida fria"],["JANELA","Abrimos para entrar vento e luz"],["RELÓGIO","Mostra as horas"],["TRAVESSEIRO","Onde apoiamos a cabeça para dormir"],["VASSOURA","Varre o chão"],["ESPELHO","Mostra o nosso reflexo"],["RÉGUA","Serve para medir e fazer linhas retas"],["CADEIRA","Usamos para sentar"],["ESCOVA","Limpa os dentes ou penteia o cabelo"]]],
+natureza:["🌈","Natureza",[["MONTANHA","Muito alta, dá trabalho para subir"],["CACHOEIRA","Queda de água num rio"],["ESTRELA","Brilha no céu à noite"],["FLORESTA","Lugar com muitas árvores e animais"],["TROVÃO","Barulhão que vem depois do raio"],["CHUVA","Água que cai das nuvens"],["VULCÃO","Montanha que pode soltar lava"],["PLANETA","A Terra é um"],["SEMENTE","Dela nasce uma planta"],["BORBOLETA","Antes de voar, foi lagarta"],["CERRADO","Bioma brasileiro de árvores tortas"],["OCEANO","Imensidão de água salgada"],["GIRASSOL","Flor grande e amarela"],["PRIMAVERA","Estação das flores"]]]
+};
+var MAX=6, RK=makeRanking({key:"palavra",fmt:function(r){ return r.s+" pontos"; }});
+var tema="tudo",fila=[],palavra="",baloes=MAX,pontos=0,qtd=0,usadas={},aberto=false;
+[["tudo","🎲","Misturado"]].concat(Object.keys(PAL).map(function(k){ return [k,PAL[k][0],PAL[k][1]]; })).forEach(function(t){ var b=document.createElement("button"); b.className="op"+(t[0]==="tudo"?" on":""); b.dataset.v=t[0]; b.innerHTML="<b>"+t[1]+"</b>"+t[2]; if(t[0]==="tudo") b.style.gridColumn="1/-1"; $("temas").appendChild(b); });
+escolha($("temas"),function(v){ tema=v; });
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function(l){ var b=document.createElement("button"); b.className="tecla"; b.id="t"+l; b.textContent=l; b.addEventListener("click",function(){ tenta(l); }); $("teclado").appendChild(b); });
+function enche(){ var a=[]; Object.keys(PAL).forEach(function(k){ if(tema==="tudo"||tema===k) PAL[k][2].forEach(function(p){ a.push([p[0],p[1],PAL[k][1]]); }); }); fila=sorteia(a); }
+function comecar(){ baloes=MAX;pontos=0;qtd=0;palavra="";enche(); $("grupo").classList.remove("caiu"); $("boca").setAttribute("d","M199 142 Q203 146 207 142"); telas("jogo"); nova(); }
+function nova(){
+  if(!fila.length) enche(); var p=fila.pop(); if(p[0]===palavra&&fila.length) p=fila.pop(); palavra=p[0]; usadas={}; aberto=true;
+  $("dica").innerHTML=""; var b=document.createElement("b"); b.textContent=p[2]+": "; $("dica").appendChild(b); $("dica").appendChild(document.createTextNode(p[1]+"."));
+  Array.prototype.forEach.call($("teclado").children,function(t){ t.className="tecla"; t.disabled=false; });
+  $("teclado").hidden=false; $("recado").hidden=true; $("proxima").hidden=true; pinta(); window.scrollTo(0,0);
+}
+function pinta(fim){
+  var cx=$("letras"),fala=[]; cx.textContent=""; cx.className=palavra.length>9?"comprida":"";
+  palavra.split("").forEach(function(l){ var d=document.createElement("span"),tem=usadas[norm(l)]; d.className="letra"+(tem?" ok":fim?" faltou":""); d.textContent=tem||fim?l:""; cx.appendChild(d); fala.push(tem||fim?l:"vazio"); });
+  cx.setAttribute("aria-label","Palavra de "+palavra.length+" letras: "+fala.join(", "));
+  $("qtd").textContent=qtd; $("pts").textContent=pontos; $("bal").textContent=baloes;
+  for(var k=0;k<MAX;k++) $("b"+k).classList.toggle("foi",k>=baloes);
+}
+function tenta(l){
+  if(!aberto||usadas[l]) return; usadas[l]=1; var t=$("t"+l); t.disabled=true;
+  if(norm(palavra).indexOf(l)>=0){
+    t.classList.add("certa");
+    if(norm(palavra).split("").every(function(x){ return usadas[x]; })){
+      aberto=false; qtd++; var g=palavra.length*5+baloes*5, extra=baloes<MAX; pontos+=g; if(extra) baloes++; pinta(); som("vitoria");
+      recado("Muito bem! +"+g+" pontos",extra?"O ursinho ganhou um balão de volta.":"Nenhum balão perdido!","Próxima palavra");
+    } else { som("certo"); pinta(); }
+  } else {
+    t.classList.add("errada"); baloes--; som("estouro");
+    if(baloes<=0){ aberto=false; pinta(true); $("grupo").classList.add("caiu"); $("boca").setAttribute("d","M199 145 Q203 141 207 145"); recado("A palavra era "+palavra,"Os balões acabaram, mas o ursinho caiu na almofada!","Ver resultado"); }
+    else pinta();
+  }
+}
+function recado(a,b,c){ var r=$("recado"),t=document.createElement("b"); t.textContent=a; r.textContent=""; r.appendChild(t); r.appendChild(document.createTextNode(b)); r.hidden=false; $("teclado").hidden=true; $("proxima").hidden=false; $("proxima").textContent=c; $("proxima").focus({preventScroll:true}); }
+$("proxima").addEventListener("click",function(){ if(baloes>0) nova(); else { telas("fim"); var r=RK.submit(pontos,0); $("fimTit").textContent=qtd?"Você descobriu "+qtd+(qtd===1?" palavra!":" palavras!"):"Foi quase! Tente outra vez."; $("fimInfo").textContent="Fez "+pontos+" pontos."; $("fimRank").textContent=RK.line(r); } });
+$("comecar").addEventListener("click",comecar); $("denovo").addEventListener("click",comecar); $("outro").addEventListener("click",function(){ telas("inicio"); });
+document.addEventListener("keydown",function(e){ if($("jogo").hidden||!aberto||e.ctrlKey||e.altKey||e.metaKey||$("ajudaBox").classList.contains("on")) return; var l=norm(e.key); if(/^[A-Z]$/.test(l)) tenta(l); });
+RK.init();
+
+})();
+</script>
+<script>
+(function(){
+  var wrap=document.getElementById('installWrap'), btn=document.getElementById('installBtn');
+  if(!wrap||!btn) return;
+  var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone;
+  if(standalone) return;
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; wrap.hidden=false; });
+  btn.addEventListener('click',function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; wrap.hidden=true; });
+  });
+  window.addEventListener('appinstalled',function(){ wrap.hidden=true; });
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
+    btn.textContent='📲 No iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início';
+    btn.disabled=true; wrap.hidden=false;
+  }
+})();
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
+
+<!-- Ajuda: Como jogar -->
+<style>
+#ajudaBox{position:fixed;inset:0;z-index:9999;background:rgba(5,6,15,.82);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#ajudaBox.on{display:flex}
+#ajudaCard{max-width:440px;width:100%;max-height:88vh;overflow:auto;background:#141634;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:20px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;text-align:left}
+#ajudaCard h2{margin:0 0 6px;font-size:20px}
+#ajudaCard h3{margin:14px 0 4px;font-size:14px;color:#ffd166;text-transform:uppercase;letter-spacing:.04em}
+#ajudaCard p{margin:0}
+#ajudaCard ul{margin:0;padding-left:20px}
+#ajudaCard li{margin:2px 0}
+#ajudaFechar{margin-top:16px;width:100%;padding:11px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff6ec7,#ffd166);color:#1a0b2e;font-weight:800;font-size:15px;cursor:pointer}
+</style>
+<div id="ajudaBox" role="dialog" aria-modal="true" aria-labelledby="ajudaTit"><div id="ajudaCard">
+<h2 id="ajudaTit">Como jogar: Palavra Secreta</h2>
+<p>Descobrir a palavra antes de os balões do ursinho acabarem.</p>
+<h3>No computador</h3><ul><li>Leia a dica e clique nas letras, ou use o teclado.</li></ul>
+<h3>No celular</h3><ul><li>Leia a dica e toque nas letras.</li></ul>
+<h3>Dicas</h3><ul><li>Comece pelas vogais: A, E, I, O, U.</li><li>O A serve também para Á, Ã e Â, e o C serve para Ç.</li><li>Cada palavra descoberta devolve um balão.</li></ul>
+<button id="ajudaFechar">Entendi</button>
+</div></div>
+<script>
+(function(){var b=document.getElementById('ajudaBtn'),bx=document.getElementById('ajudaBox');
+function abre(e){if(e){e.stopPropagation();}bx.classList.add('on');}
+function fecha(){bx.classList.remove('on');}
+b.addEventListener('click',abre);
+document.getElementById('ajudaFechar').addEventListener('click',fecha);
+bx.addEventListener('click',function(e){if(e.target===bx)fecha();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bx.classList.contains('on'))fecha();});
+})();
+</script>
+
+</body>
+</html>

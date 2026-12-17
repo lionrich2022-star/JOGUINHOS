@@ -3,6 +3,9 @@ JOGUINHOS (PWA) - Criado por Wesley de Jesus
 
 O QUE TEM NESTA PASTA
 - index.html ......... página inicial com todos os jogos
+- quiz/ .............. Quiz do Saber (120 perguntas de 8 assuntos)
+- foguete/ ........... Foguete da Tabuada (contas)
+- palavra/ ........... Palavra Secreta (descobrir palavras pela dica)
 - domino/ .......... Dominó
 - moto/ ............. Corrida de Moto
 - noe/ .............. A Arca de Noé
@@ -47,7 +50,7 @@ site com endereço https. Qualquer hospedagem de site simples serve:
       npx vercel --prod
 - GitHub Pages: suba a pasta num repositório e ligue o Pages.
 
-Depois é só abrir o link. A página inicial mostra os 27 jogos.
+Depois é só abrir o link. A página inicial mostra os 30 jogos.
 
 
 2) INSTALAR NO CELULAR
