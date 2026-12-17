@@ -69,6 +69,9 @@ footer{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;font-
 </header>
 <p class="sub">Escolha um jogo. Depois de aberto uma vez, ele funciona sem internet.</p>
 <main class="grid">
+<a class="card" href="cacapalavras/"><img src="cacapalavras/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Caça-Palavras</span><br><span class="d">Ache as palavras escondidas. São 6 temas e 3 tamanhos.</span><span class="lead" id="lead-cacapalavras"></span></span></a>
+<a class="card" href="ingles2/"><img src="ingles2/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Inglês com a Clarinha 2</span><br><span class="d">Ouça a palavra em inglês e toque na figura certa.</span><span class="lead" id="lead-ingles2"></span></span></a>
+<a class="card" href="duelo/"><img src="duelo/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Quiz em Dupla</span><br><span class="d">Dois jogadores no mesmo celular: quem acerta primeiro ganha.</span><span class="lead" id="lead-duelo"></span></span></a>
 <a class="card" href="mapa/"><img src="mapa/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Mapa do Brasil</span><br><span class="d">Conheça os estados, as siglas e as capitais do Brasil.</span><span class="lead" id="lead-mapa"></span></span></a>
 <a class="card" href="mercadinho/"><img src="mercadinho/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Mercadinho</span><br><span class="d">Pague a compra e dê o troco com dinheiro de brinquedo.</span><span class="lead" id="lead-mercadinho"></span></span></a>
 <a class="card" href="relogio/"><img src="relogio/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Que Horas São?</span><br><span class="d">Aprenda a ler e a montar as horas no relógio de ponteiros.</span><span class="lead" id="lead-relogio"></span></span></a>
@@ -119,6 +122,7 @@ footer{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;font-
     if(el&&a.length) el.textContent="🥇 "+a[0].n+" · "+a[0].s+suf;
   }
   lead("mapa","mapa",false," pontos"); lead("mercadinho","mercadinho",false," pontos"); lead("relogio","relogio",false," pontos"); lead("lixo","lixo",false," pontos");
+  lead("cacapalavras","cacapalavras",false," pontos"); lead("ingles2","ingles2",false," pontos");
   lead("quiz","quiz",false," pontos"); lead("foguete","foguete",false," pontos"); lead("palavra","palavra",false," pontos");
   lead("cobrinha","cobrinha",false,""); lead("nave","nave",false,""); lead("blocos","blocos",false,"");
   lead("memoria","memoria-facil",true," jogadas"); lead("domino","domino-facil",false," vitórias"); (function(){ var a=list("moto-1").sort(function(x,y){return x.s-y.s}), el=document.getElementById("lead-moto"); if(el&&a.length){ var m=Math.floor(a[0].s/60000); el.textContent="🥇 "+a[0].n+" · "+m+":"+((a[0].s/1000-m*60)<10?"0":"")+(a[0].s/1000-m*60).toFixed(1); } })();

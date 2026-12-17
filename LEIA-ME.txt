@@ -7,6 +7,9 @@ O QUE TEM NESTA PASTA
 - mercadinho/ ......... Mercadinho (pagar a compra e dar o troco)
 - relogio/ ............ Que Horas São? (ler o relógio de ponteiros)
 - lixo/ ............... Separe o Lixo (reciclagem e cores das lixeiras)
+- cacapalavras/ ....... Caça-Palavras (6 temas e 3 tamanhos)
+- ingles2/ ............ Inglês com a Clarinha 2 (ouvir em inglês e tocar na figura)
+- duelo/ .............. Quiz em Dupla (dois jogadores, um contra o outro)
 - quiz/ .............. Quiz do Saber (120 perguntas de 8 assuntos)
 - foguete/ ........... Foguete da Tabuada (contas)
 - palavra/ ........... Palavra Secreta (descobrir palavras pela dica)
@@ -54,7 +57,7 @@ site com endereço https. Qualquer hospedagem de site simples serve:
       npx vercel --prod
 - GitHub Pages: suba a pasta num repositório e ligue o Pages.
 
-Depois é só abrir o link. A página inicial mostra os 34 jogos.
+Depois é só abrir o link. A página inicial mostra os 37 jogos.
 
 
 2) INSTALAR NO CELULAR

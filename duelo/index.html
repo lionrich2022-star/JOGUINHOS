@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz em Dupla</title>
+<meta name="description" content="Dois jogadores no mesmo celular: quem acerta primeiro ganha.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1026">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dupla">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{
+  --rkw:520px;
+  --bg:#f1f3fb;--panel:#fff;--line:#d8ddf0;--text:#1d2342;--muted:#5b6388;--accent:#7c3aed;--accent-soft:#ede9fe;
+  --good:#15803d;--good-soft:#dcfce7;--bad:#dc2626;--bad-soft:#fee2e2;--shadow:0 10px 30px rgba(29,35,66,.12);
+  --font-display:"Baloo 2","Nunito",system-ui,sans-serif;--font-body:"Nunito",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1026;--panel:#1a1c3f;--line:#2b2f63;--text:#edf0ff;--muted:#9aa3d0;--accent:#a78bfa;--accent-soft:#2a2355;
+  --good:#4ade80;--good-soft:#123a2a;--bad:#f87171;--bad-soft:#45192a;--shadow:0 10px 30px rgba(0,0,0,.45);color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);display:flex;flex-direction:column;align-items:center;
+  min-height:100dvh;padding:14px 14px 16px;gap:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+header{width:min(100%,520px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-family:var(--font-display);font-size:clamp(1.15rem,5vw,1.6rem);line-height:1.15;text-wrap:balance;
+  background:linear-gradient(90deg,#a78bfa,#f472b6,#fbbf24,#4ade80);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+:root:not([data-theme="dark"]) h1{background-image:linear-gradient(90deg,#6d28d9,#be185d,#b45309)}
+.hbtns{display:flex;gap:8px}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);font-size:1.1rem;line-height:1;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{width:min(100%,520px);display:flex;flex-direction:column;gap:12px;flex:1}
+.tela{display:flex;flex-direction:column;gap:12px}
+.lead{font-weight:700;color:var(--muted);text-align:center;text-wrap:balance}
+.rot{font-weight:800;font-size:.95rem}
+.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.op{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-weight:800;font-size:.86rem;cursor:pointer;padding:8px 4px;line-height:1.2;box-shadow:var(--shadow)}
+.op b{display:block;font-size:1.45rem;line-height:1.25;font-weight:400}
+.op.on{border-color:var(--accent);background:var(--accent-soft)}
+.seg{display:flex;gap:8px}.seg .op{flex:1}
+.big-btn{border:none;cursor:pointer;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.15rem;min-height:52px;padding:10px 26px;border-radius:999px;box-shadow:0 8px 20px rgba(124,58,237,.35);transition:transform .12s}
+.big-btn:active,.op:active{transform:scale(.97)}
+.sec-btn{border:2px solid var(--line);background:var(--panel);border-radius:999px;min-height:46px;padding:8px 18px;font-weight:800;cursor:pointer}
+.placar{display:flex;gap:8px}
+.chip{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px 8px;display:flex;flex-direction:column;align-items:center}
+.chip span{font-size:.72rem;font-weight:700;color:var(--muted)}
+.chip b{font-family:var(--font-display);font-size:1.15rem;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
+.nm-row{display:flex;gap:8px;align-items:center;justify-content:center}
+.nm-label{font-size:.9rem;font-weight:800;color:var(--muted)}
+.nm-input{flex:1;max-width:260px;font:inherit;font-weight:800;font-size:1rem;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--text)}
+.rk-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.rk-title{font-family:var(--font-display);font-weight:800;font-size:1.05rem}
+.rk-row{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;padding:4px 8px;border-radius:10px}
+.rk-row.me{background:var(--accent-soft)}
+.rk-pos{width:2rem;text-align:center;flex:none}.rk-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-score{color:var(--accent);font-variant-numeric:tabular-nums;flex:none}
+.rk-empty{color:var(--muted);font-weight:700;font-size:.88rem}
+.rk-line{font-weight:800;color:var(--accent);text-align:center;text-wrap:balance}
+.fim{text-align:center;align-items:stretch}
+.fim .emoji{font-size:3.2rem;line-height:1.1}
+.fim .grande{font-family:var(--font-display);font-weight:800;font-size:1.7rem;line-height:1.15}
+.revisar{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left}
+.revisar h2{font-family:var(--font-display);font-size:1.05rem}
+.revisar li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-weight:600;font-size:.94rem;line-height:1.4}
+.revisar li:first-child{border-top:0}.revisar strong{color:var(--good)}
+footer{color:var(--muted);font-size:.78rem;font-weight:600;text-align:center}
+#installWrap button{background:none;border:none;color:var(--accent);font-weight:800;cursor:pointer;text-decoration:underline;padding:0}
+#installWrap button:disabled{cursor:default;text-decoration:none;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+.nomes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nomes label{font-weight:800;font-size:.88rem;display:grid;gap:5px}.nomes input{width:100%;min-width:0}
+#arena{position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:1fr auto 1fr;background:var(--bg)}
+.lado{min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,1.4dvh,12px);padding:10px 14px;background:color-mix(in srgb,var(--c) 15%,var(--bg))}
+#l1{--c:#ec4899}#l2{--c:#3b82f6}.vira{transform:rotate(180deg)}
+.topo{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1rem}.topo b{font-family:var(--font-display);font-size:1.25rem;background:var(--c);color:#fff;border-radius:99px;padding:1px 14px;font-variant-numeric:tabular-nums}
+.perg{font-family:var(--font-display);font-weight:700;font-size:clamp(1rem,4.6vw,1.35rem);line-height:1.2;text-align:center;min-height:2.4em;display:grid;place-items:center;text-wrap:balance}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:7px}.alt{min-height:clamp(42px,7.4dvh,62px);border-radius:14px;border:2px solid var(--line);background:var(--panel);font-weight:800;font-size:clamp(.86rem,3.7vw,1.05rem);line-height:1.12;padding:4px 8px;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}
+.alt.certa{border-color:var(--good);background:var(--good-soft)}.alt.errada{border-color:var(--bad);background:var(--bad-soft)}.alt.fora{opacity:.4}
+.aviso{text-align:center;font-weight:800;font-size:.9rem;min-height:1.4em;line-height:1.35}
+.meio{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 12px;border-block:2px solid var(--line);font-weight:800;font-size:.9rem}.meio button{min-height:38px;border:none;border-radius:99px;padding:0 14px;background:var(--panel);font-weight:800;cursor:pointer;box-shadow:var(--shadow)}
+.tecla{display:none}
+@media(min-width:820px),(orientation:landscape) and (max-height:520px){#arena{grid-template:auto 1fr/1fr 1fr}.meio{grid-row:1;grid-column:1/-1}#l1{grid-row:2;grid-column:1}#l2{grid-row:2;grid-column:2}.vira{transform:none}}
+@media(min-width:820px){.tecla{display:inline-block;margin-right:7px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.82rem;color:var(--muted)}.perg{font-size:1.6rem}.lado{padding:24px 34px;gap:18px}.alt{font-size:1.1rem;min-height:68px}}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>Quiz em Dupla</h1>
+  <div class="hbtns">
+    <a class="icon-btn" href="../" aria-label="Todos os joguinhos" title="Todos os joguinhos">🏠</a>
+    <button class="icon-btn" id="ajudaBtn" aria-label="Como jogar" title="Como jogar">❓</button>
+    <button class="icon-btn" id="soundBtn" aria-label="Ligar ou desligar o som" title="Som">🔊</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Trocar tema" title="Trocar tema">☀️</button>
+  </div>
+</header>
+<main>
+<section class="tela" id="inicio">
+  <p class="lead">Dois jogadores no mesmo aparelho. Quem acertar primeiro ganha o ponto!</p>
+  <div class="nomes"><label>💗 Jogador 1<input class="nm-input" id="n1" maxlength="12" placeholder="Nome" autocomplete="off"></label><label>💙 Jogador 2<input class="nm-input" id="n2" maxlength="12" placeholder="Nome" autocomplete="off"></label></div>
+  <div class="rot" id="rotT">Assunto</div><div class="temas" id="temas" role="group" aria-labelledby="rotT"></div>
+  <div class="rot" id="rotN">Perguntas</div>
+  <div class="seg" id="niveis" role="group" aria-labelledby="rotN"><button class="op on" data-v="1">Fáceis</button><button class="op" data-v="2">Fáceis e médias</button><button class="op" data-v="3">Todas</button></div>
+  <div class="rot" id="rotL">No celular, vocês vão ficar</div>
+  <div class="seg" id="jeito" role="group" aria-labelledby="rotL"><button class="op on" data-v="frente">Frente a frente</button><button class="op" data-v="lado">Do mesmo lado</button></div>
+  <button class="big-btn" id="comecar">Começar o duelo</button>
+</section>
+<section id="jogo" hidden><div id="arena">
+  <div class="lado" id="l1"></div>
+  <div class="meio"><button id="sair">✕ Sair</button><span id="num"></span><button id="pular">Pular ⏭</button></div>
+  <div class="lado" id="l2"></div>
+</div></section>
+<section class="tela fim" id="fim" hidden><div class="emoji">🏆</div><div class="grande" id="fimTit"></div><p class="lead" id="fimInfo"></p><button class="big-btn" id="denovo">Revanche!</button><button class="sec-btn" id="outro">Voltar ao começo</button><div class="revisar" id="revisar" hidden><h2>Para aprender</h2><ul id="revLista"></ul></div></section>
+
+</main>
+<footer>Criado por Wesley de Jesus<span id="installWrap" hidden> · <button id="installBtn" type="button">📲 Instalar no aparelho</button></span></footer>
+<script>
+(function(){
+"use strict";
+var SLUG="duelo";
+  /* ===== Jogador e ranking (fica salvo neste aparelho) ===== */
+  var NAME_KEY = "joguinhos-jogador";
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function cleanName(n){ return String(n==null?"":n).replace(/\s+/g," ").trim().slice(0,12); }
+
+  function makeRanking(cfg){
+    var key = cfg.key, low = !!cfg.low;
+    function storeKey(){ return "joguinhos-rank-"+key; }
+    function readList(){
+      try{ var a = JSON.parse(lsGet(storeKey())||"[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+    }
+    function cmp(x,y){
+      return low ? (x.s-y.s)||((x.t||0)-(y.t||0)) : (y.s-x.s)||((x.d||0)-(y.d||0));
+    }
+    function nameNow(){ return cleanName(lsGet(NAME_KEY)) || "Jogador"; }
+    function rowsAll(){ return cfg.rows ? cfg.rows() : readList().sort(cmp); }
+    function render(){
+      var box = document.getElementById("rkList"); if(!box) return;
+      var rows = rowsAll().slice(0,5), me = nameNow().toLowerCase();
+      box.textContent = "";
+      if(!rows.length){
+        var e = document.createElement("div"); e.className = "rk-empty";
+        e.textContent = "Ninguém no ranking ainda. Seja o primeiro!"; box.appendChild(e); return;
+      }
+      var medals = ["🥇","🥈","🥉"];
+      rows.forEach(function(r,i){
+        var d = document.createElement("div");
+        d.className = "rk-row" + (String(r.n).toLowerCase()===me ? " me" : "");
+        var a = document.createElement("span"); a.className = "rk-pos"; a.textContent = medals[i] || (i+1)+"º";
+        var b = document.createElement("span"); b.className = "rk-name"; b.textContent = r.n;
+        var c = document.createElement("span"); c.className = "rk-score"; c.textContent = cfg.fmt ? cfg.fmt(r) : r.s;
+        d.appendChild(a); d.appendChild(b); d.appendChild(c); box.appendChild(d);
+      });
+    }
+    // registra a pontuação (guarda só a melhor de cada jogador) e devolve a posição
+    function submit(score, extra){
+      if(!(score>0)) return null;
+      var name = nameNow(), id = name.toLowerCase(), a = readList(), found = -1;
+      for(var i=0;i<a.length;i++){ if(String(a[i].n).toLowerCase()===id){ found = i; break; } }
+      var entry = {n:name, s:score, t:extra||0, d:Date.now()};
+      if(found>=0){ if(cmp(entry,a[found])<0) a[found] = entry; } else { a.push(entry); }
+      a.sort(cmp); a = a.slice(0,50);
+      lsSet(storeKey(), JSON.stringify(a));
+      var rows = rowsAll(), pos = 0;
+      for(var j=0;j<rows.length;j++){ if(String(rows[j].n).toLowerCase()===id){ pos = j+1; break; } }
+      render();
+      return {name:name, pos:pos};
+    }
+    function line(res){
+      if(!res || !res.pos) return "";
+      return res.pos===1 ? "🥇 "+res.name+" está em 1º lugar no ranking!" : "🏅 "+res.name+" está em "+res.pos+"º lugar no ranking";
+    }
+    function init(){
+      var inputs = document.querySelectorAll(".nm-input"), saved = cleanName(lsGet(NAME_KEY));
+      Array.prototype.forEach.call(inputs,function(inp){
+        inp.value = saved;
+        inp.addEventListener("input",function(){
+          lsSet(NAME_KEY, cleanName(inp.value));
+          Array.prototype.forEach.call(inputs,function(o){ if(o!==inp) o.value = inp.value; });
+          render();
+        });
+      });
+      render();
+    }
+    return {init:init, render:render, submit:submit, line:line, name:nameNow,
+            setKey:function(k){ key = k; render(); }};
+  }
+
+
+  function $(id){ return document.getElementById(id); }
+  function norm(t){ return String(t).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+  function sorteia(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function inteiro(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+  function telas(nome){ ["inicio","jogo","fim"].forEach(function(t){ $(t).hidden = t!==nome; }); window.scrollTo(0,0); }
+  function escolha(caixa,quando){
+    var bs=caixa.querySelectorAll("button");
+    Array.prototype.forEach.call(bs,function(b){
+      b.setAttribute("aria-pressed",b.classList.contains("on"));
+      b.addEventListener("click",function(){
+        Array.prototype.forEach.call(bs,function(o){ o.classList.toggle("on",o===b); o.setAttribute("aria-pressed",o===b); });
+        som("clique"); quando(b.dataset.v);
+      });
+    });
+  }
+  /* tema claro/escuro */
+  (function(){
+    var t=lsGet(SLUG+"-theme")||lsGet("hub-theme"); if(t==="light"||t==="dark") document.documentElement.setAttribute("data-theme",t);
+    function sinc(){ $("themeBtn").textContent = document.documentElement.getAttribute("data-theme")==="dark" ? "☀️" : "🌙"; }
+    sinc();
+    $("themeBtn").addEventListener("click",function(){
+      var n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+      document.documentElement.setAttribute("data-theme",n); lsSet(SLUG+"-theme",n); sinc();
+    });
+  })();
+  /* sons gerados no navegador */
+  var somLigado = lsGet(SLUG+"-som")!=="off", ctxA=null;
+  function nota(f,ini,dur,tipo,vol,ate){
+    var o=ctxA.createOscillator(),g=ctxA.createGain(),t=ctxA.currentTime+ini;
+    o.type=tipo||"sine"; o.frequency.setValueAtTime(f,t); if(ate) o.frequency.exponentialRampToValueAtTime(ate,t+dur);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||.15,t+.015); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(ctxA.destination); o.start(t); o.stop(t+dur+.02);
+  }
+  function som(q){
+    if(!somLigado) return;
+    try{
+      if(!ctxA){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return; ctxA=new C(); }
+      if(ctxA.state==="suspended") ctxA.resume();
+      if(q==="clique") nota(520,0,.07,"triangle",.08);
+      if(q==="certo"){ nota(660,0,.12,"triangle",.16); nota(880,.1,.2,"triangle",.16); }
+      if(q==="errado") nota(240,0,.28,"triangle",.14,130);
+      if(q==="estouro"){ nota(900,0,.07,"square",.07,180); nota(220,.05,.2,"triangle",.1,120); }
+      if(q==="tique") nota(1000,0,.04,"sine",.06);
+      if(q==="vitoria") [523,659,784,1047].forEach(function(f,i){ nota(f,i*.12,.25,"triangle",.15); });
+    }catch(e){}
+  }
+  $("soundBtn").textContent = somLigado?"🔊":"🔇";
+  $("soundBtn").addEventListener("click",function(){ somLigado=!somLigado; lsSet(SLUG+"-som",somLigado?"on":"off"); $("soundBtn").textContent=somLigado?"🔊":"🔇"; som("clique"); });
+  /* peças repetidas dos jogos de 10 rodadas */
+  function botoes(cx,lista,certa,quando){
+    cx.textContent=""; lista.forEach(function(r,n){ var b=document.createElement("button"); b.className="resp"; b.dataset.r=r; b.textContent=r; b.addEventListener("click",function(){ quando(r); }); cx.appendChild(b); });
+  }
+  function marcaResp(cx,certa,r){ Array.prototype.forEach.call(cx.children,function(b){ b.disabled=true; b.classList.add(b.dataset.r===String(certa)?"certa":b.dataset.r===String(r)?"errada":"fora"); }); }
+  function saber(t,d){ var s=$("saber"),b=document.createElement("b"); b.textContent=t; s.textContent=""; s.appendChild(b); s.appendChild(document.createTextNode(d||"")); s.hidden=false; }
+  function segue(txt){ var p=$("proxima"); p.textContent=txt; p.hidden=false; p.focus({preventScroll:true}); p.scrollIntoView({block:"end",behavior:"smooth"}); }
+  function final(ac,total,pontos,erros,RK){
+    telas("fim"); var r=RK.submit(pontos,0),q=total?ac/total:0;
+    $("fimEmoji").textContent=q===1?"🏆":q>=.7?"🌟":q>=.4?"👏":"💪";
+    $("fimTit").textContent=q===1?"Perfeito! Acertou tudo!":q>=.7?"Você mandou muito bem!":q>=.4?"Boa! Dá para subir mais!":"Continue tentando, você aprende rápido!";
+    $("fimInfo").textContent="Acertou "+ac+" de "+total+" e fez "+pontos+" pontos."; $("fimRank").textContent=RK.line(r);
+    $("revisar").hidden=!erros.length; $("revLista").textContent="";
+    erros.slice(0,10).forEach(function(e){ var l=document.createElement("li"),s=document.createElement("strong"); l.textContent=e[0]+" "; s.textContent=e[1]; l.appendChild(s); $("revLista").appendChild(l); });
+    if(q>=.4) som("vitoria");
+  }
+  function ligaBotoes(comecar){ $("comecar").addEventListener("click",comecar); $("denovo").addEventListener("click",comecar); $("outro").addEventListener("click",function(){ telas("inicio"); }); }
+
+/* [nível 1-3, pergunta, certa, errada, errada, errada, explicação] */
+var BANCO = {
+geografia:[
+[1,"Qual é a capital do Brasil?","Brasília","Rio de Janeiro","São Paulo","Salvador","Brasília é a capital desde 1960. Antes dela, foi o Rio de Janeiro."],
+[1,"Em qual continente fica o Brasil?","América","África","Europa","Ásia","O Brasil fica na América do Sul e ocupa quase metade dela."],
+[1,"Qual é o maior oceano do mundo?","Pacífico","Atlântico","Índico","Ártico","O Pacífico é tão grande que cobre cerca de um terço da Terra."],
+[1,"Qual país tem o formato de uma bota no mapa?","Itália","França","Portugal","Grécia","A Itália parece uma bota chutando a ilha da Sicília."],
+[1,"Em qual estado fica a cidade de Salinas, famosa pela cachaça?","Minas Gerais","Bahia","Goiás","Espírito Santo","Salinas fica no norte de Minas e é conhecida pelas suas cachaças artesanais."],
+[2,"Quantos estados o Brasil tem, sem contar o Distrito Federal?","26","24","27","30","São 26 estados mais o Distrito Federal, onde fica Brasília."],
+[2,"Qual é o maior país do mundo em território?","Rússia","China","Brasil","Canadá","A Rússia se estende por dois continentes: Europa e Ásia."],
+[2,"Em qual continente fica o deserto do Saara?","África","Ásia","Oceania","América","O Saara ocupa quase todo o norte da África."],
+[2,"Qual linha imaginária divide a Terra em Norte e Sul?","Linha do Equador","Trópico de Câncer","Meridiano de Greenwich","Círculo Polar Ártico","A Linha do Equador passa pelo Brasil, inclusive pela cidade de Macapá."],
+[2,"Qual é o maior estado do Brasil em área?","Amazonas","Pará","Minas Gerais","Mato Grosso","O Amazonas é maior do que muitos países inteiros."],
+[3,"Qual é a capital da Austrália?","Camberra","Sydney","Melbourne","Perth","Muita gente pensa que é Sydney, mas a capital é Camberra."],
+[3,"Em qual cordilheira fica o Monte Everest?","Himalaia","Andes","Alpes","Montanhas Rochosas","O Everest fica na fronteira entre o Nepal e a China."],
+[3,"Qual é o menor país do mundo?","Vaticano","Mônaco","Malta","San Marino","O Vaticano fica dentro da cidade de Roma, na Itália."],
+[3,"Com quais países da América do Sul o Brasil NÃO faz fronteira?","Chile e Equador","Peru e Bolívia","Uruguai e Paraguai","Colômbia e Venezuela","O Brasil encosta em quase todos os vizinhos. Só o Chile e o Equador ficam de fora."],
+[3,"Qual é a capital do Canadá?","Ottawa","Toronto","Vancouver","Montreal","Toronto é a maior cidade, mas a capital é Ottawa."]],
+historia:[
+[1,"Em que ano os portugueses chegaram ao Brasil?","1500","1822","1600","1450","A frota chegou em 22 de abril de 1500, na região de Porto Seguro, na Bahia."],
+[1,"Quem comandava a frota portuguesa que chegou ao Brasil em 1500?","Pedro Álvares Cabral","Cristóvão Colombo","Dom Pedro I","Tiradentes","Cabral comandava uma frota de 13 navios."],
+[1,"Em que dia o Brasil comemora a Independência?","7 de setembro","15 de novembro","21 de abril","12 de outubro","A Independência foi proclamada em 7 de setembro de 1822."],
+[1,"Quem já morava no Brasil antes de os portugueses chegarem?","Os povos indígenas","Os italianos","Os japoneses","Os romanos","Milhões de indígenas viviam aqui, com centenas de línguas diferentes."],
+[1,"Quem construiu as grandes pirâmides de Gizé?","Os egípcios","Os gregos","Os chineses","Os vikings","Elas têm cerca de 4.500 anos e eram túmulos de faraós."],
+[2,"Quem proclamou a Independência do Brasil?","Dom Pedro I","Dom Pedro II","Dom João VI","Marechal Deodoro","Dom Pedro I deu o famoso grito às margens do riacho Ipiranga, em São Paulo."],
+[2,"Quem assinou a Lei Áurea, em 1888?","Princesa Isabel","Dom Pedro I","Getúlio Vargas","Anita Garibaldi","A Lei Áurea acabou oficialmente com a escravidão no Brasil."],
+[2,"Tiradentes fez parte de qual movimento?","Inconfidência Mineira","Guerra de Canudos","Revolta da Vacina","Guerra do Paraguai","O movimento queria a independência de Minas em relação a Portugal, em 1789."],
+[2,"Em que ano o ser humano pisou na Lua pela primeira vez?","1969","1950","1985","2001","Foi na missão Apollo 11, em julho de 1969."],
+[2,"Qual navio famoso afundou em 1912 ao bater num iceberg?","Titanic","Santa Maria","Britannic","Queen Mary","O Titanic afundou na sua primeira viagem, indo para Nova York."],
+[3,"Quem foi o primeiro presidente do Brasil?","Deodoro da Fonseca","Getúlio Vargas","Juscelino Kubitschek","Floriano Peixoto","O Marechal Deodoro proclamou a República em 1889."],
+[3,"Quem liderou o Quilombo dos Palmares na sua fase final?","Zumbi","Lampião","Antônio Conselheiro","Chico Mendes","O Dia da Consciência Negra, 20 de novembro, lembra a morte de Zumbi."],
+[3,"Em que ano terminou a Segunda Guerra Mundial?","1945","1918","1939","1960","A guerra começou em 1939 e terminou em 1945."],
+[3,"Qual muro famoso caiu em 1989?","Muro de Berlim","Muralha da China","Muralha de Adriano","Muro das Lamentações","O Muro de Berlim dividia a cidade em duas, na Alemanha."],
+[3,"Qual presidente mandou construir Brasília?","Juscelino Kubitschek","Getúlio Vargas","Jânio Quadros","Eurico Gaspar Dutra","JK era mineiro de Diamantina e inaugurou Brasília em 1960."]],
+ciencias:[
+[1,"Qual é o astro que dá luz e calor para a Terra?","O Sol","A Lua","Marte","Um cometa","O Sol é uma estrela. Dentro dele caberiam mais de um milhão de Terras."],
+[1,"Em qual planeta nós vivemos?","Terra","Marte","Vênus","Júpiter","A Terra é o terceiro planeta a partir do Sol."],
+[1,"O que a água vira quando congela?","Gelo","Vapor","Fumaça","Areia","No nível do mar, a água pura congela a 0 °C."],
+[1,"Qual órgão bombeia o sangue pelo corpo?","Coração","Pulmão","Estômago","Fígado","O coração bate cerca de 100 mil vezes por dia."],
+[1,"Do que as plantas precisam para produzir o próprio alimento?","Luz do Sol","Escuridão","Barulho","Plástico","Esse processo se chama fotossíntese."],
+[2,"Quantos planetas tem o Sistema Solar?","8","7","9","12","Plutão passou a ser chamado de planeta-anão em 2006."],
+[2,"Qual é o maior planeta do Sistema Solar?","Júpiter","Saturno","Terra","Netuno","Dentro de Júpiter caberiam mais de mil Terras."],
+[2,"Qual gás nós precisamos respirar para viver?","Oxigênio","Hélio","Gás carbônico","Hidrogênio","O ar tem cerca de 21% de oxigênio."],
+[2,"Quantos ossos tem o corpo de um adulto?","206","106","300","412","Os bebês nascem com mais ossos. Alguns se juntam durante o crescimento."],
+[2,"Qual é o maior órgão do corpo humano?","Pele","Cérebro","Coração","Pulmão","A pele cobre o corpo inteiro e nos protege."],
+[3,"Qual é o símbolo químico do ouro?","Au","Ou","Ag","Go","Vem do latim \"aurum\". O símbolo Ag é da prata."],
+[3,"Qual planeta é conhecido como Planeta Vermelho?","Marte","Vênus","Mercúrio","Saturno","A cor vem do ferro enferrujado no solo de Marte."],
+[3,"Quais são os elementos que formam a água?","Hidrogênio e oxigênio","Carbono e oxigênio","Hidrogênio e hélio","Sódio e cloro","A fórmula é H₂O: dois hidrogênios e um oxigênio."],
+[3,"Qual parte da célula guarda o DNA dos animais?","Núcleo","Membrana","Parede celular","Cloroplasto","O DNA guarda as instruções para formar o ser vivo."],
+[3,"Qual cientista ficou famoso pela Teoria da Relatividade?","Albert Einstein","Isaac Newton","Galileu Galilei","Charles Darwin","Dela vem a fórmula E = mc²."]],
+animais:[
+[1,"Qual animal é chamado de rei da selva?","Leão","Elefante","Macaco","Zebra","Apesar do apelido, o leão vive mais nas savanas do que na selva."],
+[1,"Qual destes animais bota ovos?","Galinha","Cachorro","Vaca","Gato","Aves, peixes e a maioria dos répteis botam ovos."],
+[1,"Qual inseto produz o mel?","Abelha","Formiga","Mosca","Borboleta","As abelhas fazem o mel com o néctar das flores."],
+[1,"O que a lagarta vira depois de sair do casulo?","Borboleta","Minhoca","Besouro","Aranha","Essa mudança se chama metamorfose."],
+[1,"Qual é o animal mais alto do mundo?","Girafa","Elefante","Avestruz","Camelo","Uma girafa pode passar de 5 metros de altura."],
+[2,"Qual é o maior animal do mundo?","Baleia-azul","Elefante-africano","Tubarão-baleia","Girafa","A baleia-azul pode passar de 25 metros de comprimento."],
+[2,"Quantas patas tem uma aranha?","8","6","10","12","A aranha não é um inseto. Os insetos têm 6 patas."],
+[2,"Qual é o animal terrestre mais rápido do mundo?","Guepardo","Leão","Cavalo","Avestruz","O guepardo chega perto de 100 km/h em corridas curtas."],
+[2,"Como se chama um animal que só come plantas?","Herbívoro","Carnívoro","Onívoro","Insetívoro","A vaca, o cavalo e o coelho são herbívoros."],
+[2,"O golfinho é que tipo de animal?","Mamífero","Peixe","Réptil","Anfíbio","O golfinho respira ar e os filhotes mamam."],
+[3,"Qual é o único mamífero que consegue voar de verdade?","Morcego","Esquilo-voador","Pinguim","Avestruz","O esquilo-voador só plana. O morcego bate asas."],
+[3,"Quantos corações tem um polvo?","3","1","2","5","Dois mandam sangue para as brânquias e um para o resto do corpo."],
+[3,"Qual ave aparece na nota de 10 reais?","Arara","Garça","Beija-flor","Tucano","A garça está na nota de 5 reais, e o beija-flor na antiga nota de 1 real."],
+[3,"Qual destes animais é um anfíbio?","Sapo","Jacaré","Tartaruga","Cobra","O sapo nasce na água como girino. Os outros três são répteis."],
+[3,"Qual é o maior felino das Américas?","Onça-pintada","Puma","Jaguatirica","Lince","A onça-pintada vive na Amazônia, no Pantanal e em outras matas."]],
+portugues:[
+[1,"Quantas letras tem o nosso alfabeto?","26","24","23","28","As letras K, W e Y voltaram oficialmente ao alfabeto com o Acordo Ortográfico."],
+[1,"Quais são as vogais?","A, E, I, O, U","A, B, C, D, E","X, Y, Z","B, C, D, F, G","Quase toda palavra em português tem pelo menos uma vogal."],
+[1,"Qual é o contrário de \"alto\"?","Baixo","Grande","Largo","Forte","Palavras de sentido contrário se chamam antônimos."],
+[1,"Qual é o jeito certo de escrever o lugar onde a gente mora?","Casa","Caza","Kasa","Cassa","Entre duas vogais, o S tem som de Z."],
+[1,"Qual é o plural de \"flor\"?","Flores","Flors","Florais","Flori","Palavras terminadas em R ganham ES: flor, flores."],
+[2,"Qual é o plural de \"pão\"?","Pães","Pãos","Pões","Pãoses","Outras palavras fazem assim também: cão, cães; alemão, alemães."],
+[2,"Qual palavra é um sinônimo de \"feliz\"?","Contente","Triste","Cansado","Bravo","Sinônimos são palavras com sentido parecido."],
+[2,"Qual destas palavras é um verbo?","Correr","Mesa","Bonito","Ontem","O verbo indica ação, estado ou fenômeno da natureza."],
+[2,"Quantas sílabas tem a palavra \"borboleta\"?","4","3","5","6","Bor-bo-le-ta: quatro sílabas."],
+[2,"Qual sinal usamos no fim de uma pergunta?","Ponto de interrogação","Ponto final","Vírgula","Dois-pontos","O ponto de exclamação serve para mostrar surpresa ou emoção."],
+[3,"Como se chama um conjunto de lobos?","Alcateia","Cardume","Enxame","Manada","Cardume é de peixes e enxame é de abelhas."],
+[3,"Qual frase está correta?","Faz dois anos que moro aqui.","Fazem dois anos que moro aqui.","Faz dois ano que moro aqui.","Fazem dois ano que moro aqui.","O verbo \"fazer\", quando indica tempo, fica sempre no singular."],
+[3,"Qual palavra é proparoxítona?","Lâmpada","Café","Escola","Jardim","A sílaba forte é a antepenúltima. Toda proparoxítona leva acento."],
+[3,"Complete: \"Ela entrou em casa ___ estava chovendo.\"","porque","por que","porquê","por quê","Usamos \"porque\", junto e sem acento, para dar uma explicação."],
+[3,"Qual figura de linguagem aparece em \"Já te falei mil vezes\"?","Hipérbole","Metáfora","Onomatopeia","Ironia","Hipérbole é um exagero usado de propósito."]],
+artes:[
+[1,"Misturando azul e amarelo, qual cor aparece?","Verde","Roxo","Laranja","Marrom","Azul e amarelo são cores primárias. Verde é uma cor secundária."],
+[1,"Misturando vermelho e amarelo, qual cor aparece?","Laranja","Verde","Roxo","Rosa","Já o vermelho com azul dá roxo."],
+[1,"Qual destes instrumentos tem cordas?","Violão","Tambor","Flauta","Pandeiro","O violão mais comum tem 6 cordas."],
+[1,"Qual festa tem quadrilha, fogueira e milho?","Festa Junina","Carnaval","Páscoa","Natal","As festas juninas acontecem em junho, com muita comida típica."],
+[1,"Como se chama o teatro feito com bonecos de mão?","Teatro de fantoches","Ópera","Balé","Cinema","No Nordeste existe um tipo muito famoso: o mamulengo."],
+[2,"Quantas teclas tem um piano comum?","88","66","100","52","São 52 teclas brancas e 36 pretas."],
+[2,"Quem pintou a Mona Lisa?","Leonardo da Vinci","Michelangelo","Pablo Picasso","Van Gogh","O quadro está no Museu do Louvre, em Paris."],
+[2,"Quem criou a Turma da Mônica?","Mauricio de Sousa","Ziraldo","Monteiro Lobato","Walt Disney","A Mônica foi inspirada na filha do próprio Mauricio."],
+[2,"Quem escreveu as histórias do Sítio do Picapau Amarelo?","Monteiro Lobato","Machado de Assis","Cecília Meireles","Ruth Rocha","A boneca Emília é uma das personagens mais queridas."],
+[2,"Quantas notas musicais existem de Dó até Si?","7","5","8","10","Dó, Ré, Mi, Fá, Sol, Lá e Si."],
+[3,"Qual pintora brasileira fez o quadro Abaporu?","Tarsila do Amaral","Anita Malfatti","Djanira","Lygia Clark","O Abaporu foi pintado em 1928."],
+[3,"Quem escreveu Dom Casmurro?","Machado de Assis","José de Alencar","Jorge Amado","Guimarães Rosa","O livro conta a história de Bentinho e Capitu."],
+[3,"Qual escultor fez os Doze Profetas de Congonhas, em Minas Gerais?","Aleijadinho","Mestre Vitalino","Victor Brecheret","Michelangelo","As esculturas foram feitas em pedra-sabão."],
+[3,"Qual pintor fez o quadro A Noite Estrelada?","Van Gogh","Monet","Picasso","Rembrandt","Van Gogh pintou esse quadro em 1889."],
+[3,"Quem escreveu Grande Sertão: Veredas?","Guimarães Rosa","Graciliano Ramos","Carlos Drummond de Andrade","Érico Veríssimo","O autor nasceu em Cordisburgo, em Minas Gerais."]],
+esportes:[
+[1,"Quantos jogadores de cada time começam uma partida de futebol?","11","10","9","12","São 10 na linha e 1 goleiro."],
+[1,"Em qual esporte se faz uma cesta?","Basquete","Vôlei","Futebol","Tênis","O aro do basquete fica a 3,05 metros do chão."],
+[1,"Qual esporte se pratica dentro de uma piscina?","Natação","Judô","Ciclismo","Golfe","Crawl, costas, peito e borboleta são os quatro estilos."],
+[1,"Qual jogador brasileiro é chamado de Rei do Futebol?","Pelé","Zico","Garrincha","Romário","Pelé ganhou três Copas do Mundo: 1958, 1962 e 1970."],
+[1,"Que cartão expulsa o jogador no futebol?","Vermelho","Amarelo","Azul","Verde","Dois cartões amarelos no mesmo jogo também causam expulsão."],
+[2,"Quantos jogadores de cada time ficam na quadra no vôlei?","6","5","7","11","No vôlei de praia são só 2 de cada lado."],
+[2,"Quantos anéis tem o símbolo das Olimpíadas?","5","4","6","7","Os cinco anéis representam a união dos continentes."],
+[2,"De quantos em quantos anos acontecem os Jogos Olímpicos de Verão?","4","2","3","5","A Copa do Mundo de futebol também acontece a cada 4 anos."],
+[2,"Em qual cidade brasileira foram as Olimpíadas de 2016?","Rio de Janeiro","São Paulo","Brasília","Belo Horizonte","Foi a primeira Olimpíada realizada na América do Sul."],
+[2,"Qual esporte deixou Ayrton Senna famoso?","Automobilismo","Tênis","Futebol","Boxe","Senna foi três vezes campeão mundial de Fórmula 1."],
+[3,"Em que ano o Brasil ganhou a Copa do Mundo pela primeira vez?","1958","1950","1962","1970","Foi na Suécia, com Pelé aos 17 anos."],
+[3,"De qual país veio o judô?","Japão","China","Coreia do Sul","Brasil","O judô foi criado por Jigoro Kano em 1882."],
+[3,"Qual é a distância oficial de uma maratona?","42,195 km","21 km","50 km","30,5 km","A prova lembra a lenda de um mensageiro que correu até Atenas."],
+[3,"Em qual cidade surgiram os Jogos Olímpicos da Antiguidade?","Olímpia","Atenas","Roma","Esparta","Olímpia fica na Grécia, e os jogos começaram há mais de 2.700 anos."],
+[3,"Quantas casas tem um tabuleiro de xadrez?","64","32","81","100","São 8 linhas por 8 colunas."]],
+biblia:[
+[1,"Quem construiu a arca para escapar do dilúvio?","Noé","Moisés","Davi","Abraão","Noé levou a família e casais de animais. Está em Gênesis."],
+[1,"Em qual cidade Jesus nasceu?","Belém","Jerusalém","Nazaré","Roma","Jesus nasceu em Belém e cresceu em Nazaré."],
+[1,"Quem venceu o gigante Golias?","Davi","Sansão","Saul","Josué","Davi usou uma funda e uma pedra. Está em 1 Samuel 17."],
+[1,"Qual é o primeiro livro da Bíblia?","Gênesis","Êxodo","Mateus","Salmos","Gênesis conta a criação do mundo."],
+[1,"Como se chamava a mãe de Jesus?","Maria","Marta","Sara","Ester","O anjo Gabriel anunciou a Maria que ela teria um filho."],
+[2,"Quem foi engolido por um grande peixe?","Jonas","Pedro","Daniel","Elias","Jonas ficou três dias e três noites dentro do peixe."],
+[2,"Quantos discípulos Jesus escolheu como apóstolos?","12","10","7","40","Pedro, Tiago e João eram três deles."],
+[2,"Quem abriu caminho pelo mar para o povo fugir do Egito?","Moisés","Josué","José","Arão","Deus abriu o mar por meio de Moisés. Está em Êxodo 14."],
+[2,"Quem foi jogado na cova dos leões?","Daniel","Jeremias","José","Isaías","Deus fechou a boca dos leões. Está em Daniel 6."],
+[2,"Quantos dias e noites choveu no dilúvio?","40","7","12","100","A chuva caiu quarenta dias e quarenta noites."],
+[3,"Qual é o último livro da Bíblia?","Apocalipse","Judas","Malaquias","Atos","O nome quer dizer \"revelação\"."],
+[3,"Qual rei ficou conhecido pela sua grande sabedoria?","Salomão","Saul","Acabe","Herodes","Salomão era filho de Davi e construiu o templo em Jerusalém."],
+[3,"Quem foi vendido pelos próprios irmãos e virou governador no Egito?","José","Benjamim","Jacó","Esaú","Anos depois, José perdoou os irmãos. Está em Gênesis."],
+[3,"Qual rainha arriscou a vida para salvar o seu povo?","Ester","Rute","Débora","Jezabel","Ester falou com o rei da Pérsia para salvar os judeus."],
+[3,"Em qual rio Jesus foi batizado?","Jordão","Nilo","Eufrates","Tigre","João Batista batizou Jesus no rio Jordão."]]
+};
+
+var ASS={geografia:["🌎","Geografia"],historia:["🏛️","História"],ciencias:["🔬","Ciências"],animais:["🦁","Animais"],portugues:["📚","Português"],artes:["🎨","Artes"],esportes:["⚽","Esportes"],biblia:["📖","Bíblia"],mistura:["🎲","De tudo"]};
+var TOTAL=10,tema="mistura",nivel=1,jeito="frente",fila,i,pts=[0,0],trava=[0,0],nomes=["",""],q,aberto=false,vence=0,prox=0,rev;
+Object.keys(ASS).forEach(function(k){ var b=document.createElement("button"),e=document.createElement("b"); b.className="op"+(k===tema?" on":""); b.dataset.v=k; e.textContent=ASS[k][0]; b.appendChild(e); b.appendChild(document.createTextNode(ASS[k][1])); $("temas").appendChild(b); });
+escolha($("temas"),function(v){ tema=v; }); escolha($("niveis"),function(v){ nivel=+v; }); escolha($("jeito"),function(v){ jeito=v; });
+[1,2].forEach(function(n){ var l=$("l"+n); ["topo","perg","ops","aviso"].forEach(function(c){ var d=document.createElement("div"); d.className=c; l.appendChild(d); }); var s=document.createElement("span"),b=document.createElement("b"); l.children[0].appendChild(s); l.children[0].appendChild(b); });
+function comecar(){
+  var a=[]; (tema==="mistura"?Object.keys(BANCO):[tema]).forEach(function(k){ a=a.concat(BANCO[k].filter(function(x){ return x[0]<=nivel; })); }); fila=sorteia(a); 
+  /* um assunto só tem 5 perguntas fáceis: completa com as mais difíceis, sem repetir */
+  if(fila.length<TOTAL+3&&tema!=="mistura") fila=fila.concat(sorteia(BANCO[tema].filter(function(x){ return x[0]>nivel; })).sort(function(x,y){ return x[0]-y[0]; }));
+  nomes=[$("n1").value.trim()||"Jogador 1",$("n2").value.trim()||"Jogador 2"]; pts=[0,0];i=0;rev=[]; $("l1").classList.toggle("vira",jeito==="frente"); telas("jogo"); mostra();
+}
+function cada(f){ f($("l1"),0); f($("l2"),1); }
+function mostra(){
+  q=fila[i];trava=[0,0];aberto=true;prox=0; $("num").textContent=i<TOTAL?"Pergunta "+(i+1)+" de "+TOTAL:"Desempate!"; $("pular").textContent="Pular ⏭"; var o=sorteia([q[2],q[3],q[4],q[5]]);
+  cada(function(l,n){ l.children[0].firstChild.textContent=nomes[n]; l.children[0].lastChild.textContent=pts[n]; l.children[1].textContent=q[1]; l.children[3].textContent="";
+    var c=l.children[2]; c.textContent=""; o.forEach(function(r,k){ var b=document.createElement("button"),t=document.createElement("span"); b.className="alt"; b.dataset.r=r; t.className="tecla"; t.textContent=(n?["7","8","9","0"]:["1","2","3","4"])[k]; b.appendChild(t); b.appendChild(document.createTextNode(r)); b.addEventListener("click",function(){ joga(n,r); }); c.appendChild(b); }); });
+}
+function joga(n,r){
+  if(!aberto||trava[n]) return; var l=$("l"+(n+1));
+  if(r===q[2]){ pts[n]++; som("certo"); revela(n); return; }
+  trava[n]=1; som("errado"); Array.prototype.forEach.call(l.children[2].children,function(b){ b.disabled=true; b.classList.add(b.dataset.r===r?"errada":"fora"); }); l.children[3].textContent="Errou! Agora é a chance de "+nomes[1-n]+".";
+  if(trava[1-n]) revela(-1);
+}
+function revela(n){
+  aberto=false; rev.push([q[1],q[2]]); cada(function(l,m){ l.children[0].lastChild.textContent=pts[m]; l.children[1].textContent=q[6]; Array.prototype.forEach.call(l.children[2].children,function(b){ b.disabled=true; if(b.dataset.r===q[2]){ b.classList.remove("fora"); b.classList.add("certa"); } else if(!b.classList.contains("errada")) b.classList.add("fora"); }); l.children[3].textContent=n<0?"Ninguém acertou desta vez.":n===m?"Ponto para você! 🎉":"Ponto de "+nomes[n]+"."; });
+  prox=4.5; $("pular").textContent="Próxima ⏭";
+}
+function avanca(){ i++; if(i>=TOTAL&&(pts[0]!==pts[1]||i>=fila.length||i>=TOTAL+5)) acaba(); else mostra(); }
+function acaba(){
+  prox=0; telas("fim"); var d=pts[0]-pts[1]; $("fimTit").textContent=d===0?"Empate! Os dois mandaram bem!":nomes[d>0?0:1]+" venceu!"; $("fimInfo").textContent=nomes[0]+" "+pts[0]+" × "+pts[1]+" "+nomes[1]; som("vitoria");
+  $("revisar").hidden=false; $("revLista").textContent=""; rev.forEach(function(e){ var l=document.createElement("li"),s=document.createElement("strong"); l.textContent=e[0]+" "; s.textContent=e[1]; l.appendChild(s); $("revLista").appendChild(l); });
+}
+setInterval(function(){ if(prox>0&&!$("jogo").hidden){ prox-=.1; if(prox<=0) avanca(); } },100);
+$("pular").addEventListener("click",function(){ if(aberto) revela(-1); else { prox=0; avanca(); } });
+$("sair").addEventListener("click",function(){ prox=0;aberto=false; telas("inicio"); });
+document.addEventListener("keydown",function(e){ if($("jogo").hidden) return; var a="1234".indexOf(e.key),b="7890".indexOf(e.key),n=a>=0?0:1,k=a>=0?a:b; if(k<0||e.key.length!==1) return; var t=$("l"+(n+1)).children[2].children[k]; if(t&&!t.disabled) t.click(); });
+$("comecar").addEventListener("click",comecar); $("denovo").addEventListener("click",comecar); $("outro").addEventListener("click",function(){ telas("inicio"); });
+
+})();
+</script>
+<script>
+(function(){
+  var wrap=document.getElementById('installWrap'), btn=document.getElementById('installBtn');
+  if(!wrap||!btn) return;
+  var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone;
+  if(standalone) return;
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; wrap.hidden=false; });
+  btn.addEventListener('click',function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; wrap.hidden=true; });
+  });
+  window.addEventListener('appinstalled',function(){ wrap.hidden=true; });
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
+    btn.textContent='📲 No iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início';
+    btn.disabled=true; wrap.hidden=false;
+  }
+})();
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
+
+<!-- Ajuda: Como jogar -->
+<style>
+#ajudaBox{position:fixed;inset:0;z-index:9999;background:rgba(5,6,15,.82);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#ajudaBox.on{display:flex}
+#ajudaCard{max-width:440px;width:100%;max-height:88vh;overflow:auto;background:#141634;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:20px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;text-align:left}
+#ajudaCard h2{margin:0 0 6px;font-size:20px}
+#ajudaCard h3{margin:14px 0 4px;font-size:14px;color:#ffd166;text-transform:uppercase;letter-spacing:.04em}
+#ajudaCard p{margin:0}
+#ajudaCard ul{margin:0;padding-left:20px}
+#ajudaCard li{margin:2px 0}
+#ajudaFechar{margin-top:16px;width:100%;padding:11px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff6ec7,#ffd166);color:#1a0b2e;font-weight:800;font-size:15px;cursor:pointer}
+</style>
+<div id="ajudaBox" role="dialog" aria-modal="true" aria-labelledby="ajudaTit"><div id="ajudaCard">
+<h2 id="ajudaTit">Como jogar: Quiz em Dupla</h2>
+<p>Acertar a resposta antes do outro jogador.</p>
+<h3>No computador</h3><ul><li>O Jogador 1 usa as teclas 1, 2, 3 e 4.</li><li>O Jogador 2 usa as teclas 7, 8, 9 e 0.</li></ul>
+<h3>No celular</h3><ul><li>Ponham o celular na mesa, no meio dos dois.</li><li>Cada um toca nas respostas do seu lado.</li></ul>
+<h3>Dicas</h3><ul><li>Quem erra espera a próxima pergunta.</li><li>São 10 perguntas. Se empatar, tem desempate.</li></ul>
+<button id="ajudaFechar">Entendi</button>
+</div></div>
+<script>
+(function(){var b=document.getElementById('ajudaBtn'),bx=document.getElementById('ajudaBox');
+function abre(e){if(e){e.stopPropagation();}bx.classList.add('on');}
+function fecha(){bx.classList.remove('on');}
+b.addEventListener('click',abre);
+document.getElementById('ajudaFechar').addEventListener('click',fecha);
+bx.addEventListener('click',function(e){if(e.target===bx)fecha();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bx.classList.contains('on'))fecha();});
+})();
+</script>
+
+</body>
+</html>
