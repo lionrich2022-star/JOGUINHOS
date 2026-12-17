@@ -108,7 +108,7 @@ footer{color:var(--muted);font-size:.78rem;font-weight:600;text-align:center}
 .ouvir-jogo{align-self:center;justify-self:center;border:2px solid var(--line);background:var(--panel);border-radius:99px;min-height:44px;padding:6px 18px;font-weight:800;font-size:.95rem;cursor:pointer;margin:0 auto}
 #cartaoEdge{border:2px solid var(--accent);background:var(--accent-soft);border-radius:18px;padding:12px 14px;display:grid;gap:6px;text-align:left}#cartaoEdge[hidden]{display:none}#cartaoEdge p{margin:0;font-weight:600;font-size:.94rem;line-height:1.4}#cartaoEdge div{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
 #cartaoEdge a,#cartaoEdge button{min-height:42px;display:inline-flex;align-items:center;border-radius:99px;padding:0 18px;font-weight:800;font-size:.92rem;text-decoration:none;cursor:pointer;border:2px solid var(--line);background:var(--panel);color:var(--text);font-family:inherit}#cartaoEdge a{background:#6d28d9;border-color:#6d28d9;color:#fff}
-#recadoVoz{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10000;background:#14152e;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:10px 20px;font-weight:800;font-size:.95rem;width:max-content;max-width:90vw;text-align:center}#recadoVoz[hidden]{display:none}
+#recadoVoz{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10000;background:#14152e;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:10px 20px;font-weight:800;font-size:.95rem;width:max-content;max-width:min(90vw,430px);line-height:1.35;text-align:center}#recadoVoz[hidden]{display:none}
 
 </style>
 </head>
@@ -118,7 +118,7 @@ footer{color:var(--muted);font-size:.78rem;font-weight:600;text-align:center}
   <div class="hbtns">
     <a class="icon-btn" href="../" aria-label="Todos os joguinhos" title="Todos os joguinhos">🏠</a>
     <button class="icon-btn" id="ajudaBtn" aria-label="Como jogar" title="Como jogar">❓</button>
-    <button class="icon-btn" id="narraBtn" aria-label="Narração com voz">🗣️</button>
+    <button class="icon-btn" id="narraBtn" aria-label="Narração com voz">📢</button>
     <button class="icon-btn" id="soundBtn" aria-label="Ligar ou desligar o som" title="Som">🔊</button>
     <button class="icon-btn" id="themeBtn" aria-label="Trocar tema" title="Trocar tema">☀️</button>
   </div>
@@ -276,7 +276,7 @@ var SLUG="mapa";
   $("soundBtn").textContent = somLigado?"🔊":"🔇";
   $("soundBtn").addEventListener("click",function(){ somLigado=!somLigado; lsSet(SLUG+"-som",somLigado?"on":"off"); $("soundBtn").textContent=somLigado?"🔊":"🔇"; som("clique"); });
   /* ---- narração com a voz do aparelho: de graça e sem arquivos de áudio ---- */
-  var SSN=window.speechSynthesis,temFala=!!(SSN&&window.SpeechSynthesisUtterance),narraLig=lsGet("joguinhos-narra")!=="off",filaN=0,falaAtual=null,narrAtiva=false,narrFim=null;
+  var SSN=window.speechSynthesis,temFala=!!(SSN&&window.SpeechSynthesisUtterance),narraLig=lsGet("joguinhos-narra")!=="off",filaN=0,falaAtual=null,narrAtiva=false,narrFim=null,narrMuda=false;
   function vozesN(){ try{ return temFala?SSN.getVoices():[]; }catch(e){ return []; } }
   /* as vozes "Natural" do Edge são as mais bonitas, mas precisam de internet */
   function melhorVoz(re,so){ var v=vozesN().filter(function(x){ return re.test(x.lang)&&(!so||x.localService); }); if(navigator.onLine===false&&v.some(function(x){ return x.localService; })) v=v.filter(function(x){ return x.localService; });
@@ -291,31 +291,32 @@ var SLUG="mapa";
   function pararNarra(){ filaN++; if(temFala&&(SSN.speaking||SSN.pending)) SSN.cancel(); fimNarra(); }
   /* partes: texto, ou lista de textos e {en:"palavra em inglês"}. opc.forca fala mesmo com a narração desligada */
   function narra(partes,opc){
-    opc=opc||{}; if(!temFala) return; var ocupada=SSN.speaking||SSN.pending; pararNarra(); if((!narraLig&&!opc.forca)||semVozPt()) return;
+    opc=opc||{}; if(!temFala) return; if(opc.forca) narrMuda=false; if(narrMuda) return; var ocupada=SSN.speaking||SSN.pending; pararNarra(); if((!narraLig&&!opc.forca)||semVozPt()) return;
     var eu=filaN,ps=[].concat(partes).map(function(p){ return p.en?p:{pt:paraFala(p)}; }).filter(function(p){ return p.en?!!melhorVoz(/^en/i):!!p.pt; }),k=0; if(!ps.length) return;
     narrAtiva=true; narrFim=opc.fim||null;
-    function prox(so){
-      if(eu!==filaN) return; if(k>=ps.length){ fimNarra(); return; }
-      var p=ps[k],u=new SpeechSynthesisUtterance(p.en||p.pt),v=melhorVoz(p.en?/^en/i:/^pt/i,so===true),comecou=false,acabou=false; falaAtual=u;
+    function vozesPara(re){ var l=[melhorVoz(re),melhorVoz(re,true)]; l=l.filter(function(v,n){ return v&&l.indexOf(v)===n; }); l.push(null); return l; }
+    function prox(t){
+      if(eu!==filaN) return; if(k>=ps.length){ fimNarra(); return; } t=t||0;
+      var p=ps[k],cand=vozesPara(p.en?/^en/i:/^pt/i),u=new SpeechSynthesisUtterance(p.en||p.pt),v=cand[t],comecou=false,acabou=false; falaAtual=u;
       u.lang=p.en?"en-US":"pt-BR"; if(v) u.voice=v; u.rate=p.en?.75:1; if(p.en) u.pitch=1.15;
       function segueN(){ if(acabou||eu!==filaN) return; acabou=true; k++; prox(); }
-      u.onstart=function(){ comecou=true; }; u.onend=segueN;
-      /* voz da internet falhou: tenta a voz guardada no aparelho */
-      u.onerror=function(){ if(acabou||eu!==filaN) return; if(!comecou&&so!==true&&melhorVoz(p.en?/^en/i:/^pt/i,true)){ acabou=true; prox(true); } else segueN(); };
+      /* a voz não saiu: tenta outra voz do aparelho e, se nenhuma falar, avisa */
+      function falhou(){ if(acabou||eu!==filaN) return; acabou=true; if(SSN.speaking||SSN.pending) SSN.cancel(); if(t+1<cand.length){ setTimeout(function(){ prox(t+1); },60); return; } narrMuda=true; fimNarra(); recadoVoz(/Claude\//.test(navigator.userAgent)?"O navegador do Claude não toca voz. Abra no Chrome ou no Edge.":"A voz não saiu neste navegador. Tente o Chrome ou o Edge."); }
+      u.onstart=function(){ comecou=true; }; u.onend=function(){ if(comecou) segueN(); else falhou(); };
+      u.onerror=function(){ if(comecou) segueN(); else falhou(); };
       SSN.speak(u);
-      /* nunca deixa o jogo esperando uma voz que não veio */
-      setTimeout(function(){ if(!comecou&&!SSN.speaking) segueN(); },3000); setTimeout(segueN,6000+u.text.length*140);
+      setTimeout(function(){ if(!comecou) falhou(); },4000); setTimeout(segueN,6000+u.text.length*140);
     }
-    var espera=opc.espera||(ocupada?80:0); if(espera) setTimeout(prox,espera); else prox();
+    var espera=opc.espera||(ocupada?80:0); if(espera) setTimeout(function(){ prox(); },espera); else prox();
   }
   if(temFala) vozesN();
-  function recadoVoz(t){ var r=$("recadoVoz"); if(!r){ r=document.createElement("div"); r.id="recadoVoz"; r.setAttribute("role","status"); document.body.appendChild(r); } r.textContent=t; r.hidden=false; clearTimeout(r.t); r.t=setTimeout(function(){ r.hidden=true; },4200); }
+  function recadoVoz(t){ var r=$("recadoVoz"); if(!r){ r=document.createElement("div"); r.id="recadoVoz"; r.setAttribute("role","status"); document.body.appendChild(r); } r.textContent=t; r.hidden=false; clearTimeout(r.t); r.t=setTimeout(function(){ r.hidden=true; },6000); }
   function pintaNarra(){ var b=$("narraBtn"); b.classList.toggle("desl",!narraLig); b.setAttribute("aria-pressed",narraLig); if($("vozD")) $("vozD").classList.toggle("desl",!narraLig); b.title=narraLig?"Narração ligada":"Narração desligada"; }
   (function(){
     var b=$("narraBtn"); pintaNarra();
-    b.addEventListener("click",function(){ narraLig=!narraLig; lsSet("joguinhos-narra",narraLig?"on":"off"); pintaNarra(); if(!narraLig){ pararNarra(); recadoVoz("Narração desligada"); } else if(semVozPt()) recadoVoz("Este aparelho não tem voz em português."); else { recadoVoz("Narração ligada"); narra("Narração ligada!"); } if($("cartaoEdge")) $("cartaoEdge").hidden=!narraLig; });
+    b.addEventListener("click",function(){ narraLig=!narraLig; lsSet("joguinhos-narra",narraLig?"on":"off"); pintaNarra(); if(!narraLig){ pararNarra(); recadoVoz("Narração desligada"); } else if(semVozPt()) recadoVoz("Este aparelho não tem voz em português."); else { recadoVoz("Narração ligada"); narra("Narração ligada!",{forca:true}); } if($("cartaoEdge")) $("cartaoEdge").hidden=!narraLig; });
     /* botão para ouvir as instruções, para quem ainda não sabe ler */
-    var lead=document.querySelector("#inicio .lead"),o=document.createElement("button"); o.type="button"; o.className="ouvir-jogo"; o.id="ouvirJogo"; function texto(f){ o.textContent=f?"⏹️ Parar":"🗣️ Ouvir como se joga"; } texto(false);
+    var lead=document.querySelector("#inicio .lead"),o=document.createElement("button"); o.type="button"; o.className="ouvir-jogo"; o.id="ouvirJogo"; function texto(f){ o.textContent=f?"⏹️ Parar":"📢 Ouvir como se joga"; } texto(false);
     if(temFala) lead.insertAdjacentElement("afterend",o);
     o.addEventListener("click",function(){
       if(narrAtiva){ pararNarra(); return; } if(semVozPt()){ recadoVoz("Este aparelho não tem voz em português."); return; }
@@ -326,7 +327,7 @@ var SLUG="mapa";
     var ua=navigator.userAgent,comp=!/Android|iPhone|iPad|iPod|Mobile/i.test(ua)&&!(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
     if(comp&&!/Edg\//.test(ua)&&temFala&&lsGet("joguinhos-edge")!=="visto"){
       var c=document.createElement("aside"); c.id="cartaoEdge"; c.setAttribute("aria-label","Dica de voz"); c.hidden=!narraLig;
-      var t=document.createElement("b"),p=document.createElement("p"),d=document.createElement("div"),f=document.createElement("button"); t.textContent="🗣️ Quer uma voz mais bonita?"; p.textContent="No computador, a narração fica mais natural no navegador Microsoft Edge."; f.type="button"; f.textContent="Agora não"; f.id="edgeFechar";
+      var t=document.createElement("b"),p=document.createElement("p"),d=document.createElement("div"),f=document.createElement("button"); t.textContent="📢 Quer uma voz mais bonita?"; p.textContent="No computador, a narração fica mais natural no navegador Microsoft Edge."; f.type="button"; f.textContent="Agora não"; f.id="edgeFechar";
       f.addEventListener("click",function(){ lsSet("joguinhos-edge","visto"); c.remove(); });
       if(/Windows/.test(ua)&&/^http/.test(location.protocol)){ var a=document.createElement("a"); a.id="edgeAbrir"; a.href="microsoft-edge:"+location.href; a.textContent="Abrir no Edge"; a.addEventListener("click",pararNarra); d.appendChild(a); }
       d.appendChild(f); c.appendChild(t); c.appendChild(p); c.appendChild(d); $("inicio").appendChild(c); o.insertAdjacentElement(temFala?"afterend":"beforebegin",c);
@@ -503,7 +504,7 @@ if('serviceWorker' in navigator){
 <p>Aprender onde fica cada estado, a sigla e a capital.</p>
 <h3>No computador</h3><ul><li>Escolha o que quer fazer e clique em Começar.</li><li>Clique no estado ou na resposta certa.</li></ul>
 <h3>No celular</h3><ul><li>Escolha o que quer fazer e toque em Começar.</li><li>Toque no estado ou na resposta certa.</li></ul>
-<h3>Dicas</h3><ul><li>Comece por Explorar o mapa: lá você conhece todos os estados.</li><li>Cada cor é uma região do Brasil.</li><li>O desenho do mapa é simplificado. Os estados pequenos têm uma bolinha no mar para facilitar o toque.</li><li>O botão 🗣️ liga e desliga a narração.</li></ul>
+<h3>Dicas</h3><ul><li>Comece por Explorar o mapa: lá você conhece todos os estados.</li><li>Cada cor é uma região do Brasil.</li><li>O desenho do mapa é simplificado. Os estados pequenos têm uma bolinha no mar para facilitar o toque.</li><li>O botão 📢 liga e desliga a narração.</li></ul>
 <button id="ajudaFechar">Entendi</button>
 </div></div>
 <script>
