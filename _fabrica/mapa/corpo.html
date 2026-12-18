@@ -1,0 +1,26 @@
+<section class="tela" id="inicio">
+  <p class="lead">Aprenda os 26 estados, o Distrito Federal e as capitais.</p>
+  <div class="rot" id="rotModo">O que você quer fazer?</div>
+  <div class="modos" id="modos" role="group" aria-labelledby="rotModo">
+    <button class="op on" data-v="livre"><b>🧭</b>Explorar o mapa</button><button class="op" data-v="ache"><b>📍</b>Ache o estado</button><button class="op" data-v="capital"><b>🏙️</b>Capitais</button><button class="op" data-v="sigla"><b>🔤</b>Siglas</button>
+  </div>
+  <div class="nm-row"><label class="nm-label" for="nome">Jogador:</label><input class="nm-input" id="nome" maxlength="12" placeholder="Seu nome" autocomplete="off"></div>
+  <button class="big-btn" id="comecar">Começar</button>
+  <section class="rk-card" aria-label="Ranking"><div class="rk-title">🏆 Ranking</div><div id="rkList"></div></section>
+</section><section class="tela" id="jogo" hidden>
+<div class="placar" id="placar"><div class="chip"><span>Pergunta</span><b id="num">1/10</b></div><div class="chip"><span>Pontos</span><b id="pts">0</b></div><div class="chip"><span>Seguidas</span><b id="seg">0</b></div></div>
+  <div id="enun" aria-live="polite"></div>
+  <svg id="mapa" viewBox="2 2 440 400" role="group" aria-label="Mapa simplificado do Brasil"></svg>
+  <div class="legenda" id="legenda"></div>
+  <div id="opcoes" class="duas"></div>
+  <div id="saber" role="status" hidden></div>
+  <button class="big-btn" id="proxima" hidden>Próxima</button>
+  <button class="sec-btn" id="sair" hidden>Voltar ao começo</button>
+</section>
+<section class="tela fim" id="fim" hidden>
+  <div class="emoji" id="fimEmoji"></div><div class="grande" id="fimTit"></div>
+  <p class="lead" id="fimInfo"></p><div class="rk-line" id="fimRank"></div>
+  <button class="big-btn" id="denovo">Jogar de novo</button>
+  <button class="sec-btn" id="outro">Voltar ao começo</button>
+  <div class="revisar" id="revisar" hidden><h2>Para aprender</h2><ul id="revLista"></ul></div>
+</section>

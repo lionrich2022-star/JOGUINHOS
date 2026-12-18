@@ -1,0 +1,6 @@
+// imita o serviço de tempo real, para testar sem internet
+const http=require('http'),{WebSocketServer}=require('ws');let ev=0,queda=0;const subs=new Map();
+const H={'access-control-allow-origin':'*','access-control-allow-headers':'*'};
+const s=http.createServer((q,r)=>{ if(q.method==='OPTIONS'){r.writeHead(204,H);return r.end()} if(q.url==='/n'){r.writeHead(200,H);return r.end(String(ev))} if(q.url==='/cai'){for(const w of wss.clients)w.terminate();r.writeHead(200,H);return r.end('ok')} if(q.url==='/falha'){queda=6;r.writeHead(200,H);return r.end('ok')}
+ let b='';q.on('data',d=>b+=d).on('end',()=>{ if(queda>0){queda--;r.writeHead(503,H);return r.end()} setTimeout(()=>{for(const m of JSON.parse(b).messages){ev++;for(const w of subs.get('realtime:'+m.topic)||[]){if(w.readyState===1){ev++;w.send(JSON.stringify({ref:null,topic:'realtime:'+m.topic,event:'broadcast',payload:{type:'broadcast',event:m.event,payload:m.payload}}))}}}},30+Math.random()*120); r.writeHead(202,H);r.end() })});
+const wss=new WebSocketServer({server:s});wss.on('connection',w=>{w.on('message',d=>{const m=JSON.parse(d);if(m.event==='phx_join'){if(!subs.has(m.topic))subs.set(m.topic,new Set());subs.get(m.topic).add(w)}w.send(JSON.stringify({topic:m.topic,event:'phx_reply',ref:m.ref,payload:{status:'ok',response:{}}}))});w.on('close',()=>subs.forEach(x=>x.delete(w)))});s.listen(8098);

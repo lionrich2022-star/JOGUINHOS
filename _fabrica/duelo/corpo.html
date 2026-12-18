@@ -1,0 +1,16 @@
+<section class="tela" id="inicio">
+  <p class="lead">Dois jogadores no mesmo aparelho. Quem acertar primeiro ganha o ponto!</p>
+  <div class="nomes"><label>💗 Jogador 1<input class="nm-input" id="n1" maxlength="12" placeholder="Nome" autocomplete="off"></label><label>💙 Jogador 2<input class="nm-input" id="n2" maxlength="12" placeholder="Nome" autocomplete="off"></label></div>
+  <div class="rot" id="rotT">Assunto</div><div class="temas" id="temas" role="group" aria-labelledby="rotT"></div>
+  <div class="rot" id="rotN">Perguntas</div>
+  <div class="seg" id="niveis" role="group" aria-labelledby="rotN"><button class="op on" data-v="1">Fáceis</button><button class="op" data-v="2">Fáceis e médias</button><button class="op" data-v="3">Todas</button></div>
+  <div class="rot" id="rotL">No celular, vocês vão ficar</div>
+  <div class="seg" id="jeito" role="group" aria-labelledby="rotL"><button class="op on" data-v="frente">Frente a frente</button><button class="op" data-v="lado">Do mesmo lado</button></div>
+  <button class="big-btn" id="comecar">Começar o duelo</button>
+</section>
+<section id="jogo" hidden><div id="arena">
+  <div class="lado" id="l1"></div>
+  <div class="meio"><button id="sair">✕ Sair</button><span id="num"></span><button id="vozD" class="icon-btn" aria-label="Ligar ou desligar a narração">📢</button><button id="pular">Pular ⏭</button></div>
+  <div class="lado" id="l2"></div>
+</div></section>
+<section class="tela fim" id="fim" hidden><div class="emoji">🏆</div><div class="grande" id="fimTit"></div><p class="lead" id="fimInfo"></p><button class="big-btn" id="denovo">Revanche!</button><button class="sec-btn" id="outro">Voltar ao começo</button><div class="revisar" id="revisar" hidden><h2>Para aprender</h2><ul id="revLista"></ul></div></section>

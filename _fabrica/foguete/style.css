@@ -1,0 +1,15 @@
+.contas{grid-template-columns:repeat(5,1fr)}.contas{display:grid;gap:8px}.contas .op b{font-family:var(--font-display);font-weight:800}
+.contas .op{font-size:.76rem;padding:6px 1px}
+.cena{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);height:clamp(200px,36dvh,330px)}
+#cv{display:block;width:100%;height:100%}
+#lugar{position:absolute;left:12px;top:10px;background:rgba(10,12,40,.72);color:#fff;border-radius:99px;padding:4px 12px;font-weight:800;font-size:.86rem}
+#aviso{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.25rem;text-shadow:0 2px 8px #000,0 0 3px #000;pointer-events:none}
+.comb{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.86rem}
+.comb div{flex:1;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.comb i{display:block;height:100%;background:linear-gradient(90deg,#f97316,#fbbf24);border-radius:99px;transform-origin:left}
+.comb.pouco i{background:#ef4444}
+#conta{text-align:center;font-family:var(--font-display);font-weight:800;font-size:clamp(2.1rem,10vw,2.9rem);line-height:1.1;font-variant-numeric:tabular-nums}
+#opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.num{min-height:62px;border-radius:18px;border:2px solid var(--line);background:var(--panel);font-family:var(--font-display);font-weight:800;font-size:1.6rem;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:var(--shadow)}
+.num:active{transform:scale(.97)}.num.certa{border-color:var(--good);background:var(--good-soft)}.num.errada{border-color:var(--bad);background:var(--bad-soft)}
+.revisar li{font-size:1.1rem;font-weight:800}

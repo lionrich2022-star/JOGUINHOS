@@ -1,0 +1,20 @@
+<section class="tela" id="inicio">
+  <p class="lead">Encontre as palavras escondidas no meio das letras!</p>
+  <div class="rot" id="rotT">Tema</div><div class="temas" id="temas" role="group" aria-labelledby="rotT"></div>
+  <div class="rot" id="rotN">Tamanho</div>
+  <div class="seg" id="niveis" role="group" aria-labelledby="rotN"><button class="op on" data-v="1">Pequeno<br>6 palavras</button><button class="op" data-v="2">Médio<br>8 palavras</button><button class="op" data-v="3">Grande<br>10 palavras</button></div>
+  <div class="nm-row"><label class="nm-label" for="nome">Jogador:</label><input class="nm-input" id="nome" maxlength="12" placeholder="Seu nome" autocomplete="off"></div>
+  <button class="big-btn" id="comecar">Começar</button>
+  <section class="rk-card" aria-label="Ranking"><div class="rk-title">🏆 Ranking</div><div id="rkList"></div></section>
+</section><section class="tela" id="jogo" hidden><div class="placar"><div class="chip"><span>Achou</span><b id="num">1/10</b></div><div class="chip"><span>Tempo</span><b id="pts">0</b></div><div class="chip"><span>Dicas</span><b id="seg">0</b></div></div>
+  <div id="grade" aria-label="Letras do caça-palavras"></div>
+  <ul class="lista" id="lista"></ul>
+  <button class="sec-btn" id="dica">💡 Dica: mostrar onde começa</button>
+  <button class="sec-btn" id="sair">Voltar ao começo</button>
+</section><section class="tela fim" id="fim" hidden>
+  <div class="emoji" id="fimEmoji"></div><div class="grande" id="fimTit"></div>
+  <p class="lead" id="fimInfo"></p><div class="rk-line" id="fimRank"></div>
+  <button class="big-btn" id="denovo">Jogar de novo</button>
+  <button class="sec-btn" id="outro">Voltar ao começo</button>
+  <div class="revisar" id="revisar" hidden><h2>Para aprender</h2><ul id="revLista"></ul></div>
+</section>

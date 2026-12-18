@@ -1,0 +1,28 @@
+<section class="tela" id="inicio">
+  <p class="lead">Leia a dica e descubra a palavra, letra por letra. Cada erro estoura um balão do ursinho!</p>
+  <div class="rot" id="rotTema">Escolha o assunto</div>
+  <div class="temas" id="temas" role="group" aria-labelledby="rotTema"></div>
+  <div class="nm-row"><label class="nm-label" for="nome">Jogador:</label><input class="nm-input" id="nome" maxlength="12" placeholder="Seu nome" autocomplete="off"></div>
+  <button class="big-btn" id="comecar">Começar</button>
+  <section class="rk-card" aria-label="Ranking"><div class="rk-title">🏆 Ranking</div><div id="rkList"></div></section>
+</section>
+<section class="tela" id="jogo" hidden>
+  <div class="placar"><div class="chip"><span>Palavras</span><b id="qtd">0</b></div><div class="chip"><span>Pontos</span><b id="pts">0</b></div><div class="chip"><span>Balões</span><b id="bal">6</b></div></div>
+  <div class="cena"><svg viewBox="0 0 406 280" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ursinho voando segurado por balões">
+<g fill="#fff" opacity=".55"><ellipse cx="70" cy="70" rx="34" ry="12"/><ellipse cx="86" cy="60" rx="20" ry="13"/><ellipse cx="330" cy="104" rx="36" ry="12"/><ellipse cx="316" cy="94" rx="20" ry="13"/></g>
+<path d="M-900 250 Q-300 215 0 246 Q100 222 206 240 T406 234 Q800 262 1300 236 V290 H-900z" fill="#4caf63"/><path d="M-900 262 Q-300 240 0 258 Q120 244 230 256 T406 250 Q800 270 1300 252 V290 H-900z" fill="#3b934f"/>
+<rect x="148" y="246" width="110" height="20" rx="10" fill="#f472b6"/><rect x="156" y="250" width="94" height="6" rx="3" fill="#fff" opacity=".4"/>
+<g id="grupo"><g class="balao" id="b0"><path d="M150 65 L203 124" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none"/><ellipse cx="150" cy="44" rx="17" ry="21" fill="#ef4444"/><ellipse cx="144" cy="36" rx="4" ry="6" fill="#fff" opacity=".55"/><path d="M146 69l4-5 4 5z" fill="#ef4444"/></g><g class="balao" id="b1"><path d="M176 51 L203 124" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none"/><ellipse cx="176" cy="30" rx="17" ry="21" fill="#f59e0b"/><ellipse cx="170" cy="22" rx="4" ry="6" fill="#fff" opacity=".55"/><path d="M172 55l4-5 4 5z" fill="#f59e0b"/></g><g class="balao" id="b2"><path d="M204 45 L203 124" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none"/><ellipse cx="204" cy="24" rx="17" ry="21" fill="#22c55e"/><ellipse cx="198" cy="16" rx="4" ry="6" fill="#fff" opacity=".55"/><path d="M200 49l4-5 4 5z" fill="#22c55e"/></g><g class="balao" id="b3"><path d="M232 51 L203 124" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none"/><ellipse cx="232" cy="30" rx="17" ry="21" fill="#06b6d4"/><ellipse cx="226" cy="22" rx="4" ry="6" fill="#fff" opacity=".55"/><path d="M228 55l4-5 4 5z" fill="#06b6d4"/></g><g class="balao" id="b4"><path d="M256 67 L203 124" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none"/><ellipse cx="256" cy="46" rx="17" ry="21" fill="#8b5cf6"/><ellipse cx="250" cy="38" rx="4" ry="6" fill="#fff" opacity=".55"/><path d="M252 71l4-5 4 5z" fill="#8b5cf6"/></g><g class="balao" id="b5"><path d="M204 79 L203 124" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none"/><ellipse cx="204" cy="58" rx="17" ry="21" fill="#ec4899"/><ellipse cx="198" cy="50" rx="4" ry="6" fill="#fff" opacity=".55"/><path d="M200 83l4-5 4 5z" fill="#ec4899"/></g><g><ellipse cx="203" cy="158" rx="21" ry="23" fill="#b9793f"/><ellipse cx="203" cy="162" rx="13" ry="15" fill="#eac595"/>
+<ellipse cx="191" cy="180" rx="9" ry="7" fill="#a5672f"/><ellipse cx="215" cy="180" rx="9" ry="7" fill="#a5672f"/>
+<path d="M188 150 Q176 138 199 124" stroke="#b9793f" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M218 150 Q230 138 207 124" stroke="#b9793f" stroke-width="9" stroke-linecap="round" fill="none"/>
+<circle cx="189" cy="122" r="7" fill="#a5672f"/><circle cx="217" cy="122" r="7" fill="#a5672f"/><circle cx="203" cy="134" r="18" fill="#c98849"/><ellipse cx="203" cy="140" rx="9" ry="7" fill="#f3d9b1"/><ellipse cx="203" cy="137" rx="3.4" ry="2.4" fill="#3b2314"/><circle cx="196" cy="131" r="2.3" fill="#3b2314"/><circle cx="210" cy="131" r="2.3" fill="#3b2314"/><path id="boca" d="M199 142 Q203 146 207 142" stroke="#3b2314" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></div>
+  <p class="dica" id="dica"></p>
+  <div id="letras" role="img"></div>
+  <div id="teclado"></div>
+  <div id="recado" role="status" hidden></div>
+  <button class="big-btn" id="proxima" hidden>Próxima palavra</button>
+</section>
+<section class="tela fim" id="fim" hidden>
+  <div class="emoji">🧸</div><div class="grande" id="fimTit"></div><p class="lead" id="fimInfo"></p><div class="rk-line" id="fimRank"></div>
+  <button class="big-btn" id="denovo">Jogar de novo</button><button class="sec-btn" id="outro">Escolher outro assunto</button>
+</section>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@@NOME@@</title>
+<meta name="description" content="@@DESC@@">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1026">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="@@CURTO@@">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+@@BASECSS@@
+@@CSS@@
+</style>
+</head>
+<body>
+<header>
+  <h1>@@NOME@@</h1>
+  <div class="hbtns">
+    <a class="icon-btn" href="../" aria-label="Todos os joguinhos" title="Todos os joguinhos">🏠</a>
+    <button class="icon-btn" id="soundBtn" aria-label="Ligar ou desligar o som" title="Som">🔊</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Trocar tema" title="Trocar tema">☀️</button>
+  </div>
+</header>
+<main>
+@@CORPO@@
+</main>
+<footer>Criado por Wesley de Jesus<span id="installWrap" hidden> · <button id="installBtn" type="button">📲 Instalar no aparelho</button></span></footer>
+<script>
+(function(){
+"use strict";
+var SLUG="@@SLUG@@";
+@@RANKING@@
+@@COMUM@@
+@@JS@@
+})();
+</script>
+@@INSTALAR@@
+@@AJUDA@@
+</body>
+</html>

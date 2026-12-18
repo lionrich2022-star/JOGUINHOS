@@ -1,0 +1,24 @@
+<section class="tela" id="inicio">
+  <p class="lead">Cada conta certa enche o tanque e leva o foguete mais longe. Não deixe o combustível acabar!</p>
+  <div class="rot" id="rotConta">Escolha a conta</div>
+  <div class="contas" id="contas" role="group" aria-labelledby="rotConta">
+    <button class="op" data-v="+"><b>+</b>Somar</button><button class="op" data-v="-"><b>−</b>Diminuir</button><button class="op on" data-v="x"><b>×</b>Tabuada</button><button class="op" data-v="/"><b>÷</b>Dividir</button><button class="op" data-v="*"><b>🎲</b>Todas</button>
+  </div>
+  <div class="rot" id="rotNiv">Nível</div>
+  <div class="seg" id="niveis" role="group" aria-labelledby="rotNiv"><button class="op on" data-v="1">Fácil</button><button class="op" data-v="2">Médio</button><button class="op" data-v="3">Difícil</button></div>
+  <div class="nm-row"><label class="nm-label" for="nome">Jogador:</label><input class="nm-input" id="nome" maxlength="12" placeholder="Seu nome" autocomplete="off"></div>
+  <button class="big-btn" id="comecar">Decolar 🚀</button>
+  <section class="rk-card" aria-label="Ranking"><div class="rk-title">🏆 Ranking</div><div id="rkList"></div></section>
+</section>
+<section class="tela" id="jogo" hidden>
+  <div class="placar"><div class="chip"><span>Pontos</span><b id="pts">0</b></div><div class="chip"><span>Acertos</span><b id="ac">0</b></div><div class="chip"><span>Seguidas</span><b id="seg">0</b></div></div>
+  <div class="cena"><canvas id="cv" role="img" aria-label="Foguete subindo pelo espaço"></canvas><span id="lugar"></span><div id="aviso" role="status"></div></div>
+  <div class="comb" id="comb"><span>⛽ Combustível</span><div><i id="combI"></i></div></div>
+  <div id="conta" aria-live="polite"></div>
+  <div id="opcoes"></div>
+</section>
+<section class="tela fim" id="fim" hidden>
+  <div class="emoji">🚀</div><div class="grande" id="fimTit"></div><p class="lead" id="fimInfo"></p><div class="rk-line" id="fimRank"></div>
+  <button class="big-btn" id="denovo">Decolar de novo</button><button class="sec-btn" id="outro">Mudar a conta ou o nível</button>
+  <div class="revisar" id="revisar" hidden><h2>Contas para treinar</h2><ul id="revLista"></ul></div>
+</section>

@@ -1,0 +1,35 @@
+<section class="tela" id="inicio">
+  <p class="lead">São 10 perguntas por partida. Começa fácil e vai ficando difícil!</p>
+  <div class="rot" id="rotTema">Escolha o assunto</div>
+  <div class="temas" id="temas" role="group" aria-labelledby="rotTema"></div>
+  <div class="rot" id="rotTempo">Tempo para responder</div>
+  <div class="seg" id="tempos" role="group" aria-labelledby="rotTempo">
+    <button class="op on" data-v="1">⏱️ 30 segundos</button><button class="op" data-v="0">🐢 Sem pressa</button>
+  </div>
+  <div class="nm-row"><label class="nm-label" for="nome">Jogador:</label><input class="nm-input" id="nome" maxlength="12" placeholder="Seu nome" autocomplete="off"></div>
+  <button class="big-btn" id="comecar">Começar</button>
+  <section class="rk-card" aria-label="Ranking"><div class="rk-title">🏆 Ranking</div><div id="rkList"></div></section>
+</section>
+<section class="tela" id="jogo" hidden>
+  <div class="placar">
+    <div class="chip"><span>Pergunta</span><b id="num">1/10</b></div>
+    <div class="chip"><span>Pontos</span><b id="pts">0</b></div>
+    <div class="chip"><span>Seguidas</span><b id="seg">0</b></div>
+  </div>
+  <div class="barra" id="barra"><i id="barraI"></i></div>
+  <div class="cartao">
+    <div class="cartao-topo"><span class="selo" id="selo"></span><button class="ouvir" id="ouvir" hidden>🔈 Ouvir</button></div>
+    <h2 id="pergunta"></h2>
+  </div>
+  <div id="opcoes"></div>
+  <div class="ajudas" id="ajudas"><button class="sec-btn" id="tirar">✂️ Tirar duas</button><button class="sec-btn" id="trocar">🔄 Trocar pergunta</button></div>
+  <div id="saber" role="status" hidden></div>
+  <button class="big-btn" id="proxima" hidden>Próxima</button>
+</section>
+<section class="tela fim" id="fim" hidden>
+  <div class="emoji" id="fimEmoji"></div><div class="grande" id="fimTit"></div>
+  <p class="lead" id="fimInfo"></p><div class="rk-line" id="fimRank"></div>
+  <button class="big-btn" id="denovo">Jogar de novo</button>
+  <button class="sec-btn" id="outro">Escolher outro assunto</button>
+  <div class="revisar" id="revisar" hidden><h2>Para aprender</h2><ul id="revLista"></ul></div>
+</section>
