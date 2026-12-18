@@ -124,6 +124,7 @@ body.mtv,body.mcel{padding:0;gap:0}body.mtv>header,body.mtv>footer,body.mcel>hea
 #editor{display:flex;flex-direction:column;gap:12px}#editor textarea{min-height:170px;font-size:.95rem;font-weight:600;line-height:1.45}.pq{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;font-weight:700;line-height:1.35}.pq div{flex:1;min-width:0}.pq small{display:block;color:var(--good);font-weight:800}.pq button{border:none;background:var(--bad-soft);border-radius:10px;min-width:42px;min-height:42px;cursor:pointer}.dupla{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:760px){.lobby,.resu{grid-template-columns:1fr}.menu{grid-template-columns:1fr 1fr}#tv{height:auto;min-height:100dvh;overflow:auto;--u:1.7vw}.qrb{margin:0 auto;width:60vw}}
 @media(prefers-reduced-motion:reduce){.alarme,.conf-p{animation:none}}
+.manual{gap:8px;line-height:1.45}.manual summary{font-family:var(--font-display);font-weight:800;font-size:1.15rem;cursor:pointer;min-height:40px;display:flex;align-items:center}.manual h3{font-family:var(--font-display);font-size:1.05rem;margin-top:8px}.manual p,.manual li{color:var(--text)!important;font-weight:600;font-size:.95rem}.manual ol,.manual ul{padding-left:22px;display:grid;gap:4px}
 .icon-btn.desl{opacity:.45;position:relative}.icon-btn.desl::after{content:"";position:absolute;left:7px;right:7px;top:50%;height:3px;border-radius:3px;background:var(--bad);transform:rotate(-45deg)}
 @media(max-width:430px){.hbtns{gap:5px}.icon-btn{width:38px;height:40px}h1{font-size:1.1rem}}@media(max-width:345px){.hbtns{gap:3px}.icon-btn{width:36px}h1{font-size:.98rem}}
 .ouvir-jogo{align-self:center;justify-self:center;border:2px solid var(--line);background:var(--panel);border-radius:99px;min-height:44px;padding:6px 18px;font-weight:800;font-size:.95rem;cursor:pointer;margin:0 auto}
@@ -161,6 +162,30 @@ body.mtv,body.mcel{padding:0;gap:0}body.mtv>header,body.mtv>footer,body.mcel>hea
     <button class="sec-btn" id="abrirTv">Abrir o telão</button>
     <button class="sec-btn" id="abrirEd">✏️ Minhas perguntas</button>
   </div>
+  <details class="caixa manual" id="manual">
+    <summary>📖 Como jogar: manual completo</summary>
+    <h3>O que é</h3>
+    <p>Um jogo para grupos. O computador ligado ao projetor mostra as perguntas e o placar no telão. Cada pessoa joga pelo próprio celular, sem conta e sem instalar nada.</p>
+    <h3>Do que precisa</h3>
+    <ul><li>Um computador ou notebook ligado ao projetor ou à TV.</li><li>Internet no computador e em todos os celulares (Wi-Fi ou dados).</li><li>Teste antes no lugar do evento, com o projetor e a internet de lá.</li></ul>
+    <h3>Para quem apresenta (no computador)</h3>
+    <ol><li>Abra este endereço e clique em <b>Abrir o telão</b>.</li><li>Clique em ⛶ para deixar em tela cheia.</li><li>Aparecem um <b>QR Code</b> e um <b>número de 4 dígitos</b>: é a sala.</li><li>Escolha <b>Cada um por si</b> ou de <b>2 a 4 equipes</b>. Os nomes aparecem no telão conforme as pessoas entram.</li><li>Para tirar alguém da sala, clique duas vezes no nome da pessoa.</li><li>Clique em <b>Escolher a brincadeira</b>, escolha uma, ajuste as opções e clique em <b>Começar</b>.</li><li>A <b>barra de espaço</b> ou a seta para a direita apertam o botão verde (Próxima).</li><li>O botão <b>📢 Voz</b> liga ou desliga a leitura das perguntas em voz alta.</li><li>No fim, clique em <b>🏆 Pódio final</b>. Depois, <b>Encerrar a sala</b>.</li></ol>
+    <h3>Para quem joga (no celular)</h3>
+    <ol><li>Aponte a câmera para o QR Code do telão e abra o link. Ou abra este endereço e digite o número da sala.</li><li>Escreva o seu nome e toque em <b>Entrar</b>.</li><li>Se tiver equipes, toque na cor da sua equipe.</li><li>Olhe para o telão e responda pelos botões coloridos do celular.</li></ol>
+    <h3>As brincadeiras</h3>
+    <p><b>🧠 Quiz:</b> a pergunta aparece no telão e as quatro respostas, no celular. Todos respondem ao mesmo tempo. Quem acerta ganha de 500 a 1.000 pontos: quanto mais rápido, mais pontos. O mais rápido de todos ganha mais 100. Dá para escolher o assunto, a dificuldade, quantas perguntas e o tempo.</p>
+    <p><b>🕵️ Quem Sou Eu?:</b> um personagem da Bíblia dá quatro dicas, uma a cada 8 segundos, da mais difícil para a mais fácil. Cada um só pode responder uma vez. Quem acerta antes ganha mais.</p>
+    <p><b>🔴 Aperte o Botão:</b> a pergunta aparece no telão (ou o apresentador fala na hora). Quando o botão ficar vermelho no celular, quem apertar primeiro responde em voz alta. O apresentador clica em <b>Acertou</b> (+500 pontos) ou <b>Errou</b>, e a vez passa para o próximo mais rápido.</p>
+    <p><b>🪢 Cabo de Guerra:</b> dois lados, Azul e Vermelho (com 2 equipes, são as próprias equipes). Cada pessoa recebe perguntas no próprio celular, e cada acerto puxa a corda. Vence o lado que puxar a corda até o fim ou estiver na frente quando o tempo acabar (1 minuto e meio). Cada um do lado vencedor ganha 300 pontos.</p>
+    <p><b>🏃 Corrida:</b> de 2 a 4 corredores, escolhidos pelo apresentador ou sorteados. Cada acerto no celular faz o bichinho andar. Ganha quem acertar 10 primeiro. Pontos: 500, 300, 200 e 100. Quem não corre, torce.</p>
+    <h3>Pontos e equipes</h3>
+    <p>Os pontos somam de uma brincadeira para outra. Com equipes, o placar da equipe é a média dos pontos de cada pessoa, para não favorecer a equipe maior. O botão <b>📊 Placar</b> mostra a classificação a qualquer momento.</p>
+    <h3>Minhas perguntas</h3>
+    <p>Em <b>✏️ Minhas perguntas</b> você escreve as suas, uma por uma, ou várias de uma vez: a pergunta numa linha, as quatro respostas embaixo, com <b>*</b> na certa, e uma linha em branco entre as perguntas. Elas ficam guardadas só no aparelho onde foram escritas. Para levar ao notebook do telão, use <b>Baixar arquivo</b> e, no notebook, <b>Abrir arquivo</b>. Depois, escolha o assunto <b>Minhas perguntas</b> na brincadeira.</p>
+    <h3>Se algo der errado</h3>
+    <ul><li><b>A internet caiu:</b> espere. O celular e o telão voltam sozinhos para o mesmo lugar, com os mesmos pontos.</li><li><b>Fechou a página do telão:</b> abra de novo e clique em <b>Voltar para a sala</b>. Os pontos continuam.</li><li><b>Alguém não consegue entrar:</b> confira o número da sala e se a pessoa tem internet.</li><li><b>Sem voz:</b> no computador, use o Chrome ou o Edge e confira o volume.</li></ul>
+    <p>Aguenta até 180 pessoas na mesma sala.</p>
+  </details>
 </section>
 <section id="jogo" hidden></section><section id="fim" hidden></section>
 <section id="cel" hidden><div id="celTopo"><b id="celNome"></b><span id="celSala"></span><b id="celPts"></b></div><div id="celRede" hidden>Reconectando...</div><div id="celCorpo" aria-live="polite"></div></section>
@@ -2341,7 +2366,7 @@ function tSala(){
 var MENU=[["🧠","Quiz","Todos respondem juntos. Quem acerta mais rápido ganha mais.",cfQuiz],["🕵️","Quem Sou Eu?","As dicas aparecem aos poucos. Descubra o personagem da Bíblia.",cfQuem],["🔴","Aperte o Botão","Quem aperta primeiro responde em voz alta.",cfBotao],["🪢","Cabo de Guerra","Dois lados. Cada acerto puxa a corda.",cfCabo],["🏃","Corrida","De 2 a 4 pessoas. Cada acerto faz andar.",cfCorrida]];
 function tMenu(){
   limpa(); R=null; publica({f:"sala"}); var m=h("div","menu"); MENU.forEach(function(x){ m.appendChild(bt("mc",[h("b","",x[0]),h("strong","",x[1]),h("span","",x[2])],function(){ som("clique"); if(!jogs().length){ tFalta(1); return; } x[3](); })); });
-  var fim=bt("tb r","🏆 Pódio final",function(){ tPodio(); }); tela("",[h("div","gr pg","Qual vai ser a brincadeira?"),m],[["📱 Entrada (QR Code)",tSala],["📊 Placar",tPlacar],"-"]); $("tvBarra").insertBefore(fim,$("tvBarra").children[2]);
+  var man=bt("tb","📖 Como jogar",function(){ window.open(endereco()+"#manual","_blank"); }); var fim=bt("tb r","🏆 Pódio final",function(){ tPodio(); }); tela("",[h("div","gr pg","Qual vai ser a brincadeira?"),m],[["📱 Entrada (QR Code)",tSala],["📊 Placar",tPlacar],"-"]); $("tvBarra").insertBefore(fim,$("tvBarra").children[2]); $("tvBarra").insertBefore(man,$("tvBarra").children[3]);
 }
 function tFalta(n){ tAviso(n===1?"Ninguém entrou na sala ainda.":"Precisa de pelo menos "+n+" pessoas."); setTimeout(function(){ if(T.on) tAviso(""); },3000); }
 function confTela(tit,sub,partes,vai){ var c=h("div","conf"); c.appendChild(h("div","gr pg",tit)); c.appendChild(h("div","exp",sub)); partes.forEach(function(p){ if(p[0]) c.appendChild(h("h3","",p[0])); c.appendChild(p[1]); }); tela("",[c],[["Começar ▶",function(){ js("gin-conf",S.cf); vai(); },"p"],["Voltar",tMenu]]); }
@@ -2435,7 +2460,7 @@ function editor(){
 function casa(){ var v=jl("gin-sala",null),b=$("voltarSala"); b.hidden=!(v&&v.cod&&agora()-v.t<432e5); if(!b.hidden) b.textContent="Voltar para a sala "+v.cod; }
 $("entrar").addEventListener("click",function(){ som("clique"); cEntra(); }); ["cod","nome"].forEach(function(i){ $(i).addEventListener("keydown",function(e){ if(e.key==="Enter") cEntra(); }); });
 $("abrirTv").addEventListener("click",function(){ som("clique"); tAbre(null); }); $("voltarSala").addEventListener("click",function(){ tAbre(jl("gin-sala",null)); }); $("abrirEd").addEventListener("click",editor);
-(function(){ $("nome").value=cleanName(lsGet(NAME_KEY)||""); casa(); var m=/[?&]s=(\d{4})/.exec(location.search); if(m){ $("cod").value=m[1]; $("cpCod").hidden=true; $("cxTv").hidden=true; document.querySelector("#cxEntrar h2").textContent="📱 Sala "+m[1]; var u=jl("gin-ultima",null); if(u&&u.c===m[1]&&agora()-u.t<216e5){ $("nome").value=u.n; cEntra(); } } })();
+(function(){ $("nome").value=cleanName(lsGet(NAME_KEY)||""); casa(); if(location.hash==="#manual"){ $("manual").open=true; setTimeout(function(){ $("manual").scrollIntoView(); },100); } var m=/[?&]s=(\d{4})/.exec(location.search); if(m){ $("cod").value=m[1]; $("cpCod").hidden=true; $("cxTv").hidden=true; $("manual").hidden=true; document.querySelector("#cxEntrar h2").textContent="📱 Sala "+m[1]; var u=jl("gin-ultima",null); if(u&&u.c===m[1]&&agora()-u.t<216e5){ $("nome").value=u.n; cEntra(); } } })();
 
 })();
 </script>
@@ -2503,7 +2528,7 @@ if('serviceWorker' in navigator){
 <p>Jogar em grupo: o telão mostra o jogo e cada pessoa usa o próprio celular.</p>
 <h3>No computador</h3><ul><li>Abra o telão no computador ligado ao projetor.</li><li>As pessoas entram com o QR Code ou com o número da sala.</li><li>Escolha a brincadeira e clique em Começar. A barra de espaço avança.</li></ul>
 <h3>No celular</h3><ul><li>Aponte a câmera para o QR Code do telão, ou digite o número da sala.</li><li>Escreva o seu nome e toque em Entrar.</li><li>Responda pelos botões do celular.</li></ul>
-<h3>Dicas</h3><ul><li>Todos precisam de internet, no Wi-Fi ou nos dados do celular.</li><li>Se a internet cair, é só esperar: você volta para o mesmo lugar, com os mesmos pontos.</li><li>Em Minhas perguntas, você pode escrever as suas.</li><li>O botão 📢 liga e desliga a narração.</li></ul>
+<h3>Dicas</h3><ul><li>Todos precisam de internet, no Wi-Fi ou nos dados do celular.</li><li>Se a internet cair, é só esperar: você volta para o mesmo lugar, com os mesmos pontos.</li><li>Em Minhas perguntas, você pode escrever as suas.</li><li>O manual completo, com todas as brincadeiras, está na tela inicial em Como jogar.</li><li>O botão 📢 liga e desliga a narração.</li></ul>
 <button id="ajudaFechar">Entendi</button>
 </div></div>
 <script>

@@ -107,3 +107,5 @@ as fontes, então funciona sem internet.
    Tipo CNAME | Nome: jogos | Valor: o endereço que o Netlify/Vercel mostrar (ex.: nomedosite.netlify.app)
 4) Espere alguns minutos. O https é ativado sozinho. Pronto: jogos.kryonsystems.com.br abre a página com todos os jogos e o botão "Instalar no aparelho" funciona.
 Para atualizar depois: envie a pasta nova no mesmo site; os aparelhos pegam a versão nova sozinhos.
+
+- _fabrica/ ........ peças que geram 11 jogos (leia _fabrica/LEIA-ME-FABRICA.md antes de mexer)
