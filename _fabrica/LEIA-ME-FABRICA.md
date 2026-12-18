@@ -29,3 +29,10 @@ O push na main nem sempre dispara a Vercel. Se não disparar, crie a publicaçã
 time team_aXS9QzszMw0wYpa7Yuc3bJJ7, projeto prj_Z4uJENp64ELYEDjkmLaomyEyN0o2,
 gitSource {type: github, repoId 1471864481, ref main, sha do commit}, target production.
 Site: https://jogos.kryonsystems.com.br
+
+## Jogos ao vivo (mesmo motor da Gincana)
+- gincana, turma (Desafio da Turma), matematica (Matemática Relâmpago), relampago (Bíblia Relâmpago), livros (Livros da Bíblia) e numeros (Números da Bíblia).
+- O motor é um só: gincana/jogo.js (+ rede.js). Cada jogo muda só o objeto PAC (canal, assuntos, brincadeiras, textos), em pacotes/fazer.py.
+- Conteúdo: pacotes/igreja.js (Verdadeiro ou Falso bíblico, números da Bíblia e gerador dos 66 livros), pacotes/escola.js (perguntas da escola, Quem Sou Eu da escola), pacotes/mat.js (gerador de matemática).
+- Para mudar: edite, rode `python3 pacotes/fazer.py` e depois `python3 m2.py gincana turma matematica relampago livros numeros`.
+- Teste: `node servidor-de-teste.js` e `python3 testa6.py` (joga todas as brincadeiras dos 6 jogos com 4 celulares).

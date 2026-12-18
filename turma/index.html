@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafio da Turma</title>
+<meta name="description" content="Quiz ao vivo para escolas: cada aluno responde pelo celular.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1026">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Turma">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{
+  --rkw:520px;
+  --bg:#f1f3fb;--panel:#fff;--line:#d8ddf0;--text:#1d2342;--muted:#5b6388;--accent:#7c3aed;--accent-soft:#ede9fe;
+  --good:#15803d;--good-soft:#dcfce7;--bad:#dc2626;--bad-soft:#fee2e2;--shadow:0 10px 30px rgba(29,35,66,.12);
+  --font-display:"Baloo 2","Nunito",system-ui,sans-serif;--font-body:"Nunito",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1026;--panel:#1a1c3f;--line:#2b2f63;--text:#edf0ff;--muted:#9aa3d0;--accent:#a78bfa;--accent-soft:#2a2355;
+  --good:#4ade80;--good-soft:#123a2a;--bad:#f87171;--bad-soft:#45192a;--shadow:0 10px 30px rgba(0,0,0,.45);color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);display:flex;flex-direction:column;align-items:center;
+  min-height:100dvh;padding:14px 14px 16px;gap:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+header{width:min(100%,520px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-family:var(--font-display);font-size:clamp(1.15rem,5vw,1.6rem);line-height:1.15;text-wrap:balance;
+  background:linear-gradient(90deg,#a78bfa,#f472b6,#fbbf24,#4ade80);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+:root:not([data-theme="dark"]) h1{background-image:linear-gradient(90deg,#6d28d9,#be185d,#b45309)}
+.hbtns{display:flex;gap:8px}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);font-size:1.1rem;line-height:1;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{width:min(100%,520px);display:flex;flex-direction:column;gap:12px;flex:1}
+.tela{display:flex;flex-direction:column;gap:12px}
+.lead{font-weight:700;color:var(--muted);text-align:center;text-wrap:balance}
+.rot{font-weight:800;font-size:.95rem}
+.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.op{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-weight:800;font-size:.86rem;cursor:pointer;padding:8px 4px;line-height:1.2;box-shadow:var(--shadow)}
+.op b{display:block;font-size:1.45rem;line-height:1.25;font-weight:400}
+.op.on{border-color:var(--accent);background:var(--accent-soft)}
+.seg{display:flex;gap:8px}.seg .op{flex:1}
+.big-btn{border:none;cursor:pointer;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.15rem;min-height:52px;padding:10px 26px;border-radius:999px;box-shadow:0 8px 20px rgba(124,58,237,.35);transition:transform .12s}
+.big-btn:active,.op:active{transform:scale(.97)}
+.sec-btn{border:2px solid var(--line);background:var(--panel);border-radius:999px;min-height:46px;padding:8px 18px;font-weight:800;cursor:pointer}
+.placar{display:flex;gap:8px}
+.chip{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px 8px;display:flex;flex-direction:column;align-items:center}
+.chip span{font-size:.72rem;font-weight:700;color:var(--muted)}
+.chip b{font-family:var(--font-display);font-size:1.15rem;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
+.nm-row{display:flex;gap:8px;align-items:center;justify-content:center}
+.nm-label{font-size:.9rem;font-weight:800;color:var(--muted)}
+.nm-input{flex:1;max-width:260px;font:inherit;font-weight:800;font-size:1rem;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--text)}
+.rk-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.rk-title{font-family:var(--font-display);font-weight:800;font-size:1.05rem}
+.rk-row{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;padding:4px 8px;border-radius:10px}
+.rk-row.me{background:var(--accent-soft)}
+.rk-pos{width:2rem;text-align:center;flex:none}.rk-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-score{color:var(--accent);font-variant-numeric:tabular-nums;flex:none}
+.rk-empty{color:var(--muted);font-weight:700;font-size:.88rem}
+.rk-line{font-weight:800;color:var(--accent);text-align:center;text-wrap:balance}
+.fim{text-align:center;align-items:stretch}
+.fim .emoji{font-size:3.2rem;line-height:1.1}
+.fim .grande{font-family:var(--font-display);font-weight:800;font-size:1.7rem;line-height:1.15}
+.revisar{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left}
+.revisar h2{font-family:var(--font-display);font-size:1.05rem}
+.revisar li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-weight:600;font-size:.94rem;line-height:1.4}
+.revisar li:first-child{border-top:0}.revisar strong{color:var(--good)}
+footer{color:var(--muted);font-size:.78rem;font-weight:600;text-align:center}
+#installWrap button{background:none;border:none;color:var(--accent);font-weight:800;cursor:pointer;text-decoration:underline;padding:0}
+#installWrap button:disabled{cursor:default;text-decoration:none;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.caixa{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}.caixa h2{font-family:var(--font-display);font-size:1.3rem;line-height:1.2}.caixa p{color:var(--muted);font-weight:700}
+.campo{display:grid;gap:5px;font-weight:800;font-size:.92rem}.campo input,.campo textarea{font:inherit;font-size:1.1rem;font-weight:800;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--text);width:100%;min-width:0}
+#cod{font-family:var(--font-display);font-size:2rem;letter-spacing:.3em;text-align:center;padding:8px}.erro{color:var(--bad);font-weight:800;text-align:center}.verde{background:linear-gradient(135deg,#22c55e,#15803d)}
+body.mtv,body.mcel{padding:0;gap:0}body.mtv>header,body.mtv>footer,body.mcel>header,body.mcel>footer{display:none}body.mtv main,body.mcel main{width:100%;max-width:none}
+/* ---- celular ---- */
+#cel{min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);user-select:none;-webkit-user-select:none}
+#celTopo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--panel);border-bottom:4px solid var(--eq,var(--line));font-size:1.05rem}#celNome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#celSala{color:var(--muted);font-weight:800;font-size:.86rem;white-space:nowrap}#celPts{font-family:var(--font-display);font-size:1.25rem;color:var(--accent);white-space:nowrap}
+#celRede{background:#b45309;color:#fff;text-align:center;font-weight:800;padding:6px}
+#celCorpo{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:14px;text-align:center}
+.msgE{font-size:4.2rem;line-height:1.1}.msgT{font-family:var(--font-display);font-weight:800;font-size:2rem;line-height:1.15;text-wrap:balance}.msgP{font-weight:700;font-size:1.1rem;color:var(--muted);text-wrap:balance}
+#celCorpo.ok{background:#15803d;color:#fff}#celCorpo.nao{background:#b91c1c;color:#fff}#celCorpo.ok .msgP,#celCorpo.nao .msgP{color:#fff}
+.cperg{font-family:var(--font-display);font-weight:700;font-size:1.2rem;line-height:1.25;text-wrap:balance}
+.cops{display:grid;gap:10px;flex:1;max-height:520px;grid-auto-rows:1fr}.cop{border:none;border-radius:18px;color:#fff;font-weight:800;font-size:1.15rem;line-height:1.15;padding:10px 14px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;min-height:62px;box-shadow:0 4px 0 rgba(0,0,0,.3);overflow-wrap:anywhere}.cop:active{transform:translateY(3px);box-shadow:none}.cop i,.alt i{font-style:normal;font-family:var(--font-display);font-weight:800;background:rgba(255,255,255,.25);border-radius:12px;flex:none;display:grid;place-items:center}.cop i{width:42px;height:42px;font-size:1.4rem}.cop[disabled]{opacity:.35}.cop.foi{opacity:1;outline:4px solid #fff}
+.k0{background:#be185d}.k1{background:#1d4ed8}.k2{background:#b45309}.k3{background:#15803d}
+.tbar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;background:#fbbf24;transform-origin:left}
+#botaozao{align-self:center;width:min(78vw,46dvh);aspect-ratio:1;border-radius:50%;border:10px solid #7f1d1d;background:radial-gradient(circle at 35% 28%,#fca5a5,#ef4444 35%,#b91c1c);color:#fff;font-family:var(--font-display);font-weight:800;font-size:2.2rem;cursor:pointer;box-shadow:0 14px 0 #5b1010,0 24px 40px rgba(0,0,0,.45);touch-action:manipulation}#botaozao:active{transform:translateY(10px);box-shadow:0 4px 0 #5b1010}#botaozao[disabled]{filter:grayscale(1);opacity:.5}
+.eqs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.eqb{border:4px solid transparent;border-radius:18px;min-height:74px;color:#fff;font-weight:800;font-size:1.1rem;cursor:pointer}.eqb.on{border-color:#fff;box-shadow:0 0 0 3px var(--accent)}
+/* ---- telão ---- */
+#tv{--u:min(1vw,1.78vh);height:100dvh;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 0,#2a2466,#0f1026 65%);color:#fff;overflow:hidden;font-size:calc(var(--u)*1.7)}
+#tvTopo{display:flex;align-items:center;justify-content:space-between;gap:2vw;padding:calc(var(--u)*1) calc(var(--u)*2);font-weight:800}#tvMarca,#tvInfo{font-family:var(--font-display)}#tvMarca{font-size:1.2em}#tvInfo{font-size:1.15em;color:#fde047}#tvSala{background:#fff;color:#14152e;border-radius:99px;padding:.15em .9em;white-space:nowrap}
+#tvCorpo{flex:1;min-height:0;padding:0 calc(var(--u)*3);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.6);position:relative}
+#tvBarra{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*2);background:rgba(0,0,0,.28);min-height:calc(var(--u)*5.6)}
+.tb{border:none;border-radius:99px;background:#34387a;color:#fff;font-weight:800;font-size:max(14px,calc(var(--u)*1.35));padding:.55em 1.2em;cursor:pointer;min-height:40px}.tb.p{background:linear-gradient(135deg,#22c55e,#15803d);font-size:max(16px,calc(var(--u)*1.7))}.tb.r{background:#b91c1c}.tb.on{background:#fff;color:#14152e}.tb[disabled]{opacity:.4;cursor:default}.sep{flex:1}
+.gr{font-family:var(--font-display);font-weight:800;line-height:1.14;text-align:center;text-wrap:balance}
+.lobby{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*4);align-items:center}.qrb{background:#fff;color:#14152e;border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.6);text-align:center;font-weight:800;width:calc(var(--u)*32)}.qrb svg{display:block;width:100%;height:auto}.qrb .sn{font-family:var(--font-display);font-size:calc(var(--u)*6);line-height:1;letter-spacing:.08em}.qrb small{font-size:calc(var(--u)*1.35);display:block;overflow-wrap:anywhere;line-height:1.3}
+.nomes{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8);align-content:flex-start;max-height:calc(var(--u)*27);overflow:auto;margin-top:calc(var(--u)*1.5)}.nm{border:none;background:#34387a;color:#fff;border-radius:99px;padding:.3em .9em;font-weight:800;font-size:calc(var(--u)*1.9);cursor:pointer;animation:pop .3s}.nm.off{opacity:.4}.nm.on{outline:4px solid #fde047}@keyframes pop{from{transform:scale(.3);opacity:0}}
+.e0{background:#1d4ed8!important}.e1{background:#be123c!important}.e2{background:#15803d!important}.e3{background:#b45309!important}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u)*17),1fr));gap:calc(var(--u)*1.4)}.mc{border:3px solid #444a95;border-radius:calc(var(--u)*2);background:#1f2252;color:#fff;padding:calc(var(--u)*1.8) calc(var(--u)*1);cursor:pointer;font-weight:700;font-size:calc(var(--u)*1.4);line-height:1.3;display:flex;flex-direction:column;gap:.5em;align-items:center;text-align:center}.mc:hover,.mc:focus-visible{border-color:#fde047;background:#2c3070}.mc b{font-size:calc(var(--u)*5);line-height:1.1;font-weight:400}.mc strong{font-family:var(--font-display);font-size:calc(var(--u)*2.1);line-height:1.1}
+.conf{display:grid;gap:calc(var(--u)*1);justify-items:center}.conf h3{font-size:calc(var(--u)*1.7);font-weight:800;color:#c7cdfb}.lin{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8);justify-content:center}
+.pg{font-size:calc(var(--u)*4.1)}.pg.l{font-size:calc(var(--u)*3.2)}.alts{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.4)}.alt{border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.2) calc(var(--u)*1.6);display:flex;align-items:center;gap:calc(var(--u)*1.4);font-weight:800;font-size:calc(var(--u)*2.7);line-height:1.15;min-height:calc(var(--u)*8.4);transition:opacity .3s}.alt i{width:calc(var(--u)*5);height:calc(var(--u)*5);font-size:calc(var(--u)*3.2)}.alt .qt{margin-left:auto;background:#fff;color:#14152e;border-radius:99px;padding:0 .6em;font-size:.8em}.alt.fora{opacity:.28}.alt.certa{outline:calc(var(--u)*.6) solid #fde047}
+.rel{display:flex;align-items:center;gap:calc(var(--u)*1.6)}.rel .tbar{flex:1;height:calc(var(--u)*1.4);background:#2b2f63}.rel b{font-family:var(--font-display);font-size:calc(var(--u)*3.4);min-width:2em;text-align:center;font-variant-numeric:tabular-nums}.rel span{font-weight:800;white-space:nowrap}
+.cont{font-size:calc(var(--u)*20);color:#fde047;animation:pop .4s}
+.resu{display:grid;grid-template-columns:1.25fr 1fr;gap:calc(var(--u)*3);align-items:center}.painel{background:rgba(255,255,255,.08);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.6)}.painel h3{font-family:var(--font-display);font-size:calc(var(--u)*2.1);margin-bottom:.4em}
+.rk{display:flex;gap:.7em;align-items:center;font-weight:800;font-size:calc(var(--u)*1.9);padding:.28em .7em;border-radius:99px;margin-top:.25em;background:#2b2f63}.rk b{min-width:1.6em}.rk span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk em{font-style:normal;font-family:var(--font-display);font-variant-numeric:tabular-nums}.rk small{color:#86efac;font-size:.75em}
+.certaG{background:#15803d;border-radius:calc(var(--u)*1.6);padding:.3em .6em;font-size:calc(var(--u)*4)}.exp{font-weight:700;text-align:center;color:#d9dcff;text-wrap:balance;font-size:calc(var(--u)*1.9)}.prim{font-size:calc(var(--u)*2.4);color:#fde047}
+.dica{background:rgba(255,255,255,.1);border-radius:99px;padding:.3em 1.2em;font-weight:800;font-size:calc(var(--u)*2.2);line-height:1.25;visibility:hidden;text-align:center}.dica.v{visibility:visible;animation:pop .4s}.dicas{display:grid;gap:calc(var(--u)*.8)}
+.alarme{width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:50%;align-self:center;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fca5a5,#ef4444 35%,#b91c1c);border:calc(var(--u)*1) solid #7f1d1d;font-size:calc(var(--u)*3.4);animation:pulsa 1s infinite alternate}@keyframes pulsa{to{transform:scale(1.06);box-shadow:0 0 calc(var(--u)*6) #ef4444}}.vez{font-size:calc(var(--u)*8);color:#fde047}.conf .vez{font-size:calc(var(--u)*5.6)}.conf .nomes{max-height:calc(var(--u)*11);margin-top:0}
+.cabo{position:relative;height:calc(var(--u)*17);border-radius:calc(var(--u)*2);background:linear-gradient(#38bdf8 0 62%,#65a30d 62%);overflow:hidden}.cabo::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:calc(var(--u)*.4) dashed #fff}.corda{position:absolute;left:0;right:0;top:0;bottom:0;transition:transform .5s cubic-bezier(.3,1.4,.6,1)}.corda::before{content:"";position:absolute;left:9%;right:9%;top:55%;height:calc(var(--u)*.8);background:repeating-linear-gradient(90deg,#a16207 0 12px,#ca8a04 12px 24px);border-radius:9px}.corda .laco{position:absolute;left:50%;top:46%;width:calc(var(--u)*1.4);height:calc(var(--u)*5);margin-left:calc(var(--u)*-.7);background:#ef4444;border-radius:6px}
+.puxa{position:absolute;top:27%;display:flex}.puxa svg{width:calc(var(--u)*5.2);height:calc(var(--u)*9)}.puxa.a{left:12%}.puxa.b{right:12%;transform:scaleX(-1)}.puxa.mexe svg{animation:tranco .25s 2 alternate}@keyframes tranco{to{transform:rotate(-9deg)}}
+.lados{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2)}.lado{border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1) calc(var(--u)*2);display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*2.6)}.lado small{font-size:.6em;font-weight:800}
+.pista{display:grid;gap:calc(var(--u)*1)}.raia{position:relative;height:calc(var(--u)*8.4);border-radius:99px;background:repeating-linear-gradient(90deg,#3b7a3f 0 9%,#347038 9% 18%);border:calc(var(--u)*.3) solid #fff3}.raia::after{content:"🏁";position:absolute;right:1.2%;top:50%;transform:translateY(-50%);font-size:calc(var(--u)*4.4)}.raia .c{position:absolute;top:50%;left:calc(1% + var(--x)*73%);transform:translateY(-50%);transition:left .5s;display:flex;align-items:center;gap:.4em;font-size:calc(var(--u)*5);white-space:nowrap}.raia .c i{font-style:normal;display:inline-block;transform:scaleX(-1)}.raia .c b{font-size:calc(var(--u)*1.8);background:#14152e;border-radius:99px;padding:.1em .7em}
+.podio{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*1.6)}.deg{width:calc(var(--u)*22);text-align:center;font-weight:800;animation:sobe .8s backwards}.deg .n{font-family:var(--font-display);font-size:calc(var(--u)*3.2);line-height:1.1;overflow-wrap:anywhere}.deg .bl{border-radius:calc(var(--u)*1.4) calc(var(--u)*1.4) 0 0;font-size:calc(var(--u)*5);line-height:1.15;display:grid;place-items:center;align-content:center;margin-top:.12em;color:#14152e}.deg .bl small{font-size:calc(var(--u)*1.9)}@keyframes sobe{from{transform:translateY(120%);opacity:0}}
+.conf-p{position:fixed;top:-20px;width:12px;height:18px;z-index:60;pointer-events:none;animation:cai linear forwards}@keyframes cai{to{transform:translateY(108vh) rotate(900deg)}}
+.aviso-tv{position:absolute;right:calc(var(--u)*2);top:0;background:#b45309;border-radius:99px;padding:.3em 1em;font-weight:800}
+/* ---- editor ---- */
+#editor{display:flex;flex-direction:column;gap:12px}#editor textarea{min-height:170px;font-size:.95rem;font-weight:600;line-height:1.45}.pq{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;font-weight:700;line-height:1.35}.pq div{flex:1;min-width:0}.pq small{display:block;color:var(--good);font-weight:800}.pq button{border:none;background:var(--bad-soft);border-radius:10px;min-width:42px;min-height:42px;cursor:pointer}.dupla{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:760px){.lobby,.resu{grid-template-columns:1fr}.menu{grid-template-columns:1fr 1fr}#tv{height:auto;min-height:100dvh;overflow:auto;--u:1.7vw}.qrb{margin:0 auto;width:60vw}}
+@media(prefers-reduced-motion:reduce){.alarme,.conf-p{animation:none}}
+.manual{gap:8px;line-height:1.45}.manual summary{font-family:var(--font-display);font-weight:800;font-size:1.15rem;cursor:pointer;min-height:40px;display:flex;align-items:center}.manual h3{font-family:var(--font-display);font-size:1.05rem;margin-top:8px}.manual p,.manual li{color:var(--text)!important;font-weight:600;font-size:.95rem}.manual ol,.manual ul{padding-left:22px;display:grid;gap:4px}
+.kV{background:#15803d}.kF{background:#b91c1c}.cops.duas{grid-template-columns:1fr 1fr;max-height:300px}.cops.duas .cop{flex-direction:column;justify-content:center;text-align:center;font-size:1.3rem}.cops.duas .cop i{width:56px;height:56px;font-size:2rem}
+.numin{font-family:var(--font-display);font-weight:800;font-size:2.6rem;text-align:center;padding:10px;border-radius:18px;border:3px solid var(--accent);background:var(--panel);color:var(--text);width:100%;min-width:0}
+.icon-btn.desl{opacity:.45;position:relative}.icon-btn.desl::after{content:"";position:absolute;left:7px;right:7px;top:50%;height:3px;border-radius:3px;background:var(--bad);transform:rotate(-45deg)}
+@media(max-width:430px){.hbtns{gap:5px}.icon-btn{width:38px;height:40px}h1{font-size:1.1rem}}@media(max-width:345px){.hbtns{gap:3px}.icon-btn{width:36px}h1{font-size:.98rem}}
+.ouvir-jogo{align-self:center;justify-self:center;border:2px solid var(--line);background:var(--panel);border-radius:99px;min-height:44px;padding:6px 18px;font-weight:800;font-size:.95rem;cursor:pointer;margin:0 auto}
+#cartaoEdge{border:2px solid var(--accent);background:var(--accent-soft);border-radius:18px;padding:12px 14px;display:grid;gap:6px;text-align:left}#cartaoEdge[hidden]{display:none}#cartaoEdge p{margin:0;font-weight:600;font-size:.94rem;line-height:1.4}#cartaoEdge div{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+#cartaoEdge a,#cartaoEdge button{min-height:42px;display:inline-flex;align-items:center;border-radius:99px;padding:0 18px;font-weight:800;font-size:.92rem;text-decoration:none;cursor:pointer;border:2px solid var(--line);background:var(--panel);color:var(--text);font-family:inherit}#cartaoEdge a{background:#6d28d9;border-color:#6d28d9;color:#fff}
+#recadoVoz{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10000;background:#14152e;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:10px 20px;font-weight:800;font-size:.95rem;width:max-content;max-width:min(90vw,430px);line-height:1.35;text-align:center}#recadoVoz[hidden]{display:none}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>Desafio da Turma</h1>
+  <div class="hbtns">
+    <a class="icon-btn" href="../" aria-label="Todos os joguinhos" title="Todos os joguinhos">🏠</a>
+    <button class="icon-btn" id="ajudaBtn" aria-label="Como jogar" title="Como jogar">❓</button>
+    <button class="icon-btn" id="narraBtn" aria-label="Narração com voz">📢</button>
+    <button class="icon-btn" id="soundBtn" aria-label="Ligar ou desligar o som" title="Som">🔊</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Trocar tema" title="Trocar tema">☀️</button>
+  </div>
+</header>
+<main>
+<section class="tela" id="inicio">
+  <p class="lead">Desafio ao vivo para a sala de aula: o telão mostra as perguntas e cada aluno responde pelo celular.</p>
+  <div class="caixa" id="cxEntrar">
+    <h2>📱 Entrar na sala</h2>
+    <label class="campo" id="cpCod">Número que está no telão<input id="cod" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000"></label>
+    <label class="campo">Seu nome<input id="nome" maxlength="14" autocomplete="off" placeholder="Como você quer aparecer"></label>
+    <button class="big-btn" id="entrar">Entrar</button>
+    <div class="erro" id="erro" role="alert"></div>
+  </div>
+  <div class="caixa" id="cxTv">
+    <h2>🖥️ Sou o apresentador</h2>
+    <p>Abra no computador que vai ligado ao projetor.</p>
+    <button class="big-btn verde" id="voltarSala" hidden></button>
+    <button class="sec-btn" id="abrirTv">Abrir o telão</button>
+    <button class="sec-btn" id="abrirEd">✏️ Minhas perguntas</button>
+  </div>
+  <details class="caixa manual" id="manual">
+    <summary>📖 Como jogar: manual completo</summary>
+    <h3>O que é</h3>
+    <p>Um jogo para grupos. O computador ligado ao projetor mostra as perguntas e o placar no telão. Cada pessoa joga pelo próprio celular, sem conta e sem instalar nada.</p>
+    <h3>Do que precisa</h3>
+    <ul><li>Um computador ou notebook ligado ao projetor ou à TV.</li><li>Internet no computador e em todos os celulares (Wi-Fi ou dados).</li><li>Teste antes no lugar do evento, com o projetor e a internet de lá.</li></ul>
+    <h3>Para quem apresenta (no computador)</h3>
+    <ol><li>Abra este endereço e clique em <b>Abrir o telão</b>.</li><li>Clique em ⛶ para deixar em tela cheia.</li><li>Aparecem um <b>QR Code</b> e um <b>número de 4 dígitos</b>: é a sala.</li><li>Escolha <b>Cada um por si</b> ou de <b>2 a 4 equipes</b>. Os nomes aparecem no telão conforme as pessoas entram.</li><li>Para tirar alguém da sala, clique duas vezes no nome da pessoa.</li><li>Clique em <b>Escolher a brincadeira</b>, escolha uma, ajuste as opções e clique em <b>Começar</b>.</li><li>A <b>barra de espaço</b> ou a seta para a direita apertam o botão verde (Próxima).</li><li>O botão <b>📢 Voz</b> liga ou desliga a leitura das perguntas em voz alta.</li><li>No fim, clique em <b>🏆 Pódio final</b>. Depois, <b>Encerrar a sala</b>.</li></ol>
+    <h3>Para quem joga (no celular)</h3>
+    <ol><li>Aponte a câmera para o QR Code do telão e abra o link. Ou abra este endereço e digite o número da sala.</li><li>Escreva o seu nome e toque em <b>Entrar</b>.</li><li>Se tiver equipes, toque na cor da sua equipe.</li><li>Olhe para o telão e responda pelos botões coloridos do celular.</li></ol>
+    <h3>As brincadeiras</h3>
+    <p><b>🧠 Quiz:</b> a pergunta aparece no telão e as quatro respostas, no celular. Todos respondem ao mesmo tempo. Quem acerta ganha de 500 a 1.000 pontos: quanto mais rápido, mais pontos. O mais rápido de todos ganha mais 100. Dá para escolher o assunto, a dificuldade, quantas perguntas e o tempo.</p>
+    <p><b>🕵️ Quem Sou Eu?:</b> um personagem da história, da ciência ou das artes dá quatro dicas, uma a cada 8 segundos, da mais difícil para a mais fácil. Cada um só pode responder uma vez. Quem acerta antes ganha mais.</p>
+    <p><b>✅ Verdadeiro ou Falso:</b> aparece uma frase no telão, e cada um toca em Verdadeiro ou Falso no celular. Quem acerta mais rápido ganha mais pontos. O tempo é curto: de 5 a 20 segundos.</p>
+    <p><b>🎯 Mais Perto Ganha:</b> a resposta é um número, e cada um digita o seu palpite no celular. Quem acerta em cheio ganha 1.000 pontos. Os três mais perto ganham 700, 500 e 300, e quem chegar a menos de 10% da resposta ganha 100.</p>
+    <p><b>🔴 Aperte o Botão:</b> a pergunta aparece no telão (ou o apresentador fala na hora). Quando o botão ficar vermelho no celular, quem apertar primeiro responde em voz alta. O apresentador clica em <b>Acertou</b> (+500 pontos) ou <b>Errou</b>, e a vez passa para o próximo mais rápido.</p>
+    <p><b>🪢 Cabo de Guerra:</b> dois lados, Azul e Vermelho (com 2 equipes, são as próprias equipes). Cada pessoa recebe perguntas no próprio celular, e cada acerto puxa a corda. Vence o lado que puxar a corda até o fim ou estiver na frente quando o tempo acabar (1 minuto e meio). Cada um do lado vencedor ganha 300 pontos.</p>
+    <p><b>🏃 Corrida:</b> de 2 a 4 corredores, escolhidos pelo apresentador ou sorteados. Cada acerto no celular faz o bichinho andar. Ganha quem acertar 10 primeiro. Pontos: 500, 300, 200 e 100. Quem não corre, torce.</p>
+    <h3>Pontos e equipes</h3>
+    <p>Os pontos somam de uma brincadeira para outra. Com equipes, o placar da equipe é a média dos pontos de cada pessoa, para não favorecer a equipe maior. O botão <b>📊 Placar</b> mostra a classificação a qualquer momento.</p>
+    <h3>Minhas perguntas</h3>
+    <p>Em <b>✏️ Minhas perguntas</b> você escreve as suas, uma por uma, ou várias de uma vez: a pergunta numa linha, as quatro respostas embaixo, com <b>*</b> na certa, e uma linha em branco entre as perguntas. Elas ficam guardadas só no aparelho onde foram escritas. Para levar ao notebook do telão, use <b>Baixar arquivo</b> e, no notebook, <b>Abrir arquivo</b>. Depois, escolha o assunto <b>Minhas perguntas</b> na brincadeira.</p>
+    <h3>Se algo der errado</h3>
+    <ul><li><b>A internet caiu:</b> espere. O celular e o telão voltam sozinhos para o mesmo lugar, com os mesmos pontos.</li><li><b>Fechou a página do telão:</b> abra de novo e clique em <b>Voltar para a sala</b>. Os pontos continuam.</li><li><b>Alguém não consegue entrar:</b> confira o número da sala e se a pessoa tem internet.</li><li><b>Sem voz:</b> no computador, use o Chrome ou o Edge e confira o volume.</li></ul>
+    <p>Aguenta até 180 pessoas na mesma sala.</p>
+  </details>
+</section>
+<section id="jogo" hidden></section><section id="fim" hidden></section>
+<section id="cel" hidden><div id="celTopo"><b id="celNome"></b><span id="celSala"></span><b id="celPts"></b></div><div id="celRede" hidden>Reconectando...</div><div id="celCorpo" aria-live="polite"></div></section>
+<section id="tv" hidden><div id="tvTopo"><div id="tvMarca">🎓 Desafio da Turma</div><div id="tvInfo"></div><div id="tvSala"></div></div><div id="tvCorpo"></div><div id="tvBarra"></div></section>
+<section id="editor" hidden></section>
+
+</main>
+<footer>Criado por Wesley de Jesus<span id="installWrap" hidden> · <button id="installBtn" type="button">📲 Instalar no aparelho</button></span></footer>
+<script>
+(function(){
+"use strict";
+var SLUG="turma";
+  /* ===== Jogador e ranking (fica salvo neste aparelho) ===== */
+  var NAME_KEY = "joguinhos-jogador";
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function cleanName(n){ return String(n==null?"":n).replace(/\s+/g," ").trim().slice(0,12); }
+
+  function makeRanking(cfg){
+    var key = cfg.key, low = !!cfg.low;
+    function storeKey(){ return "joguinhos-rank-"+key; }
+    function readList(){
+      try{ var a = JSON.parse(lsGet(storeKey())||"[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+    }
+    function cmp(x,y){
+      return low ? (x.s-y.s)||((x.t||0)-(y.t||0)) : (y.s-x.s)||((x.d||0)-(y.d||0));
+    }
+    function nameNow(){ return cleanName(lsGet(NAME_KEY)) || "Jogador"; }
+    function rowsAll(){ return cfg.rows ? cfg.rows() : readList().sort(cmp); }
+    function render(){
+      var box = document.getElementById("rkList"); if(!box) return;
+      var rows = rowsAll().slice(0,5), me = nameNow().toLowerCase();
+      box.textContent = "";
+      if(!rows.length){
+        var e = document.createElement("div"); e.className = "rk-empty";
+        e.textContent = "Ninguém no ranking ainda. Seja o primeiro!"; box.appendChild(e); return;
+      }
+      var medals = ["🥇","🥈","🥉"];
+      rows.forEach(function(r,i){
+        var d = document.createElement("div");
+        d.className = "rk-row" + (String(r.n).toLowerCase()===me ? " me" : "");
+        var a = document.createElement("span"); a.className = "rk-pos"; a.textContent = medals[i] || (i+1)+"º";
+        var b = document.createElement("span"); b.className = "rk-name"; b.textContent = r.n;
+        var c = document.createElement("span"); c.className = "rk-score"; c.textContent = cfg.fmt ? cfg.fmt(r) : r.s;
+        d.appendChild(a); d.appendChild(b); d.appendChild(c); box.appendChild(d);
+      });
+    }
+    // registra a pontuação (guarda só a melhor de cada jogador) e devolve a posição
+    function submit(score, extra){
+      if(!(score>0)) return null;
+      var name = nameNow(), id = name.toLowerCase(), a = readList(), found = -1;
+      for(var i=0;i<a.length;i++){ if(String(a[i].n).toLowerCase()===id){ found = i; break; } }
+      var entry = {n:name, s:score, t:extra||0, d:Date.now()};
+      if(found>=0){ if(cmp(entry,a[found])<0) a[found] = entry; } else { a.push(entry); }
+      a.sort(cmp); a = a.slice(0,50);
+      lsSet(storeKey(), JSON.stringify(a));
+      var rows = rowsAll(), pos = 0;
+      for(var j=0;j<rows.length;j++){ if(String(rows[j].n).toLowerCase()===id){ pos = j+1; break; } }
+      render();
+      return {name:name, pos:pos};
+    }
+    function line(res){
+      if(!res || !res.pos) return "";
+      return res.pos===1 ? "🥇 "+res.name+" está em 1º lugar no ranking!" : "🏅 "+res.name+" está em "+res.pos+"º lugar no ranking";
+    }
+    function init(){
+      var inputs = document.querySelectorAll(".nm-input"), saved = cleanName(lsGet(NAME_KEY));
+      Array.prototype.forEach.call(inputs,function(inp){
+        inp.value = saved;
+        inp.addEventListener("input",function(){
+          lsSet(NAME_KEY, cleanName(inp.value));
+          Array.prototype.forEach.call(inputs,function(o){ if(o!==inp) o.value = inp.value; });
+          render();
+        });
+      });
+      render();
+    }
+    return {init:init, render:render, submit:submit, line:line, name:nameNow,
+            setKey:function(k){ key = k; render(); }};
+  }
+
+
+  function $(id){ return document.getElementById(id); }
+  function norm(t){ return String(t).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+  function sorteia(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function inteiro(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+  function telas(nome){ ["inicio","jogo","fim"].forEach(function(t){ $(t).hidden = t!==nome; }); window.scrollTo(0,0); }
+  function escolha(caixa,quando){
+    var bs=caixa.querySelectorAll("button");
+    Array.prototype.forEach.call(bs,function(b){
+      b.setAttribute("aria-pressed",b.classList.contains("on"));
+      b.addEventListener("click",function(){
+        Array.prototype.forEach.call(bs,function(o){ o.classList.toggle("on",o===b); o.setAttribute("aria-pressed",o===b); });
+        som("clique"); quando(b.dataset.v);
+      });
+    });
+  }
+  /* tema claro/escuro */
+  (function(){
+    var t=lsGet(SLUG+"-theme")||lsGet("hub-theme"); if(t==="light"||t==="dark") document.documentElement.setAttribute("data-theme",t);
+    function sinc(){ $("themeBtn").textContent = document.documentElement.getAttribute("data-theme")==="dark" ? "☀️" : "🌙"; }
+    sinc();
+    $("themeBtn").addEventListener("click",function(){
+      var n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+      document.documentElement.setAttribute("data-theme",n); lsSet(SLUG+"-theme",n); sinc();
+    });
+  })();
+  /* sons gerados no navegador */
+  var somLigado = lsGet(SLUG+"-som")!=="off", ctxA=null;
+  function nota(f,ini,dur,tipo,vol,ate){
+    var o=ctxA.createOscillator(),g=ctxA.createGain(),t=ctxA.currentTime+ini;
+    o.type=tipo||"sine"; o.frequency.setValueAtTime(f,t); if(ate) o.frequency.exponentialRampToValueAtTime(ate,t+dur);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||.15,t+.015); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(ctxA.destination); o.start(t); o.stop(t+dur+.02);
+  }
+  function som(q){
+    if(!somLigado) return;
+    try{
+      if(!ctxA){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return; ctxA=new C(); }
+      if(ctxA.state==="suspended") ctxA.resume();
+      if(q==="clique") nota(520,0,.07,"triangle",.08);
+      if(q==="certo"){ nota(660,0,.12,"triangle",.16); nota(880,.1,.2,"triangle",.16); }
+      if(q==="errado") nota(240,0,.28,"triangle",.14,130);
+      if(q==="estouro"){ nota(900,0,.07,"square",.07,180); nota(220,.05,.2,"triangle",.1,120); }
+      if(q==="tique") nota(1000,0,.04,"sine",.06);
+      if(q==="vitoria") [523,659,784,1047].forEach(function(f,i){ nota(f,i*.12,.25,"triangle",.15); });
+    }catch(e){}
+  }
+  $("soundBtn").textContent = somLigado?"🔊":"🔇";
+  $("soundBtn").addEventListener("click",function(){ somLigado=!somLigado; lsSet(SLUG+"-som",somLigado?"on":"off"); $("soundBtn").textContent=somLigado?"🔊":"🔇"; som("clique"); });
+  /* ---- narração com a voz do aparelho: de graça e sem arquivos de áudio ---- */
+  var SSN=window.speechSynthesis,temFala=!!(SSN&&window.SpeechSynthesisUtterance),narraLig=lsGet("joguinhos-narra")!=="off",filaN=0,falaAtual=null,narrAtiva=false,narrFim=null,narrMuda=false;
+  function vozesN(){ try{ return temFala?SSN.getVoices():[]; }catch(e){ return []; } }
+  /* as vozes "Natural" do Edge são as mais bonitas, mas precisam de internet */
+  function melhorVoz(re,so){ var v=vozesN().filter(function(x){ return re.test(x.lang)&&(!so||x.localService); }); if(navigator.onLine===false&&v.some(function(x){ return x.localService; })) v=v.filter(function(x){ return x.localService; });
+    function nota(x){ return (/natural/i.test(x.name)?8:0)+(/francisca|\bana\b/i.test(x.name)?2:0)+(/google/i.test(x.name)?3:0)+(/BR|US/i.test(x.lang)?20:0); } return v.sort(function(a,b){ return nota(b)-nota(a); })[0]||null; }
+  function reais(i,c){ i=+i;c=+c; var r=i?i+(i===1?" real":" reais"):"",t=c?c+(c===1?" centavo":" centavos"):""; return r&&t?r+" e "+t:r||t||"zero reais"; }
+  function paraFala(t){
+    return String(t).replace(/\+\s?\d+ pontos?/g,"").replace(/R\$\s?(\d+),(\d\d)/g,function(m,i,c){ return reais(i,c); }).replace(/_+/g," espaço ").replace(/(\d) ?[×x] ?(?=\d)/g,"$1 vezes ").replace(/(\d) ?÷ ?(?=\d)/g,"$1 dividido por ").replace(/(\d) ?− ?(?=\d)/g,"$1 menos ").replace(/(\d) ?\+ ?(?=\d)/g,"$1 mais ").replace(/ − /g," menos ").replace(/ = \?/g,"?").replace(/ = /g," é igual a ")
+      .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2190-\u21FF\u2300-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3]/g,"").replace(/\s+/g," ").trim();
+  }
+  function semVozPt(){ var v=vozesN(); return !temFala||(v.length>0&&!melhorVoz(/^pt/i)); }
+  function fimNarra(){ narrAtiva=false; falaAtual=null; var f=narrFim; narrFim=null; if(f) f(); }
+  function pararNarra(){ filaN++; if(temFala&&(SSN.speaking||SSN.pending)) SSN.cancel(); fimNarra(); }
+  /* partes: texto, ou lista de textos e {en:"palavra em inglês"}. opc.forca fala mesmo com a narração desligada */
+  function narra(partes,opc){
+    opc=opc||{}; if(!temFala) return; if(opc.forca) narrMuda=false; if(narrMuda) return; var ocupada=SSN.speaking||SSN.pending; pararNarra(); if((!narraLig&&!opc.forca)||semVozPt()) return;
+    var eu=filaN,ps=[].concat(partes).map(function(p){ return p.en?p:{pt:paraFala(p)}; }).filter(function(p){ return p.en?!!melhorVoz(/^en/i):!!p.pt; }),k=0; if(!ps.length) return;
+    narrAtiva=true; narrFim=opc.fim||null;
+    function vozesPara(re){ var l=[melhorVoz(re),melhorVoz(re,true)]; l=l.filter(function(v,n){ return v&&l.indexOf(v)===n; }); l.push(null); return l; }
+    function prox(t){
+      if(eu!==filaN) return; if(k>=ps.length){ fimNarra(); return; } t=t||0;
+      var p=ps[k],cand=vozesPara(p.en?/^en/i:/^pt/i),u=new SpeechSynthesisUtterance(p.en||p.pt),v=cand[t],comecou=false,acabou=false; falaAtual=u;
+      u.lang=p.en?"en-US":"pt-BR"; if(v) u.voice=v; u.rate=p.en?.75:1; if(p.en) u.pitch=1.15;
+      function segueN(){ if(acabou||eu!==filaN) return; acabou=true; k++; prox(); }
+      /* a voz não saiu: tenta outra voz do aparelho e, se nenhuma falar, avisa */
+      function falhou(){ if(acabou||eu!==filaN) return; acabou=true; if(SSN.speaking||SSN.pending) SSN.cancel(); if(t+1<cand.length){ setTimeout(function(){ prox(t+1); },60); return; } narrMuda=true; fimNarra(); recadoVoz(/Claude\//.test(navigator.userAgent)?"O navegador do Claude não toca voz. Abra no Chrome ou no Edge.":"A voz não saiu neste navegador. Tente o Chrome ou o Edge."); }
+      u.onstart=function(){ comecou=true; }; u.onend=function(){ if(comecou) segueN(); else falhou(); };
+      u.onerror=function(){ if(comecou) segueN(); else falhou(); };
+      SSN.speak(u);
+      setTimeout(function(){ if(!comecou) falhou(); },4000); setTimeout(segueN,6000+u.text.length*140);
+    }
+    var espera=opc.espera||(ocupada?80:0); if(espera) setTimeout(function(){ prox(); },espera); else prox();
+  }
+  if(temFala) vozesN();
+  function recadoVoz(t){ var r=$("recadoVoz"); if(!r){ r=document.createElement("div"); r.id="recadoVoz"; r.setAttribute("role","status"); document.body.appendChild(r); } r.textContent=t; r.hidden=false; clearTimeout(r.t); r.t=setTimeout(function(){ r.hidden=true; },6000); }
+  function pintaNarra(){ var b=$("narraBtn"); b.classList.toggle("desl",!narraLig); b.setAttribute("aria-pressed",narraLig); if($("vozD")) $("vozD").classList.toggle("desl",!narraLig); b.title=narraLig?"Narração ligada":"Narração desligada"; }
+  (function(){
+    var b=$("narraBtn"); pintaNarra();
+    b.addEventListener("click",function(){ narraLig=!narraLig; lsSet("joguinhos-narra",narraLig?"on":"off"); pintaNarra(); if(!narraLig){ pararNarra(); recadoVoz("Narração desligada"); } else if(semVozPt()) recadoVoz("Este aparelho não tem voz em português."); else { recadoVoz("Narração ligada"); narra("Narração ligada!",{forca:true}); } if($("cartaoEdge")) $("cartaoEdge").hidden=!narraLig; });
+    /* botão para ouvir as instruções, para quem ainda não sabe ler */
+    var lead=document.querySelector("#inicio .lead"),o=document.createElement("button"); o.type="button"; o.className="ouvir-jogo"; o.id="ouvirJogo"; function texto(f){ o.textContent=f?"⏹️ Parar":"📢 Ouvir como se joga"; } texto(false);
+    if(temFala) lead.insertAdjacentElement("afterend",o);
+    o.addEventListener("click",function(){
+      if(narrAtiva){ pararNarra(); return; } if(semVozPt()){ recadoVoz("Este aparelho não tem voz em português."); return; }
+      var cel=window.matchMedia&&matchMedia("(pointer:coarse)").matches,ps=[lead.textContent]; Array.prototype.forEach.call(document.querySelectorAll("#ajudaCard h3"),function(h){ if(h.textContent===(cel?"No computador":"No celular")) return; if(h.textContent==="Dicas") ps.push("Dicas."); Array.prototype.forEach.call(h.nextElementSibling.children,function(l){ ps.push(l.textContent); }); });
+      texto(true); narra(ps,{forca:true,fim:function(){ texto(false); }});
+    });
+    /* no computador, o Microsoft Edge tem vozes mais naturais: sugere uma vez */
+    var ua=navigator.userAgent,comp=!/Android|iPhone|iPad|iPod|Mobile/i.test(ua)&&!(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+    if(comp&&!/Edg\//.test(ua)&&temFala&&lsGet("joguinhos-edge")!=="visto"){
+      var c=document.createElement("aside"); c.id="cartaoEdge"; c.setAttribute("aria-label","Dica de voz"); c.hidden=!narraLig;
+      var t=document.createElement("b"),p=document.createElement("p"),d=document.createElement("div"),f=document.createElement("button"); t.textContent="📢 Quer uma voz mais bonita?"; p.textContent="No computador, a narração fica mais natural no navegador Microsoft Edge."; f.type="button"; f.textContent="Agora não"; f.id="edgeFechar";
+      f.addEventListener("click",function(){ lsSet("joguinhos-edge","visto"); c.remove(); });
+      if(/Windows/.test(ua)&&/^http/.test(location.protocol)){ var a=document.createElement("a"); a.id="edgeAbrir"; a.href="microsoft-edge:"+location.href; a.textContent="Abrir no Edge"; a.addEventListener("click",pararNarra); d.appendChild(a); }
+      d.appendChild(f); c.appendChild(t); c.appendChild(p); c.appendChild(d); $("inicio").appendChild(c); o.insertAdjacentElement(temFala?"afterend":"beforebegin",c);
+    }
+    document.addEventListener("click",function(e){ if(e.target.id==="ajudaBtn"||e.target.id==="outro"||e.target.id==="sair") pararNarra(); },true);
+    window.addEventListener("pagehide",pararNarra); document.addEventListener("visibilitychange",function(){ if(document.hidden) pararNarra(); });
+  })();
+  /* lê o resultado final quando a musiquinha acaba */
+  function narraFim(){ pararNarra(); var eu=filaN; setTimeout(function(){ if(eu===filaN&&!$("fim").hidden) narra([$("fimTit").textContent,$("fimInfo").textContent.replace(/ × /," a ")]); },900); }
+
+/* ===== conteúdo de escola (jovens e adultos): [nível, pergunta, certa, errada, errada, errada, explicação] ===== */
+var ESC={
+port:[
+[1,"Qual é o plural de 'cidadão'?","cidadãos","cidadões","cidadães","cidadãoes","Cidadão faz o plural em -ãos."],
+[1,"Qual palavra está escrita corretamente?","exceção","excessão","exeção","esseção","Exceção se escreve com xc e ç."],
+[1,"Em 'O menino correu muito', qual é o verbo?","correu","menino","muito","O","Verbo indica ação, estado ou fenômeno."],
+[1,"Qual é o sinônimo de 'feliz'?","contente","triste","cansado","bravo","Sinônimo é a palavra de sentido parecido."],
+[1,"Qual é o antônimo de 'generoso'?","egoísta","bondoso","gentil","caridoso","Antônimo é a palavra de sentido contrário."],
+[2,"Qual frase está correta?","Fazem dois anos que não o vejo.","Faz dois anos que não o vejo.","Fazem dois anos que não lhe vejo.","Faz dois anos que não lhe vejo.","Fazer indicando tempo não vai para o plural: faz dois anos."],
+[2,"Na frase 'Choveu muito ontem', qual é o sujeito?","Não há sujeito","ontem","muito","chuva","Verbos de fenômeno da natureza não têm sujeito: oração sem sujeito."],
+[2,"Qual palavra é proparoxítona?","lâmpada","café","caderno","sofá","Proparoxítona tem a sílaba mais forte na antepenúltima: LÂM-pa-da."],
+[2,"Qual é a forma correta?","Houve muitos problemas.","Houveram muitos problemas.","Ouve muitos problemas.","Houveram muito problemas.","Haver no sentido de existir não vai para o plural."],
+[2,"Em 'Vou a escola', falta o quê?","O acento grave da crase","Uma vírgula","Um ponto final","Um hífen","Vou à escola: a preposição a mais o artigo a vira à."],
+[3,"Qual figura de linguagem há em 'Seus olhos são duas estrelas'?","Metáfora","Hipérbole","Ironia","Onomatopeia","Comparação sem a palavra como é metáfora."],
+[3,"Qual frase tem uma hipérbole?","Já te falei isso mil vezes!","O sol nasceu.","Ele é alto como uma torre.","O relógio fez tic-tac.","Hipérbole é o exagero proposital."],
+[3,"Qual é a classe gramatical de 'rapidamente'?","Advérbio","Adjetivo","Substantivo","Preposição","Indica o modo da ação: advérbio de modo."],
+[3,"Qual alternativa usa corretamente 'por que'?","Por que você chegou tarde?","Porque você chegou tarde?","Por quê você chegou tarde?","Porquê você chegou tarde?","Nas perguntas diretas usa-se por que, separado e sem acento."]],
+hist:[
+[1,"Em que ano Pedro Álvares Cabral chegou ao Brasil?","1500","1492","1822","1530","A esquadra chegou em abril de 1500."],
+[1,"Quem proclamou a Independência do Brasil?","Dom Pedro I","Dom Pedro II","Tiradentes","Deodoro da Fonseca","Foi em 7 de setembro de 1822."],
+[1,"Qual lei aboliu a escravidão no Brasil, em 1888?","Lei Áurea","Lei do Ventre Livre","Lei dos Sexagenários","Lei Eusébio de Queirós","Foi assinada pela Princesa Isabel."],
+[1,"Quem foi o primeiro presidente do Brasil?","Deodoro da Fonseca","Getúlio Vargas","Floriano Peixoto","Juscelino Kubitschek","Ele assumiu com a Proclamação da República, em 1889."],
+[1,"Qual cidade foi a primeira capital do Brasil?","Salvador","Rio de Janeiro","Brasília","São Paulo","Salvador foi capital de 1549 a 1763."],
+[2,"Em que ano Brasília foi inaugurada?","1960","1950","1964","1945","Foi no governo de Juscelino Kubitschek."],
+[2,"Qual movimento teve Tiradentes como líder mais conhecido?","Inconfidência Mineira","Revolução Farroupilha","Cabanagem","Balaiada","Foi em Minas Gerais, em 1789."],
+[2,"Em que ano começou a Segunda Guerra Mundial?","1939","1914","1945","1929","Começou com a invasão da Polônia."],
+[2,"Qual muro caiu em 1989, marcando o fim da Guerra Fria?","Muro de Berlim","Muralha da China","Muro de Adriano","Muro das Lamentações","Ele dividia a cidade de Berlim, na Alemanha."],
+[2,"Qual civilização construiu as pirâmides de Gizé?","Egípcia","Romana","Grega","Maia","Elas foram feitas há mais de 4.500 anos."],
+[3,"Qual revolução começou em 1789 e tinha o lema Liberdade, Igualdade e Fraternidade?","Revolução Francesa","Revolução Industrial","Revolução Russa","Revolução Americana","Começou com a tomada da Bastilha."],
+[3,"Em que país começou a Revolução Industrial?","Inglaterra","França","Estados Unidos","Alemanha","Foi no século 18, com as máquinas a vapor."],
+[3,"Quem governou o Brasil no período chamado Estado Novo?","Getúlio Vargas","Juscelino Kubitschek","Dom Pedro II","Castelo Branco","O Estado Novo foi de 1937 a 1945."],
+[3,"Em que ano o homem pisou na Lua pela primeira vez?","1969","1959","1972","1961","Foi a missão Apollo 11, com Neil Armstrong."]],
+geo:[
+[1,"Qual é a capital de Minas Gerais?","Belo Horizonte","Montes Claros","Uberlândia","Juiz de Fora","Belo Horizonte foi planejada e inaugurada em 1897."],
+[1,"Qual é o maior país da América do Sul?","Brasil","Argentina","Peru","Colômbia","O Brasil ocupa quase metade do continente."],
+[1,"Qual é o maior oceano do mundo?","Pacífico","Atlântico","Índico","Ártico","O Pacífico é maior que todos os continentes juntos."],
+[1,"Qual é o maior bioma do Brasil?","Amazônia","Cerrado","Caatinga","Pantanal","A Amazônia ocupa cerca de metade do país."],
+[1,"Em qual continente fica o Egito?","África","Ásia","Europa","Oceania","Fica no nordeste da África."],
+[2,"Qual é o bioma típico do norte de Minas Gerais e do sertão nordestino?","Caatinga","Pampa","Mata Atlântica","Pantanal","Na Caatinga chove pouco e as plantas guardam água."],
+[2,"Qual é o rio mais extenso do Brasil, que nasce em Minas Gerais?","São Francisco","Amazonas","Paraná","Tocantins","O Velho Chico é o maior rio totalmente brasileiro."],
+[2,"Qual é o país mais populoso do mundo atualmente?","Índia","China","Estados Unidos","Indonésia","A Índia passou a China em 2023."],
+[2,"Qual linha imaginária divide a Terra em hemisfério norte e sul?","Linha do Equador","Meridiano de Greenwich","Trópico de Capricórnio","Círculo Polar","O Equador passa pelo norte do Brasil."],
+[2,"Qual é a capital da Argentina?","Buenos Aires","Montevidéu","Santiago","Assunção","Buenos Aires fica às margens do Rio da Prata."],
+[3,"Qual é a montanha mais alta do mundo?","Everest","Aconcágua","Kilimanjaro","Mont Blanc","O Everest tem cerca de 8.849 metros."],
+[3,"Qual é o deserto mais seco do mundo, fora os polos?","Atacama","Saara","Gobi","Kalahari","O Atacama fica no Chile."],
+[3,"O Brasil tem quantos fusos horários?","4","1","2","3","Contando as ilhas oceânicas, são quatro."],
+[3,"Qual é a capital da Austrália?","Camberra","Sydney","Melbourne","Perth","Camberra foi construída para ser a capital."]],
+cien:[
+[1,"Qual órgão bombeia o sangue pelo corpo?","Coração","Pulmão","Fígado","Rim","O coração bate cerca de 100 mil vezes por dia."],
+[1,"Qual gás as plantas liberam na fotossíntese?","Oxigênio","Gás carbônico","Nitrogênio","Hélio","Elas absorvem gás carbônico e liberam oxigênio."],
+[1,"Qual é o maior órgão do corpo humano?","Pele","Fígado","Intestino","Cérebro","A pele protege todo o corpo."],
+[1,"Qual planeta é conhecido como Planeta Vermelho?","Marte","Júpiter","Vênus","Saturno","A cor vem do óxido de ferro no solo."],
+[2,"Qual é a fórmula química da água?","H2O","CO2","O2","NaCl","Dois átomos de hidrogênio e um de oxigênio."],
+[2,"Onde fica o DNA nas células humanas?","No núcleo","Na membrana","No sangue","Nos ossos","O DNA guarda as informações genéticas."],
+[2,"Qual vitamina o corpo produz com a luz do sol?","Vitamina D","Vitamina C","Vitamina A","Vitamina B12","A vitamina D ajuda a fixar o cálcio nos ossos."],
+[2,"Qual organela é chamada de usina de energia da célula?","Mitocôndria","Ribossomo","Núcleo","Vacúolo","Ela faz a respiração celular."],
+[3,"Quem propôs a teoria da evolução por seleção natural?","Charles Darwin","Isaac Newton","Gregor Mendel","Louis Pasteur","Darwin publicou A Origem das Espécies em 1859."],
+[3,"Quem é considerado o pai da genética?","Gregor Mendel","Charles Darwin","Albert Einstein","Galileu Galilei","Mendel estudou ervilhas no século 19."],
+[3,"Quantos cromossomos tem uma célula humana comum?","46","23","48","44","São 23 pares."],
+[3,"Qual tipo sanguíneo é chamado de doador universal?","O negativo","AB positivo","A positivo","B negativo","O negativo pode ser doado para todos os tipos."]],
+fisq:[
+[1,"Qual é a unidade de medida de força?","Newton","Watt","Joule","Volt","Homenagem a Isaac Newton."],
+[1,"A que temperatura a água ferve ao nível do mar?","100 °C","90 °C","50 °C","120 °C","Em lugares altos, ela ferve abaixo de 100 °C."],
+[1,"Qual é o símbolo químico do ouro?","Au","Ag","O","Ou","Vem do latim aurum."],
+[2,"Qual é a velocidade da luz no vácuo, aproximadamente?","300 mil km por segundo","300 km por hora","30 mil km por segundo","3 milhões de km por segundo","A luz do Sol leva cerca de 8 minutos para chegar à Terra."],
+[2,"Qual é o símbolo químico do sódio?","Na","So","S","Sd","Vem do latim natrium."],
+[2,"Qual é o pH da água pura?","7","0","14","1","pH 7 é neutro: nem ácido nem básico."],
+[2,"Qual é a unidade de medida da corrente elétrica?","Ampère","Ohm","Volt","Hertz","Homenagem a André-Marie Ampère."],
+[3,"Quem formulou a teoria da relatividade?","Albert Einstein","Isaac Newton","Nikola Tesla","Galileu Galilei","Einstein publicou a relatividade restrita em 1905."],
+[3,"Qual é o elemento mais abundante no universo?","Hidrogênio","Oxigênio","Hélio","Carbono","As estrelas são formadas principalmente de hidrogênio."],
+[3,"Qual partícula do átomo tem carga negativa?","Elétron","Próton","Nêutron","Núcleo","Os elétrons ficam ao redor do núcleo."],
+[3,"Segundo a segunda lei de Newton, força é igual a massa vezes...","aceleração","velocidade","tempo","distância","F = m × a."]],
+ing:[
+[1,"Como se diz 'livro' em inglês?","book","look","boot","box","Book."],
+[1,"Qual é o passado de 'go'?","went","goed","gone","going","Go é irregular: go, went, gone."],
+[1,"O que significa 'Good morning'?","Bom dia","Boa noite","Boa tarde","Até logo","Good night é boa noite."],
+[2,"Complete: She ___ to school every day.","goes","go","going","gone","Na 3ª pessoa do singular, o verbo ganha -s ou -es."],
+[2,"O que significa 'library'?","biblioteca","livraria","laboratório","liberdade","É um falso cognato: livraria é bookstore."],
+[2,"Qual é o plural de 'child'?","children","childs","childes","childrens","Child é irregular."],
+[2,"O que significa 'pretend'?","fingir","pretender","prender","perder","Falso cognato: pretender é to intend."],
+[3,"Complete: If I ___ rich, I would travel the world.","were","am","will be","be","Na hipótese, usa-se were para todas as pessoas."],
+[3,"Qual frase está no presente perfeito?","I have finished my homework.","I finished my homework.","I am finishing my homework.","I will finish my homework.","Have ou has mais o particípio."],
+[3,"O que significa 'actually'?","na verdade","atualmente","atual","ação","Falso cognato: atualmente é nowadays."]],
+lit:[
+[1,"Quem escreveu 'Dom Casmurro'?","Machado de Assis","José de Alencar","Monteiro Lobato","Jorge Amado","Publicado em 1899, com a famosa Capitu."],
+[1,"Quem criou o Sítio do Picapau Amarelo?","Monteiro Lobato","Ziraldo","Cecília Meireles","Mauricio de Sousa","Com Emília, Narizinho e Pedrinho."],
+[2,"Quem escreveu 'Grande Sertão: Veredas', que se passa no sertão de Minas?","Guimarães Rosa","Graciliano Ramos","Carlos Drummond de Andrade","Rachel de Queiroz","João Guimarães Rosa era mineiro de Cordisburgo."],
+[2,"Quem escreveu 'Vidas Secas'?","Graciliano Ramos","Jorge Amado","Euclides da Cunha","Mário de Andrade","Conta a história de Fabiano e sua família no sertão."],
+[2,"Quem escreveu o poema 'No meio do caminho tinha uma pedra'?","Carlos Drummond de Andrade","Vinicius de Moraes","Manuel Bandeira","Olavo Bilac","Drummond era de Itabira, Minas Gerais."],
+[2,"Quem escreveu 'Romeu e Julieta'?","William Shakespeare","Miguel de Cervantes","Charles Dickens","Victor Hugo","Escrita no fim do século 16."],
+[3,"Quem escreveu 'Dom Quixote'?","Miguel de Cervantes","William Shakespeare","Luís de Camões","Dante Alighieri","É considerado o primeiro romance moderno."],
+[3,"Qual obra de Camões conta as navegações portuguesas?","Os Lusíadas","A Divina Comédia","O Guarani","Iracema","Publicada em 1572."],
+[3,"Quem escreveu 'O Cortiço'?","Aluísio Azevedo","Machado de Assis","José de Alencar","Lima Barreto","É um romance naturalista de 1890."],
+[3,"Qual escritora escreveu 'A Hora da Estrela'?","Clarice Lispector","Cecília Meireles","Rachel de Queiroz","Cora Coralina","Conta a história de Macabéa."]]
+};
+/* Verdadeiro ou Falso da escola */
+var VFE=[
+[1,"O Brasil foi descoberto pelos portugueses em 1500.","V","A esquadra de Cabral chegou em abril de 1500."],
+[1,"O Sol é uma estrela.","V","É a estrela mais próxima da Terra."],
+[1,"A Lua tem luz própria.","F","A Lua reflete a luz do Sol."],
+[1,"A baleia é um peixe.","F","A baleia é um mamífero: respira ar e amamenta os filhotes."],
+[1,"Brasília é a capital do Brasil.","V","Desde 1960."],
+[1,"O triângulo tem quatro lados.","F","O triângulo tem três lados."],
+[1,"A água é formada por hidrogênio e oxigênio.","V","A fórmula é H2O."],
+[1,"Machado de Assis escreveu 'Dom Casmurro'.","V","Publicado em 1899."],
+[1,"O coração fica do lado direito do peito.","F","Ele fica no centro, um pouco inclinado para a esquerda."],
+[1,"O número 2 é o único número primo par.","V","Todos os outros pares são divisíveis por 2."],
+[2,"A Muralha da China pode ser vista a olho nu da Lua.","F","É um mito: ela é comprida, mas estreita demais."],
+[2,"O som viaja mais rápido que a luz.","F","A luz é muito mais rápida. Por isso vemos o raio antes de ouvir o trovão."],
+[2,"Os morcegos são mamíferos.","V","São os únicos mamíferos que voam de verdade."],
+[2,"A Independência do Brasil foi em 1822.","V","Em 7 de setembro de 1822."],
+[2,"O Monte Everest fica na América do Sul.","F","Fica na Ásia, entre o Nepal e a China."],
+[2,"A soma dos ângulos internos de um triângulo é 180 graus.","V","Vale para qualquer triângulo plano."],
+[2,"A raiz quadrada de 144 é 12.","V","12 × 12 = 144."],
+[2,"Os diamantes são feitos de carbono.","V","O grafite do lápis também é carbono."],
+[2,"Vênus é o planeta mais próximo do Sol.","F","O mais próximo é Mercúrio."],
+[2,"Em inglês, 'library' quer dizer livraria.","F","Library é biblioteca. Livraria é bookstore."],
+[3,"Zero é um número natural.","V","Na convenção usada no Brasil, os naturais começam no zero."],
+[3,"A Revolução Francesa começou em 1789.","V","Com a tomada da Bastilha."],
+[3,"O sangue sai do coração pelas veias.","F","Sai pelas artérias e volta pelas veias."],
+[3,"Os vírus são seres formados por células.","F","Os vírus não têm células."],
+[3,"Um ano-bissexto tem 366 dias.","V","Fevereiro ganha o dia 29."],
+[3,"Guimarães Rosa era mineiro.","V","Nasceu em Cordisburgo, Minas Gerais."],
+[3,"O Rio São Francisco nasce na Bahia.","F","Ele nasce na Serra da Canastra, em Minas Gerais."],
+[3,"O Brasil é o maior produtor de café do mundo.","V","O país lidera a produção há mais de 150 anos, e Minas Gerais é o maior produtor."],
+[3,"Isaac Newton descobriu a penicilina.","F","Quem descobriu a penicilina foi Alexander Fleming, em 1928."],
+[3,"O Brasil tem 26 estados e o Distrito Federal.","V","São 27 unidades da federação."]
+];
+/* Mais Perto Ganha da escola: [nível, pergunta, valor, explicação, unidade] */
+var NUME=[
+[1,"Em que ano o Brasil ficou independente?",1822,"Em 7 de setembro."],
+[1,"Quantos estados tem o Brasil, sem contar o Distrito Federal?",26,"Mais o Distrito Federal, são 27 unidades."],
+[1,"Quantos ossos tem o corpo de um adulto?",206,"O bebê nasce com mais de 300, e alguns se juntam.","ossos"],
+[1,"Quantos dias tem um ano bissexto?",366,"Fevereiro ganha o dia 29.","dias"],
+[1,"Em que ano a escravidão foi abolida no Brasil?",1888,"Com a Lei Áurea."],
+[2,"Em que ano Brasília foi inaugurada?",1960,"No governo de Juscelino Kubitschek."],
+[2,"Quantos países fazem fronteira com o Brasil?",10,"Só Chile e Equador não fazem.","países"],
+[2,"Qual é a altura do Monte Everest, em metros?",8849,"É a montanha mais alta do mundo.","metros"],
+[2,"Quantos planetas tem o Sistema Solar?",8,"Plutão deixou de ser planeta em 2006.","planetas"],
+[2,"Em que ano o homem chegou à Lua?",1969,"Missão Apollo 11."],
+[2,"Quantos quilômetros tem a volta da Terra pela Linha do Equador?",40075,"Cerca de 40 mil quilômetros.","km"],
+[2,"A que temperatura a água congela, em graus Celsius?",0,"E ferve a 100 °C ao nível do mar.","°C"],
+[2,"Quantos minutos tem um dia inteiro?",1440,"24 × 60 = 1.440.","minutos"],
+[3,"Quantos elementos tem a tabela periódica hoje?",118,"O último a ser oficializado foi em 2016.","elementos"],
+[3,"Quantos cromossomos tem uma célula humana comum?",46,"São 23 pares.","cromossomos"],
+[3,"Qual é a distância média da Terra à Lua, em quilômetros?",384400,"A luz leva pouco mais de 1 segundo para fazer esse caminho.","km"],
+[3,"Em que ano começou a Revolução Francesa?",1789,"Com a tomada da Bastilha."],
+[3,"Quantos segundos tem uma hora?",3600,"60 × 60 = 3.600.","segundos"],
+[3,"Qual é a temperatura normal do corpo humano, em graus Celsius?",36.5,"Fica entre 36 e 37 °C.","°C"],
+[3,"Quantos quilômetros tem o Rio São Francisco, aproximadamente?",2830,"Ele corta cinco estados.","km"],
+[3,"Em que ano Cabral chegou ao Brasil?",1500,"Em abril de 1500."]
+];
+/* Quem Sou Eu? da escola: personagens da história, da ciência e das artes */
+var QUEM_ESC=[
+["Santos Dumont","h",["Nasci em Minas Gerais, numa cidade que hoje tem o meu nome.","Fui um dos primeiros a usar relógio de pulso.","Voei em Paris com o 14-Bis, em 1906.","Sou chamado de pai da aviação."]],
+["Tiradentes","h",["Meu nome verdadeiro era Joaquim José da Silva Xavier.","Fui alferes, um posto militar.","Participei da Inconfidência Mineira.","Meu apelido vem da profissão de dentista."]],
+["Dom Pedro II","h",["Fiquei no trono ainda criança.","Gostava muito de ciência e de fotografia.","Governei o Brasil por quase 50 anos.","Fui o último imperador do Brasil."]],
+["Machado de Assis","h",["Nasci no Rio de Janeiro, em 1839.","Fui um dos fundadores da Academia Brasileira de Letras.","Criei a personagem Capitu.","Escrevi Dom Casmurro."]],
+["Albert Einstein","h",["Nasci na Alemanha.","Ganhei o Prêmio Nobel de Física em 1921.","Minha fórmula mais famosa é E = mc².","Criei a teoria da relatividade."]],
+["Isaac Newton","h",["Nasci na Inglaterra, em 1643.","Estudei a luz e as cores.","Criei as três leis do movimento.","Dizem que uma maçã me fez pensar na gravidade."]],
+["Charles Darwin","h",["Viajei pelo mundo no navio Beagle.","Estudei animais nas Ilhas Galápagos.","Escrevi A Origem das Espécies.","Criei a teoria da seleção natural."]],
+["Oswaldo Cruz","h",["Fui médico e cientista.","Combati a febre amarela no Rio de Janeiro.","Liderei a vacinação que gerou a Revolta da Vacina.","Um grande instituto de pesquisa tem o meu nome."]],
+["Leonardo da Vinci","h",["Nasci na Itália, em 1452.","Desenhei máquinas voadoras.","Pintei A Última Ceia.","Pintei a Mona Lisa."]],
+["Marie Curie","m",["Nasci na Polônia.","Fui a primeira mulher a ganhar um Prêmio Nobel.","Ganhei o Nobel duas vezes, em ciências diferentes.","Descobri o polônio e o rádio."]],
+["Princesa Isabel","m",["Fui filha de Dom Pedro II.","Governei o Brasil algumas vezes, quando meu pai viajava.","Assinei a Lei do Ventre Livre.","Assinei a Lei Áurea, em 1888."]],
+["Cecília Meireles","m",["Nasci no Rio de Janeiro, em 1901.","Fui professora e jornalista.","Escrevi o livro de poemas Ou Isto ou Aquilo.","Fui uma das maiores poetas do Brasil."]],
+["Anita Garibaldi","m",["Nasci em Santa Catarina.","Lutei na Revolução Farroupilha.","Também lutei na Itália.","Sou chamada de heroína de dois mundos."]],
+["Frida Kahlo","m",["Nasci no México.","Sofri um grave acidente de ônibus quando jovem.","Pintei muitos autorretratos.","Sou uma das pintoras mais famosas da América Latina."]]
+];
+
+/* ===== Matemática: as perguntas são criadas na hora ===== */
+function rnd(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function nf(v){ return Number(v).toLocaleString("pt-BR",{maximumFractionDigits:2}); }
+function opc(c,lista,un){ un=un||""; var e=[]; lista.concat([c+1,c-1,c+10,c-10,c*2,Math.round(c/2),c+2,c-2]).forEach(function(x){ x=Math.round(x*100)/100; if(x!==c&&e.indexOf(x)<0&&e.length<3&&(c<0||x>=0)) e.push(x); }); return [nf(c)+un].concat(e.map(function(x){ return nf(x)+un; })); }
+var GMAT=[
+ function(){ var a=rnd(120,899),b=rnd(120,899); return [1,"Quanto é "+a+" + "+b+"?",opc(a+b,[a+b+100,a+b-100,a+b+1]),a+" + "+b+" = "+nf(a+b)+"."]; },
+ function(){ var a=rnd(300,999),b=rnd(101,299); return [1,"Quanto é "+a+" − "+b+"?",opc(a-b,[a-b+100,a-b-1,a+b]),a+" − "+b+" = "+(a-b)+"."]; },
+ function(){ var a=rnd(6,15),b=rnd(6,15); return [1,"Quanto é "+a+" × "+b+"?",opc(a*b,[a*b+a,a*b-b,a*(b+1)]),a+" × "+b+" = "+a*b+"."]; },
+ function(){ var b=rnd(3,12),c=rnd(4,15); return [1,"Quanto é "+b*c+" ÷ "+b+"?",opc(c,[c+1,c-1,b]),b+" × "+c+" = "+b*c+"."]; },
+ function(){ var p=[10,20,25,50][rnd(0,3)],v=rnd(2,20)*20; return [1,"Quanto é "+p+"% de "+v+"?",opc(v*p/100,[v*p/10,v-p,p]),p+"% de "+v+" = "+v+" × "+p+" ÷ 100 = "+nf(v*p/100)+"."]; },
+ function(){ var a=rnd(2,9),b=rnd(2,9),c=rnd(2,9); return [1,"Quanto é "+a+" + "+b+" × "+c+"?",opc(a+b*c,[(a+b)*c,a*b+c]),"Primeiro a multiplicação: "+b+" × "+c+" = "+b*c+". Depois soma "+a+"."]; },
+ function(){ var a=rnd(2,15); return [2,"Quanto é "+a+"²?",opc(a*a,[a*2,a*a+a,(a+1)*(a+1)]),a+"² = "+a+" × "+a+" = "+a*a+"."]; },
+ function(){ var a=rnd(4,20); return [2,"Qual é a raiz quadrada de "+a*a+"?",opc(a,[a*2,a+2,a-1]),a+" × "+a+" = "+a*a+"."]; },
+ function(){ var d=[2,3,4,5,8][rnd(0,4)],n=rnd(1,d-1),v=d*rnd(3,15); return [2,"Quanto é "+n+"/"+d+" de "+v+"?",opc(v/d*n,[v/n,v/d,v-n]),v+" ÷ "+d+" = "+v/d+", vezes "+n+" = "+v/d*n+"."]; },
+ function(){ var x=rnd(2,15),a=rnd(2,9),b=rnd(1,20); return [2,"Qual é o valor de x em "+a+"x + "+b+" = "+(a*x+b)+"?",opc(x,[x+1,x-1,a*x]),a+"x = "+(a*x+b)+" − "+b+" = "+a*x+", então x = "+x+"."]; },
+ function(){ var a=rnd(2,12),b=rnd(2,12); return [2,"Quanto é (−"+a+") × (−"+b+")?",opc(a*b,[-a*b,a+b,-(a+b)]),"Menos vezes menos dá mais: "+a*b+"."]; },
+ function(){ var a=rnd(5,20),b=rnd(21,40); return [2,"Quanto é −"+b+" + "+a+"?",opc(a-b,[b-a,-(a+b),a+b]),"−"+b+" + "+a+" = "+(a-b)+"."]; },
+ function(){ var p=[5,15,30,40,75][rnd(0,4)],v=rnd(2,20)*20; return [2,"Quanto é "+p+"% de "+v+"?",opc(v*p/100,[v*p/10,v-p,v*p/1000]),v+" × "+p+" ÷ 100 = "+nf(v*p/100)+"."]; },
+ function(){ var b=rnd(2,5),e=rnd(2,5); return [2,"Quanto é "+b+" elevado a "+e+"?",opc(Math.pow(b,e),[b*e,Math.pow(b,e-1),Math.pow(e,b)]),b+" multiplicado por ele mesmo "+e+" vezes = "+Math.pow(b,e)+"."]; },
+ function(){ var v=rnd(4,30)*10,p=[10,15,20,25][rnd(0,3)]; return [3,"Um produto de R$ "+v+" teve aumento de "+p+"%. Qual é o novo preço?",opc(v*(1+p/100),[v+p,v*p/100,v*(1-p/100)],""),"Aumento: "+v+" × "+p+"% = "+nf(v*p/100)+". Novo preço: "+nf(v*(1+p/100))+" reais."]; },
+ function(){ var v=rnd(4,30)*10,p=[10,20,25,30,50][rnd(0,4)]; return [3,"Uma camisa de R$ "+v+" está com "+p+"% de desconto. Quanto ela custa?",opc(v*(1-p/100),[v-p,v*p/100,v*(1+p/100)]),"Desconto: "+nf(v*p/100)+" reais. Preço final: "+nf(v*(1-p/100))+" reais."]; },
+ function(){ var a=rnd(2,6),b=a*rnd(2,5),c=rnd(2,9); return [3,"Se "+a+" cadernos custam R$ "+a*c+", quanto custam "+b+" cadernos?",opc(b*c,[a*c+b,b*c+c,b*c-c]),"Um caderno custa R$ "+c+". Então "+b+" custam R$ "+b*c+"."]; },
+ function(){ var x=rnd(2,12),a=rnd(3,9),b=rnd(1,a-1),c=rnd(1,15),d=a*x-b*x+c; return [3,"Qual é x em "+a+"x − "+b+"x + "+c+" = "+d+"?",opc(x,[x+1,x-1,x*2]),(a-b)+"x = "+(d-c)+", então x = "+x+"."]; },
+ function(){ var a=rnd(2,5),b=rnd(1,9),x=rnd(2,10); return [3,"Se f(x) = "+a+"x + "+b+", quanto é f("+x+")?",opc(a*x+b,[a*(x+b),a+x+b,a*x-b]),a+" × "+x+" + "+b+" = "+(a*x+b)+"."]; },
+ function(){ var a1=rnd(1,10),r=rnd(2,7),n=rnd(5,12); return [3,"Numa sequência que começa em "+a1+" e soma "+r+" a cada passo, qual é o "+n+"º número?",opc(a1+(n-1)*r,[a1+n*r,a1*n,a1+(n-2)*r]),"É uma PA: "+a1+" + ("+n+" − 1) × "+r+" = "+(a1+(n-1)*r)+"."]; },
+ function(){ var c=rnd(2,20)*100,t=rnd(2,10),m=rnd(2,6); return [3,"R$ "+nf(c)+" aplicados a juros simples de "+t+"% ao mês. Quanto rendem em "+m+" meses?",opc(c*t/100*m,[c*t/100,c*t/100*(m+1),c*t*m/10]),"Por mês: "+nf(c*t/100)+". Em "+m+" meses: "+nf(c*t/100*m)+" reais."]; },
+ function(){ var e=rnd(2,6); return [3,"Quanto é o logaritmo de "+nf(Math.pow(10,e))+" na base 10?",opc(e,[e+1,e-1,Math.pow(10,e-1)]),"10 elevado a "+e+" = "+nf(Math.pow(10,e))+"."]; },
+ function(){ var r=rnd(2,6),k=rnd(2,6); return [3,"As raízes de x² − "+(r+k)+"x + "+r*k+" = 0 somam quanto?",opc(r+k,[r*k,r+k+1,r-k<0?k-r:r-k]),"As raízes são "+r+" e "+k+". Soma: "+(r+k)+"."]; }
+];
+function gMat(nivel){ var fs=GMAT.filter(function(f,i){ var n=f()[0]; return nivel===3?n>=2:n===nivel||(nivel===2&&n===1); }),out=[],vistos={},t=0;
+  while(out.length<60&&t++<400){ var g=sorteia(fs)[0](),o=g[2]; if(vistos[g[1]]||new Set(o).size<4) continue; vistos[g[1]]=1; out.push([g[0],g[1],o[0],o[1],o[2],o[3],g[3]]); } return out; }
+/* Mais Perto Ganha: cálculo de cabeça, sem tempo para fazer a conta no papel */
+function gMatNum(nivel){ var out=[];
+  for(var i=0;i<20;i++){ var t=rnd(0,nivel===1?2:4),a,b;
+    if(t===0){ a=rnd(21,99); b=rnd(21,99); out.push([nivel,"Chute rápido: quanto é "+a+" × "+b+"?",a*b,a+" × "+b+" = "+nf(a*b)+"."]); }
+    if(t===1){ a=rnd(101,999); b=rnd(101,999); c=rnd(101,999); out.push([nivel,"Quanto é "+a+" + "+b+" + "+c+"?",a+b+c,"A soma dá "+nf(a+b+c)+"."]); }
+    if(t===2){ a=rnd(2,20)*50; b=[12,15,18,35,45][rnd(0,4)]; out.push([nivel,"Quanto é "+b+"% de "+a+"?",a*b/100,nf(a)+" × "+b+" ÷ 100 = "+nf(a*b/100)+"."]); }
+    if(t===3){ a=rnd(11,35); out.push([nivel,"Quanto é "+a+"²?",a*a,a+" × "+a+" = "+nf(a*a)+"."]); }
+    if(t===4){ a=rnd(2,3); b=rnd(6,12); out.push([nivel,"Quanto é "+a+" elevado a "+b+"?",Math.pow(a,b),"Dá "+nf(Math.pow(a,b))+"."]); } }
+  return out; }
+var c;
+
+/* QR Code Generator, Copyright (c) 2009 Kazuhiko Arase, licença MIT */
+var qrcode = function() {
+/**
+* qrcode
+* @param typeNumber 1 to 40
+* @param errorCorrectionLevel 'L','M','Q','H'
+*/
+var qrcode = function(typeNumber, errorCorrectionLevel) {
+var PAD0 = 0xEC;
+var PAD1 = 0x11;
+var _typeNumber = typeNumber;
+var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+var _modules = null;
+var _moduleCount = 0;
+var _dataCache = null;
+var _dataList = [];
+var _this = {};
+var makeImpl = function(test, maskPattern) {
+_moduleCount = _typeNumber * 4 + 17;
+_modules = function(moduleCount) {
+var modules = new Array(moduleCount);
+for (var row = 0; row < moduleCount; row += 1) {
+modules[row] = new Array(moduleCount);
+for (var col = 0; col < moduleCount; col += 1) {
+modules[row][col] = null;
+}
+}
+return modules;
+}(_moduleCount);
+setupPositionProbePattern(0, 0);
+setupPositionProbePattern(_moduleCount - 7, 0);
+setupPositionProbePattern(0, _moduleCount - 7);
+setupPositionAdjustPattern();
+setupTimingPattern();
+setupTypeInfo(test, maskPattern);
+if (_typeNumber >= 7) {
+setupTypeNumber(test);
+}
+if (_dataCache == null) {
+_dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+}
+mapData(_dataCache, maskPattern);
+};
+var setupPositionProbePattern = function(row, col) {
+for (var r = -1; r <= 7; r += 1) {
+if (row + r <= -1 || _moduleCount <= row + r) continue;
+for (var c = -1; c <= 7; c += 1) {
+if (col + c <= -1 || _moduleCount <= col + c) continue;
+if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+|| (0 <= c && c <= 6 && (r == 0 || r == 6) )
+|| (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+_modules[row + r][col + c] = true;
+} else {
+_modules[row + r][col + c] = false;
+}
+}
+}
+};
+var getBestMaskPattern = function() {
+var minLostPoint = 0;
+var pattern = 0;
+for (var i = 0; i < 8; i += 1) {
+makeImpl(true, i);
+var lostPoint = QRUtil.getLostPoint(_this);
+if (i == 0 || minLostPoint > lostPoint) {
+minLostPoint = lostPoint;
+pattern = i;
+}
+}
+return pattern;
+};
+var setupTimingPattern = function() {
+for (var r = 8; r < _moduleCount - 8; r += 1) {
+if (_modules[r][6] != null) {
+continue;
+}
+_modules[r][6] = (r % 2 == 0);
+}
+for (var c = 8; c < _moduleCount - 8; c += 1) {
+if (_modules[6][c] != null) {
+continue;
+}
+_modules[6][c] = (c % 2 == 0);
+}
+};
+var setupPositionAdjustPattern = function() {
+var pos = QRUtil.getPatternPosition(_typeNumber);
+for (var i = 0; i < pos.length; i += 1) {
+for (var j = 0; j < pos.length; j += 1) {
+var row = pos[i];
+var col = pos[j];
+if (_modules[row][col] != null) {
+continue;
+}
+for (var r = -2; r <= 2; r += 1) {
+for (var c = -2; c <= 2; c += 1) {
+if (r == -2 || r == 2 || c == -2 || c == 2
+|| (r == 0 && c == 0) ) {
+_modules[row + r][col + c] = true;
+} else {
+_modules[row + r][col + c] = false;
+}
+}
+}
+}
+}
+};
+var setupTypeNumber = function(test) {
+var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+for (var i = 0; i < 18; i += 1) {
+var mod = (!test && ( (bits >> i) & 1) == 1);
+_modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+}
+for (var i = 0; i < 18; i += 1) {
+var mod = (!test && ( (bits >> i) & 1) == 1);
+_modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+}
+};
+var setupTypeInfo = function(test, maskPattern) {
+var data = (_errorCorrectionLevel << 3) | maskPattern;
+var bits = QRUtil.getBCHTypeInfo(data);
+for (var i = 0; i < 15; i += 1) {
+var mod = (!test && ( (bits >> i) & 1) == 1);
+if (i < 6) {
+_modules[i][8] = mod;
+} else if (i < 8) {
+_modules[i + 1][8] = mod;
+} else {
+_modules[_moduleCount - 15 + i][8] = mod;
+}
+}
+for (var i = 0; i < 15; i += 1) {
+var mod = (!test && ( (bits >> i) & 1) == 1);
+if (i < 8) {
+_modules[8][_moduleCount - i - 1] = mod;
+} else if (i < 9) {
+_modules[8][15 - i - 1 + 1] = mod;
+} else {
+_modules[8][15 - i - 1] = mod;
+}
+}
+_modules[_moduleCount - 8][8] = (!test);
+};
+var mapData = function(data, maskPattern) {
+var inc = -1;
+var row = _moduleCount - 1;
+var bitIndex = 7;
+var byteIndex = 0;
+var maskFunc = QRUtil.getMaskFunction(maskPattern);
+for (var col = _moduleCount - 1; col > 0; col -= 2) {
+if (col == 6) col -= 1;
+while (true) {
+for (var c = 0; c < 2; c += 1) {
+if (_modules[row][col - c] == null) {
+var dark = false;
+if (byteIndex < data.length) {
+dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+}
+var mask = maskFunc(row, col - c);
+if (mask) {
+dark = !dark;
+}
+_modules[row][col - c] = dark;
+bitIndex -= 1;
+if (bitIndex == -1) {
+byteIndex += 1;
+bitIndex = 7;
+}
+}
+}
+row += inc;
+if (row < 0 || _moduleCount <= row) {
+row -= inc;
+inc = -inc;
+break;
+}
+}
+}
+};
+var createBytes = function(buffer, rsBlocks) {
+var offset = 0;
+var maxDcCount = 0;
+var maxEcCount = 0;
+var dcdata = new Array(rsBlocks.length);
+var ecdata = new Array(rsBlocks.length);
+for (var r = 0; r < rsBlocks.length; r += 1) {
+var dcCount = rsBlocks[r].dataCount;
+var ecCount = rsBlocks[r].totalCount - dcCount;
+maxDcCount = Math.max(maxDcCount, dcCount);
+maxEcCount = Math.max(maxEcCount, ecCount);
+dcdata[r] = new Array(dcCount);
+for (var i = 0; i < dcdata[r].length; i += 1) {
+dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+}
+offset += dcCount;
+var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+var modPoly = rawPoly.mod(rsPoly);
+ecdata[r] = new Array(rsPoly.getLength() - 1);
+for (var i = 0; i < ecdata[r].length; i += 1) {
+var modIndex = i + modPoly.getLength() - ecdata[r].length;
+ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+}
+}
+var totalCodeCount = 0;
+for (var i = 0; i < rsBlocks.length; i += 1) {
+totalCodeCount += rsBlocks[i].totalCount;
+}
+var data = new Array(totalCodeCount);
+var index = 0;
+for (var i = 0; i < maxDcCount; i += 1) {
+for (var r = 0; r < rsBlocks.length; r += 1) {
+if (i < dcdata[r].length) {
+data[index] = dcdata[r][i];
+index += 1;
+}
+}
+}
+for (var i = 0; i < maxEcCount; i += 1) {
+for (var r = 0; r < rsBlocks.length; r += 1) {
+if (i < ecdata[r].length) {
+data[index] = ecdata[r][i];
+index += 1;
+}
+}
+}
+return data;
+};
+var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+var buffer = qrBitBuffer();
+for (var i = 0; i < dataList.length; i += 1) {
+var data = dataList[i];
+buffer.put(data.getMode(), 4);
+buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+data.write(buffer);
+}
+var totalDataCount = 0;
+for (var i = 0; i < rsBlocks.length; i += 1) {
+totalDataCount += rsBlocks[i].dataCount;
+}
+if (buffer.getLengthInBits() > totalDataCount * 8) {
+throw 'code length overflow. ('
++ buffer.getLengthInBits()
++ '>'
++ totalDataCount * 8
++ ')';
+}
+if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+buffer.put(0, 4);
+}
+while (buffer.getLengthInBits() % 8 != 0) {
+buffer.putBit(false);
+}
+while (true) {
+if (buffer.getLengthInBits() >= totalDataCount * 8) {
+break;
+}
+buffer.put(PAD0, 8);
+if (buffer.getLengthInBits() >= totalDataCount * 8) {
+break;
+}
+buffer.put(PAD1, 8);
+}
+return createBytes(buffer, rsBlocks);
+};
+_this.addData = function(data, mode) {
+mode = mode || 'Byte';
+var newData = null;
+switch(mode) {
+case 'Numeric' :
+newData = qrNumber(data);
+break;
+case 'Alphanumeric' :
+newData = qrAlphaNum(data);
+break;
+case 'Byte' :
+newData = qr8BitByte(data);
+break;
+case 'Kanji' :
+newData = qrKanji(data);
+break;
+default :
+throw 'mode:' + mode;
+}
+_dataList.push(newData);
+_dataCache = null;
+};
+_this.isDark = function(row, col) {
+if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+throw row + ',' + col;
+}
+return _modules[row][col];
+};
+_this.getModuleCount = function() {
+return _moduleCount;
+};
+_this.make = function() {
+if (_typeNumber < 1) {
+var typeNumber = 1;
+for (; typeNumber < 40; typeNumber++) {
+var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+var buffer = qrBitBuffer();
+for (var i = 0; i < _dataList.length; i++) {
+var data = _dataList[i];
+buffer.put(data.getMode(), 4);
+buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+data.write(buffer);
+}
+var totalDataCount = 0;
+for (var i = 0; i < rsBlocks.length; i++) {
+totalDataCount += rsBlocks[i].dataCount;
+}
+if (buffer.getLengthInBits() <= totalDataCount * 8) {
+break;
+}
+}
+_typeNumber = typeNumber;
+}
+makeImpl(false, getBestMaskPattern() );
+};
+_this.createTableTag = function(cellSize, margin) {
+cellSize = cellSize || 2;
+margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+var qrHtml = '';
+qrHtml += '<table style="';
+qrHtml += ' border-width: 0px; border-style: none;';
+qrHtml += ' border-collapse: collapse;';
+qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+qrHtml += '">';
+qrHtml += '<tbody>';
+for (var r = 0; r < _this.getModuleCount(); r += 1) {
+qrHtml += '<tr>';
+for (var c = 0; c < _this.getModuleCount(); c += 1) {
+qrHtml += '<td style="';
+qrHtml += ' border-width: 0px; border-style: none;';
+qrHtml += ' border-collapse: collapse;';
+qrHtml += ' padding: 0px; margin: 0px;';
+qrHtml += ' width: ' + cellSize + 'px;';
+qrHtml += ' height: ' + cellSize + 'px;';
+qrHtml += ' background-color: ';
+qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+qrHtml += ';';
+qrHtml += '"/>';
+}
+qrHtml += '</tr>';
+}
+qrHtml += '</tbody>';
+qrHtml += '</table>';
+return qrHtml;
+};
+_this.createSvgTag = function(cellSize, margin, alt, title) {
+var opts = {};
+if (typeof arguments[0] == 'object') {
+opts = arguments[0];
+cellSize = opts.cellSize;
+margin = opts.margin;
+alt = opts.alt;
+title = opts.title;
+}
+cellSize = cellSize || 2;
+margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+alt.text = alt.text || null;
+alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+title = (typeof title === 'string') ? {text: title} : title || {};
+title.text = title.text || null;
+title.id = (title.text) ? title.id || 'qrcode-title' : null;
+var size = _this.getModuleCount() * cellSize + margin * 2;
+var c, mc, r, mr, qrSvg='', rect;
+rect = 'l' + cellSize + ',0 0,' + cellSize +
+' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+qrSvg += '>';
+qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+escapeXml(title.text) + '</title>' : '';
+qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+escapeXml(alt.text) + '</description>' : '';
+qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+qrSvg += '<path d="';
+for (r = 0; r < _this.getModuleCount(); r += 1) {
+mr = r * cellSize + margin;
+for (c = 0; c < _this.getModuleCount(); c += 1) {
+if (_this.isDark(r, c) ) {
+mc = c*cellSize+margin;
+qrSvg += 'M' + mc + ',' + mr + rect;
+}
+}
+}
+qrSvg += '" stroke="transparent" fill="black"/>';
+qrSvg += '</svg>';
+return qrSvg;
+};
+_this.createDataURL = function(cellSize, margin) {
+cellSize = cellSize || 2;
+margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+var size = _this.getModuleCount() * cellSize + margin * 2;
+var min = margin;
+var max = size - margin;
+return createDataURL(size, size, function(x, y) {
+if (min <= x && x < max && min <= y && y < max) {
+var c = Math.floor( (x - min) / cellSize);
+var r = Math.floor( (y - min) / cellSize);
+return _this.isDark(r, c)? 0 : 1;
+} else {
+return 1;
+}
+} );
+};
+_this.createImgTag = function(cellSize, margin, alt) {
+cellSize = cellSize || 2;
+margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+var size = _this.getModuleCount() * cellSize + margin * 2;
+var img = '';
+img += '<img';
+img += '\u0020src="';
+img += _this.createDataURL(cellSize, margin);
+img += '"';
+img += '\u0020width="';
+img += size;
+img += '"';
+img += '\u0020height="';
+img += size;
+img += '"';
+if (alt) {
+img += '\u0020alt="';
+img += escapeXml(alt);
+img += '"';
+}
+img += '/>';
+return img;
+};
+var escapeXml = function(s) {
+var escaped = '';
+for (var i = 0; i < s.length; i += 1) {
+var c = s.charAt(i);
+switch(c) {
+case '<': escaped += '&lt;'; break;
+case '>': escaped += '&gt;'; break;
+case '&': escaped += '&amp;'; break;
+case '"': escaped += '&quot;'; break;
+default : escaped += c; break;
+}
+}
+return escaped;
+};
+var _createHalfASCII = function(margin) {
+var cellSize = 1;
+margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+var size = _this.getModuleCount() * cellSize + margin * 2;
+var min = margin;
+var max = size - margin;
+var y, x, r1, r2, p;
+var blocks = {
+'██': '█',
+'█ ': '▀',
+' █': '▄',
+'  ': ' '
+};
+var blocksLastLineNoMargin = {
+'██': '▀',
+'█ ': '▀',
+' █': ' ',
+'  ': ' '
+};
+var ascii = '';
+for (y = 0; y < size; y += 2) {
+r1 = Math.floor((y - min) / cellSize);
+r2 = Math.floor((y + 1 - min) / cellSize);
+for (x = 0; x < size; x += 1) {
+p = '█';
+if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+p = ' ';
+}
+if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+p += ' ';
+}
+else {
+p += '█';
+}
+ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+}
+ascii += '\n';
+}
+if (size % 2 && margin > 0) {
+return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+}
+return ascii.substring(0, ascii.length-1);
+};
+_this.createASCII = function(cellSize, margin) {
+cellSize = cellSize || 1;
+if (cellSize < 2) {
+return _createHalfASCII(margin);
+}
+cellSize -= 1;
+margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+var size = _this.getModuleCount() * cellSize + margin * 2;
+var min = margin;
+var max = size - margin;
+var y, x, r, p;
+var white = Array(cellSize+1).join('██');
+var black = Array(cellSize+1).join('  ');
+var ascii = '';
+var line = '';
+for (y = 0; y < size; y += 1) {
+r = Math.floor( (y - min) / cellSize);
+line = '';
+for (x = 0; x < size; x += 1) {
+p = 1;
+if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+p = 0;
+}
+line += p ? white : black;
+}
+for (r = 0; r < cellSize; r += 1) {
+ascii += line + '\n';
+}
+}
+return ascii.substring(0, ascii.length-1);
+};
+_this.renderTo2dContext = function(context, cellSize) {
+cellSize = cellSize || 2;
+var length = _this.getModuleCount();
+for (var row = 0; row < length; row++) {
+for (var col = 0; col < length; col++) {
+context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+}
+}
+}
+return _this;
+};
+qrcode.stringToBytesFuncs = {
+'default' : function(s) {
+var bytes = [];
+for (var i = 0; i < s.length; i += 1) {
+var c = s.charCodeAt(i);
+bytes.push(c & 0xff);
+}
+return bytes;
+}
+};
+qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+/**
+* @param unicodeData base64 string of byte array.
+* [16bit Unicode],[16bit Bytes], ...
+* @param numChars
+*/
+qrcode.createStringToBytes = function(unicodeData, numChars) {
+var unicodeMap = function() {
+var bin = base64DecodeInputStream(unicodeData);
+var read = function() {
+var b = bin.read();
+if (b == -1) throw 'eof';
+return b;
+};
+var count = 0;
+var unicodeMap = {};
+while (true) {
+var b0 = bin.read();
+if (b0 == -1) break;
+var b1 = read();
+var b2 = read();
+var b3 = read();
+var k = String.fromCharCode( (b0 << 8) | b1);
+var v = (b2 << 8) | b3;
+unicodeMap[k] = v;
+count += 1;
+}
+if (count != numChars) {
+throw count + ' != ' + numChars;
+}
+return unicodeMap;
+}();
+var unknownChar = '?'.charCodeAt(0);
+return function(s) {
+var bytes = [];
+for (var i = 0; i < s.length; i += 1) {
+var c = s.charCodeAt(i);
+if (c < 128) {
+bytes.push(c);
+} else {
+var b = unicodeMap[s.charAt(i)];
+if (typeof b == 'number') {
+if ( (b & 0xff) == b) {
+bytes.push(b);
+} else {
+bytes.push(b >>> 8);
+bytes.push(b & 0xff);
+}
+} else {
+bytes.push(unknownChar);
+}
+}
+}
+return bytes;
+};
+};
+var QRMode = {
+MODE_NUMBER :    1 << 0,
+MODE_ALPHA_NUM : 1 << 1,
+MODE_8BIT_BYTE : 1 << 2,
+MODE_KANJI :     1 << 3
+};
+var QRErrorCorrectionLevel = {
+L : 1,
+M : 0,
+Q : 3,
+H : 2
+};
+var QRMaskPattern = {
+PATTERN000 : 0,
+PATTERN001 : 1,
+PATTERN010 : 2,
+PATTERN011 : 3,
+PATTERN100 : 4,
+PATTERN101 : 5,
+PATTERN110 : 6,
+PATTERN111 : 7
+};
+var QRUtil = function() {
+var PATTERN_POSITION_TABLE = [
+[],
+[6, 18],
+[6, 22],
+[6, 26],
+[6, 30],
+[6, 34],
+[6, 22, 38],
+[6, 24, 42],
+[6, 26, 46],
+[6, 28, 50],
+[6, 30, 54],
+[6, 32, 58],
+[6, 34, 62],
+[6, 26, 46, 66],
+[6, 26, 48, 70],
+[6, 26, 50, 74],
+[6, 30, 54, 78],
+[6, 30, 56, 82],
+[6, 30, 58, 86],
+[6, 34, 62, 90],
+[6, 28, 50, 72, 94],
+[6, 26, 50, 74, 98],
+[6, 30, 54, 78, 102],
+[6, 28, 54, 80, 106],
+[6, 32, 58, 84, 110],
+[6, 30, 58, 86, 114],
+[6, 34, 62, 90, 118],
+[6, 26, 50, 74, 98, 122],
+[6, 30, 54, 78, 102, 126],
+[6, 26, 52, 78, 104, 130],
+[6, 30, 56, 82, 108, 134],
+[6, 34, 60, 86, 112, 138],
+[6, 30, 58, 86, 114, 142],
+[6, 34, 62, 90, 118, 146],
+[6, 30, 54, 78, 102, 126, 150],
+[6, 24, 50, 76, 102, 128, 154],
+[6, 28, 54, 80, 106, 132, 158],
+[6, 32, 58, 84, 110, 136, 162],
+[6, 26, 54, 82, 110, 138, 166],
+[6, 30, 58, 86, 114, 142, 170]
+];
+var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+var _this = {};
+var getBCHDigit = function(data) {
+var digit = 0;
+while (data != 0) {
+digit += 1;
+data >>>= 1;
+}
+return digit;
+};
+_this.getBCHTypeInfo = function(data) {
+var d = data << 10;
+while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+}
+return ( (data << 10) | d) ^ G15_MASK;
+};
+_this.getBCHTypeNumber = function(data) {
+var d = data << 12;
+while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+}
+return (data << 12) | d;
+};
+_this.getPatternPosition = function(typeNumber) {
+return PATTERN_POSITION_TABLE[typeNumber - 1];
+};
+_this.getMaskFunction = function(maskPattern) {
+switch (maskPattern) {
+case QRMaskPattern.PATTERN000 :
+return function(i, j) { return (i + j) % 2 == 0; };
+case QRMaskPattern.PATTERN001 :
+return function(i, j) { return i % 2 == 0; };
+case QRMaskPattern.PATTERN010 :
+return function(i, j) { return j % 3 == 0; };
+case QRMaskPattern.PATTERN011 :
+return function(i, j) { return (i + j) % 3 == 0; };
+case QRMaskPattern.PATTERN100 :
+return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+case QRMaskPattern.PATTERN101 :
+return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+case QRMaskPattern.PATTERN110 :
+return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+case QRMaskPattern.PATTERN111 :
+return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+default :
+throw 'bad maskPattern:' + maskPattern;
+}
+};
+_this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+var a = qrPolynomial([1], 0);
+for (var i = 0; i < errorCorrectLength; i += 1) {
+a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+}
+return a;
+};
+_this.getLengthInBits = function(mode, type) {
+if (1 <= type && type < 10) {
+switch(mode) {
+case QRMode.MODE_NUMBER    : return 10;
+case QRMode.MODE_ALPHA_NUM : return 9;
+case QRMode.MODE_8BIT_BYTE : return 8;
+case QRMode.MODE_KANJI     : return 8;
+default :
+throw 'mode:' + mode;
+}
+} else if (type < 27) {
+switch(mode) {
+case QRMode.MODE_NUMBER    : return 12;
+case QRMode.MODE_ALPHA_NUM : return 11;
+case QRMode.MODE_8BIT_BYTE : return 16;
+case QRMode.MODE_KANJI     : return 10;
+default :
+throw 'mode:' + mode;
+}
+} else if (type < 41) {
+switch(mode) {
+case QRMode.MODE_NUMBER    : return 14;
+case QRMode.MODE_ALPHA_NUM : return 13;
+case QRMode.MODE_8BIT_BYTE : return 16;
+case QRMode.MODE_KANJI     : return 12;
+default :
+throw 'mode:' + mode;
+}
+} else {
+throw 'type:' + type;
+}
+};
+_this.getLostPoint = function(qrcode) {
+var moduleCount = qrcode.getModuleCount();
+var lostPoint = 0;
+for (var row = 0; row < moduleCount; row += 1) {
+for (var col = 0; col < moduleCount; col += 1) {
+var sameCount = 0;
+var dark = qrcode.isDark(row, col);
+for (var r = -1; r <= 1; r += 1) {
+if (row + r < 0 || moduleCount <= row + r) {
+continue;
+}
+for (var c = -1; c <= 1; c += 1) {
+if (col + c < 0 || moduleCount <= col + c) {
+continue;
+}
+if (r == 0 && c == 0) {
+continue;
+}
+if (dark == qrcode.isDark(row + r, col + c) ) {
+sameCount += 1;
+}
+}
+}
+if (sameCount > 5) {
+lostPoint += (3 + sameCount - 5);
+}
+}
+};
+for (var row = 0; row < moduleCount - 1; row += 1) {
+for (var col = 0; col < moduleCount - 1; col += 1) {
+var count = 0;
+if (qrcode.isDark(row, col) ) count += 1;
+if (qrcode.isDark(row + 1, col) ) count += 1;
+if (qrcode.isDark(row, col + 1) ) count += 1;
+if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+if (count == 0 || count == 4) {
+lostPoint += 3;
+}
+}
+}
+for (var row = 0; row < moduleCount; row += 1) {
+for (var col = 0; col < moduleCount - 6; col += 1) {
+if (qrcode.isDark(row, col)
+&& !qrcode.isDark(row, col + 1)
+&&  qrcode.isDark(row, col + 2)
+&&  qrcode.isDark(row, col + 3)
+&&  qrcode.isDark(row, col + 4)
+&& !qrcode.isDark(row, col + 5)
+&&  qrcode.isDark(row, col + 6) ) {
+lostPoint += 40;
+}
+}
+}
+for (var col = 0; col < moduleCount; col += 1) {
+for (var row = 0; row < moduleCount - 6; row += 1) {
+if (qrcode.isDark(row, col)
+&& !qrcode.isDark(row + 1, col)
+&&  qrcode.isDark(row + 2, col)
+&&  qrcode.isDark(row + 3, col)
+&&  qrcode.isDark(row + 4, col)
+&& !qrcode.isDark(row + 5, col)
+&&  qrcode.isDark(row + 6, col) ) {
+lostPoint += 40;
+}
+}
+}
+var darkCount = 0;
+for (var col = 0; col < moduleCount; col += 1) {
+for (var row = 0; row < moduleCount; row += 1) {
+if (qrcode.isDark(row, col) ) {
+darkCount += 1;
+}
+}
+}
+var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+lostPoint += ratio * 10;
+return lostPoint;
+};
+return _this;
+}();
+var QRMath = function() {
+var EXP_TABLE = new Array(256);
+var LOG_TABLE = new Array(256);
+for (var i = 0; i < 8; i += 1) {
+EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i += 1) {
+EXP_TABLE[i] = EXP_TABLE[i - 4]
+^ EXP_TABLE[i - 5]
+^ EXP_TABLE[i - 6]
+^ EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i += 1) {
+LOG_TABLE[EXP_TABLE[i] ] = i;
+}
+var _this = {};
+_this.glog = function(n) {
+if (n < 1) {
+throw 'glog(' + n + ')';
+}
+return LOG_TABLE[n];
+};
+_this.gexp = function(n) {
+while (n < 0) {
+n += 255;
+}
+while (n >= 256) {
+n -= 255;
+}
+return EXP_TABLE[n];
+};
+return _this;
+}();
+function qrPolynomial(num, shift) {
+if (typeof num.length == 'undefined') {
+throw num.length + '/' + shift;
+}
+var _num = function() {
+var offset = 0;
+while (offset < num.length && num[offset] == 0) {
+offset += 1;
+}
+var _num = new Array(num.length - offset + shift);
+for (var i = 0; i < num.length - offset; i += 1) {
+_num[i] = num[i + offset];
+}
+return _num;
+}();
+var _this = {};
+_this.getAt = function(index) {
+return _num[index];
+};
+_this.getLength = function() {
+return _num.length;
+};
+_this.multiply = function(e) {
+var num = new Array(_this.getLength() + e.getLength() - 1);
+for (var i = 0; i < _this.getLength(); i += 1) {
+for (var j = 0; j < e.getLength(); j += 1) {
+num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+}
+}
+return qrPolynomial(num, 0);
+};
+_this.mod = function(e) {
+if (_this.getLength() - e.getLength() < 0) {
+return _this;
+}
+var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+var num = new Array(_this.getLength() );
+for (var i = 0; i < _this.getLength(); i += 1) {
+num[i] = _this.getAt(i);
+}
+for (var i = 0; i < e.getLength(); i += 1) {
+num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+}
+return qrPolynomial(num, 0).mod(e);
+};
+return _this;
+};
+var QRRSBlock = function() {
+var RS_BLOCK_TABLE = [
+[1, 26, 19],
+[1, 26, 16],
+[1, 26, 13],
+[1, 26, 9],
+[1, 44, 34],
+[1, 44, 28],
+[1, 44, 22],
+[1, 44, 16],
+[1, 70, 55],
+[1, 70, 44],
+[2, 35, 17],
+[2, 35, 13],
+[1, 100, 80],
+[2, 50, 32],
+[2, 50, 24],
+[4, 25, 9],
+[1, 134, 108],
+[2, 67, 43],
+[2, 33, 15, 2, 34, 16],
+[2, 33, 11, 2, 34, 12],
+[2, 86, 68],
+[4, 43, 27],
+[4, 43, 19],
+[4, 43, 15],
+[2, 98, 78],
+[4, 49, 31],
+[2, 32, 14, 4, 33, 15],
+[4, 39, 13, 1, 40, 14],
+[2, 121, 97],
+[2, 60, 38, 2, 61, 39],
+[4, 40, 18, 2, 41, 19],
+[4, 40, 14, 2, 41, 15],
+[2, 146, 116],
+[3, 58, 36, 2, 59, 37],
+[4, 36, 16, 4, 37, 17],
+[4, 36, 12, 4, 37, 13],
+[2, 86, 68, 2, 87, 69],
+[4, 69, 43, 1, 70, 44],
+[6, 43, 19, 2, 44, 20],
+[6, 43, 15, 2, 44, 16],
+[4, 101, 81],
+[1, 80, 50, 4, 81, 51],
+[4, 50, 22, 4, 51, 23],
+[3, 36, 12, 8, 37, 13],
+[2, 116, 92, 2, 117, 93],
+[6, 58, 36, 2, 59, 37],
+[4, 46, 20, 6, 47, 21],
+[7, 42, 14, 4, 43, 15],
+[4, 133, 107],
+[8, 59, 37, 1, 60, 38],
+[8, 44, 20, 4, 45, 21],
+[12, 33, 11, 4, 34, 12],
+[3, 145, 115, 1, 146, 116],
+[4, 64, 40, 5, 65, 41],
+[11, 36, 16, 5, 37, 17],
+[11, 36, 12, 5, 37, 13],
+[5, 109, 87, 1, 110, 88],
+[5, 65, 41, 5, 66, 42],
+[5, 54, 24, 7, 55, 25],
+[11, 36, 12, 7, 37, 13],
+[5, 122, 98, 1, 123, 99],
+[7, 73, 45, 3, 74, 46],
+[15, 43, 19, 2, 44, 20],
+[3, 45, 15, 13, 46, 16],
+[1, 135, 107, 5, 136, 108],
+[10, 74, 46, 1, 75, 47],
+[1, 50, 22, 15, 51, 23],
+[2, 42, 14, 17, 43, 15],
+[5, 150, 120, 1, 151, 121],
+[9, 69, 43, 4, 70, 44],
+[17, 50, 22, 1, 51, 23],
+[2, 42, 14, 19, 43, 15],
+[3, 141, 113, 4, 142, 114],
+[3, 70, 44, 11, 71, 45],
+[17, 47, 21, 4, 48, 22],
+[9, 39, 13, 16, 40, 14],
+[3, 135, 107, 5, 136, 108],
+[3, 67, 41, 13, 68, 42],
+[15, 54, 24, 5, 55, 25],
+[15, 43, 15, 10, 44, 16],
+[4, 144, 116, 4, 145, 117],
+[17, 68, 42],
+[17, 50, 22, 6, 51, 23],
+[19, 46, 16, 6, 47, 17],
+[2, 139, 111, 7, 140, 112],
+[17, 74, 46],
+[7, 54, 24, 16, 55, 25],
+[34, 37, 13],
+[4, 151, 121, 5, 152, 122],
+[4, 75, 47, 14, 76, 48],
+[11, 54, 24, 14, 55, 25],
+[16, 45, 15, 14, 46, 16],
+[6, 147, 117, 4, 148, 118],
+[6, 73, 45, 14, 74, 46],
+[11, 54, 24, 16, 55, 25],
+[30, 46, 16, 2, 47, 17],
+[8, 132, 106, 4, 133, 107],
+[8, 75, 47, 13, 76, 48],
+[7, 54, 24, 22, 55, 25],
+[22, 45, 15, 13, 46, 16],
+[10, 142, 114, 2, 143, 115],
+[19, 74, 46, 4, 75, 47],
+[28, 50, 22, 6, 51, 23],
+[33, 46, 16, 4, 47, 17],
+[8, 152, 122, 4, 153, 123],
+[22, 73, 45, 3, 74, 46],
+[8, 53, 23, 26, 54, 24],
+[12, 45, 15, 28, 46, 16],
+[3, 147, 117, 10, 148, 118],
+[3, 73, 45, 23, 74, 46],
+[4, 54, 24, 31, 55, 25],
+[11, 45, 15, 31, 46, 16],
+[7, 146, 116, 7, 147, 117],
+[21, 73, 45, 7, 74, 46],
+[1, 53, 23, 37, 54, 24],
+[19, 45, 15, 26, 46, 16],
+[5, 145, 115, 10, 146, 116],
+[19, 75, 47, 10, 76, 48],
+[15, 54, 24, 25, 55, 25],
+[23, 45, 15, 25, 46, 16],
+[13, 145, 115, 3, 146, 116],
+[2, 74, 46, 29, 75, 47],
+[42, 54, 24, 1, 55, 25],
+[23, 45, 15, 28, 46, 16],
+[17, 145, 115],
+[10, 74, 46, 23, 75, 47],
+[10, 54, 24, 35, 55, 25],
+[19, 45, 15, 35, 46, 16],
+[17, 145, 115, 1, 146, 116],
+[14, 74, 46, 21, 75, 47],
+[29, 54, 24, 19, 55, 25],
+[11, 45, 15, 46, 46, 16],
+[13, 145, 115, 6, 146, 116],
+[14, 74, 46, 23, 75, 47],
+[44, 54, 24, 7, 55, 25],
+[59, 46, 16, 1, 47, 17],
+[12, 151, 121, 7, 152, 122],
+[12, 75, 47, 26, 76, 48],
+[39, 54, 24, 14, 55, 25],
+[22, 45, 15, 41, 46, 16],
+[6, 151, 121, 14, 152, 122],
+[6, 75, 47, 34, 76, 48],
+[46, 54, 24, 10, 55, 25],
+[2, 45, 15, 64, 46, 16],
+[17, 152, 122, 4, 153, 123],
+[29, 74, 46, 14, 75, 47],
+[49, 54, 24, 10, 55, 25],
+[24, 45, 15, 46, 46, 16],
+[4, 152, 122, 18, 153, 123],
+[13, 74, 46, 32, 75, 47],
+[48, 54, 24, 14, 55, 25],
+[42, 45, 15, 32, 46, 16],
+[20, 147, 117, 4, 148, 118],
+[40, 75, 47, 7, 76, 48],
+[43, 54, 24, 22, 55, 25],
+[10, 45, 15, 67, 46, 16],
+[19, 148, 118, 6, 149, 119],
+[18, 75, 47, 31, 76, 48],
+[34, 54, 24, 34, 55, 25],
+[20, 45, 15, 61, 46, 16]
+];
+var qrRSBlock = function(totalCount, dataCount) {
+var _this = {};
+_this.totalCount = totalCount;
+_this.dataCount = dataCount;
+return _this;
+};
+var _this = {};
+var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+switch(errorCorrectionLevel) {
+case QRErrorCorrectionLevel.L :
+return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+case QRErrorCorrectionLevel.M :
+return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+case QRErrorCorrectionLevel.Q :
+return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+case QRErrorCorrectionLevel.H :
+return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+default :
+return undefined;
+}
+};
+_this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+if (typeof rsBlock == 'undefined') {
+throw 'bad rs block @ typeNumber:' + typeNumber +
+'/errorCorrectionLevel:' + errorCorrectionLevel;
+}
+var length = rsBlock.length / 3;
+var list = [];
+for (var i = 0; i < length; i += 1) {
+var count = rsBlock[i * 3 + 0];
+var totalCount = rsBlock[i * 3 + 1];
+var dataCount = rsBlock[i * 3 + 2];
+for (var j = 0; j < count; j += 1) {
+list.push(qrRSBlock(totalCount, dataCount) );
+}
+}
+return list;
+};
+return _this;
+}();
+var qrBitBuffer = function() {
+var _buffer = [];
+var _length = 0;
+var _this = {};
+_this.getBuffer = function() {
+return _buffer;
+};
+_this.getAt = function(index) {
+var bufIndex = Math.floor(index / 8);
+return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+};
+_this.put = function(num, length) {
+for (var i = 0; i < length; i += 1) {
+_this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+}
+};
+_this.getLengthInBits = function() {
+return _length;
+};
+_this.putBit = function(bit) {
+var bufIndex = Math.floor(_length / 8);
+if (_buffer.length <= bufIndex) {
+_buffer.push(0);
+}
+if (bit) {
+_buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+}
+_length += 1;
+};
+return _this;
+};
+var qrNumber = function(data) {
+var _mode = QRMode.MODE_NUMBER;
+var _data = data;
+var _this = {};
+_this.getMode = function() {
+return _mode;
+};
+_this.getLength = function(buffer) {
+return _data.length;
+};
+_this.write = function(buffer) {
+var data = _data;
+var i = 0;
+while (i + 2 < data.length) {
+buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+i += 3;
+}
+if (i < data.length) {
+if (data.length - i == 1) {
+buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+} else if (data.length - i == 2) {
+buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+}
+}
+};
+var strToNum = function(s) {
+var num = 0;
+for (var i = 0; i < s.length; i += 1) {
+num = num * 10 + chatToNum(s.charAt(i) );
+}
+return num;
+};
+var chatToNum = function(c) {
+if ('0' <= c && c <= '9') {
+return c.charCodeAt(0) - '0'.charCodeAt(0);
+}
+throw 'illegal char :' + c;
+};
+return _this;
+};
+var qrAlphaNum = function(data) {
+var _mode = QRMode.MODE_ALPHA_NUM;
+var _data = data;
+var _this = {};
+_this.getMode = function() {
+return _mode;
+};
+_this.getLength = function(buffer) {
+return _data.length;
+};
+_this.write = function(buffer) {
+var s = _data;
+var i = 0;
+while (i + 1 < s.length) {
+buffer.put(
+getCode(s.charAt(i) ) * 45 +
+getCode(s.charAt(i + 1) ), 11);
+i += 2;
+}
+if (i < s.length) {
+buffer.put(getCode(s.charAt(i) ), 6);
+}
+};
+var getCode = function(c) {
+if ('0' <= c && c <= '9') {
+return c.charCodeAt(0) - '0'.charCodeAt(0);
+} else if ('A' <= c && c <= 'Z') {
+return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+} else {
+switch (c) {
+case ' ' : return 36;
+case '$' : return 37;
+case '%' : return 38;
+case '*' : return 39;
+case '+' : return 40;
+case '-' : return 41;
+case '.' : return 42;
+case '/' : return 43;
+case ':' : return 44;
+default :
+throw 'illegal char :' + c;
+}
+}
+};
+return _this;
+};
+var qr8BitByte = function(data) {
+var _mode = QRMode.MODE_8BIT_BYTE;
+var _data = data;
+var _bytes = qrcode.stringToBytes(data);
+var _this = {};
+_this.getMode = function() {
+return _mode;
+};
+_this.getLength = function(buffer) {
+return _bytes.length;
+};
+_this.write = function(buffer) {
+for (var i = 0; i < _bytes.length; i += 1) {
+buffer.put(_bytes[i], 8);
+}
+};
+return _this;
+};
+var qrKanji = function(data) {
+var _mode = QRMode.MODE_KANJI;
+var _data = data;
+var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+if (!stringToBytes) {
+throw 'sjis not supported.';
+}
+!function(c, code) {
+var test = stringToBytes(c);
+if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+throw 'sjis not supported.';
+}
+}('\u53cb', 0x9746);
+var _bytes = stringToBytes(data);
+var _this = {};
+_this.getMode = function() {
+return _mode;
+};
+_this.getLength = function(buffer) {
+return ~~(_bytes.length / 2);
+};
+_this.write = function(buffer) {
+var data = _bytes;
+var i = 0;
+while (i + 1 < data.length) {
+var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+if (0x8140 <= c && c <= 0x9FFC) {
+c -= 0x8140;
+} else if (0xE040 <= c && c <= 0xEBBF) {
+c -= 0xC140;
+} else {
+throw 'illegal char at ' + (i + 1) + '/' + c;
+}
+c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+buffer.put(c, 13);
+i += 2;
+}
+if (i < data.length) {
+throw 'illegal char at ' + (i + 1);
+}
+};
+return _this;
+};
+var byteArrayOutputStream = function() {
+var _bytes = [];
+var _this = {};
+_this.writeByte = function(b) {
+_bytes.push(b & 0xff);
+};
+_this.writeShort = function(i) {
+_this.writeByte(i);
+_this.writeByte(i >>> 8);
+};
+_this.writeBytes = function(b, off, len) {
+off = off || 0;
+len = len || b.length;
+for (var i = 0; i < len; i += 1) {
+_this.writeByte(b[i + off]);
+}
+};
+_this.writeString = function(s) {
+for (var i = 0; i < s.length; i += 1) {
+_this.writeByte(s.charCodeAt(i) );
+}
+};
+_this.toByteArray = function() {
+return _bytes;
+};
+_this.toString = function() {
+var s = '';
+s += '[';
+for (var i = 0; i < _bytes.length; i += 1) {
+if (i > 0) {
+s += ',';
+}
+s += _bytes[i];
+}
+s += ']';
+return s;
+};
+return _this;
+};
+var base64EncodeOutputStream = function() {
+var _buffer = 0;
+var _buflen = 0;
+var _length = 0;
+var _base64 = '';
+var _this = {};
+var writeEncoded = function(b) {
+_base64 += String.fromCharCode(encode(b & 0x3f) );
+};
+var encode = function(n) {
+if (n < 0) {
+} else if (n < 26) {
+return 0x41 + n;
+} else if (n < 52) {
+return 0x61 + (n - 26);
+} else if (n < 62) {
+return 0x30 + (n - 52);
+} else if (n == 62) {
+return 0x2b;
+} else if (n == 63) {
+return 0x2f;
+}
+throw 'n:' + n;
+};
+_this.writeByte = function(n) {
+_buffer = (_buffer << 8) | (n & 0xff);
+_buflen += 8;
+_length += 1;
+while (_buflen >= 6) {
+writeEncoded(_buffer >>> (_buflen - 6) );
+_buflen -= 6;
+}
+};
+_this.flush = function() {
+if (_buflen > 0) {
+writeEncoded(_buffer << (6 - _buflen) );
+_buffer = 0;
+_buflen = 0;
+}
+if (_length % 3 != 0) {
+var padlen = 3 - _length % 3;
+for (var i = 0; i < padlen; i += 1) {
+_base64 += '=';
+}
+}
+};
+_this.toString = function() {
+return _base64;
+};
+return _this;
+};
+var base64DecodeInputStream = function(str) {
+var _str = str;
+var _pos = 0;
+var _buffer = 0;
+var _buflen = 0;
+var _this = {};
+_this.read = function() {
+while (_buflen < 8) {
+if (_pos >= _str.length) {
+if (_buflen == 0) {
+return -1;
+}
+throw 'unexpected end of file./' + _buflen;
+}
+var c = _str.charAt(_pos);
+_pos += 1;
+if (c == '=') {
+_buflen = 0;
+return -1;
+} else if (c.match(/^\s$/) ) {
+continue;
+}
+_buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+_buflen += 6;
+}
+var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+_buflen -= 8;
+return n;
+};
+var decode = function(c) {
+if (0x41 <= c && c <= 0x5a) {
+return c - 0x41;
+} else if (0x61 <= c && c <= 0x7a) {
+return c - 0x61 + 26;
+} else if (0x30 <= c && c <= 0x39) {
+return c - 0x30 + 52;
+} else if (c == 0x2b) {
+return 62;
+} else if (c == 0x2f) {
+return 63;
+} else {
+throw 'c:' + c;
+}
+};
+return _this;
+};
+var gifImage = function(width, height) {
+var _width = width;
+var _height = height;
+var _data = new Array(width * height);
+var _this = {};
+_this.setPixel = function(x, y, pixel) {
+_data[y * _width + x] = pixel;
+};
+_this.write = function(out) {
+out.writeString('GIF87a');
+out.writeShort(_width);
+out.writeShort(_height);
+out.writeByte(0x80); // 2bit
+out.writeByte(0);
+out.writeByte(0);
+out.writeByte(0x00);
+out.writeByte(0x00);
+out.writeByte(0x00);
+out.writeByte(0xff);
+out.writeByte(0xff);
+out.writeByte(0xff);
+out.writeString(',');
+out.writeShort(0);
+out.writeShort(0);
+out.writeShort(_width);
+out.writeShort(_height);
+out.writeByte(0);
+var lzwMinCodeSize = 2;
+var raster = getLZWRaster(lzwMinCodeSize);
+out.writeByte(lzwMinCodeSize);
+var offset = 0;
+while (raster.length - offset > 255) {
+out.writeByte(255);
+out.writeBytes(raster, offset, 255);
+offset += 255;
+}
+out.writeByte(raster.length - offset);
+out.writeBytes(raster, offset, raster.length - offset);
+out.writeByte(0x00);
+out.writeString(';');
+};
+var bitOutputStream = function(out) {
+var _out = out;
+var _bitLength = 0;
+var _bitBuffer = 0;
+var _this = {};
+_this.write = function(data, length) {
+if ( (data >>> length) != 0) {
+throw 'length over';
+}
+while (_bitLength + length >= 8) {
+_out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+length -= (8 - _bitLength);
+data >>>= (8 - _bitLength);
+_bitBuffer = 0;
+_bitLength = 0;
+}
+_bitBuffer = (data << _bitLength) | _bitBuffer;
+_bitLength = _bitLength + length;
+};
+_this.flush = function() {
+if (_bitLength > 0) {
+_out.writeByte(_bitBuffer);
+}
+};
+return _this;
+};
+var getLZWRaster = function(lzwMinCodeSize) {
+var clearCode = 1 << lzwMinCodeSize;
+var endCode = (1 << lzwMinCodeSize) + 1;
+var bitLength = lzwMinCodeSize + 1;
+var table = lzwTable();
+for (var i = 0; i < clearCode; i += 1) {
+table.add(String.fromCharCode(i) );
+}
+table.add(String.fromCharCode(clearCode) );
+table.add(String.fromCharCode(endCode) );
+var byteOut = byteArrayOutputStream();
+var bitOut = bitOutputStream(byteOut);
+bitOut.write(clearCode, bitLength);
+var dataIndex = 0;
+var s = String.fromCharCode(_data[dataIndex]);
+dataIndex += 1;
+while (dataIndex < _data.length) {
+var c = String.fromCharCode(_data[dataIndex]);
+dataIndex += 1;
+if (table.contains(s + c) ) {
+s = s + c;
+} else {
+bitOut.write(table.indexOf(s), bitLength);
+if (table.size() < 0xfff) {
+if (table.size() == (1 << bitLength) ) {
+bitLength += 1;
+}
+table.add(s + c);
+}
+s = c;
+}
+}
+bitOut.write(table.indexOf(s), bitLength);
+bitOut.write(endCode, bitLength);
+bitOut.flush();
+return byteOut.toByteArray();
+};
+var lzwTable = function() {
+var _map = {};
+var _size = 0;
+var _this = {};
+_this.add = function(key) {
+if (_this.contains(key) ) {
+throw 'dup key:' + key;
+}
+_map[key] = _size;
+_size += 1;
+};
+_this.size = function() {
+return _size;
+};
+_this.indexOf = function(key) {
+return _map[key];
+};
+_this.contains = function(key) {
+return typeof _map[key] != 'undefined';
+};
+return _this;
+};
+return _this;
+};
+var createDataURL = function(width, height, getPixel) {
+var gif = gifImage(width, height);
+for (var y = 0; y < height; y += 1) {
+for (var x = 0; x < width; x += 1) {
+gif.setPixel(x, y, getPixel(x, y) );
+}
+}
+var b = byteArrayOutputStream();
+gif.write(b);
+var base64 = base64EncodeOutputStream();
+var bytes = b.toByteArray();
+for (var i = 0; i < bytes.length; i += 1) {
+base64.writeByte(bytes[i]);
+}
+base64.flush();
+return 'data:image/gif;base64,' + base64;
+};
+return qrcode;
+}();
+!function() {
+qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+function toUTF8Array(str) {
+var utf8 = [];
+for (var i=0; i < str.length; i++) {
+var charcode = str.charCodeAt(i);
+if (charcode < 0x80) utf8.push(charcode);
+else if (charcode < 0x800) {
+utf8.push(0xc0 | (charcode >> 6),
+0x80 | (charcode & 0x3f));
+}
+else if (charcode < 0xd800 || charcode >= 0xe000) {
+utf8.push(0xe0 | (charcode >> 12),
+0x80 | ((charcode>>6) & 0x3f),
+0x80 | (charcode & 0x3f));
+}
+else {
+i++;
+charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+| (str.charCodeAt(i) & 0x3ff));
+utf8.push(0xf0 | (charcode >>18),
+0x80 | ((charcode>>12) & 0x3f),
+0x80 | ((charcode>>6) & 0x3f),
+0x80 | (charcode & 0x3f));
+}
+}
+return utf8;
+}
+return toUTF8Array(s);
+};
+}();
+
+/* ===== ligação entre os celulares e o telão (Supabase Realtime, só mensagens: nada fica guardado) ===== */
+var SERV=window.GIN_SERV||{ws:"wss://qhjttvnhilpvnnwoljsu.supabase.co/realtime/v1/websocket",http:"https://qhjttvnhilpvnnwoljsu.supabase.co/realtime/v1/api/broadcast",k:"sb_publishable_gn6dYAsJb4X2UIOSbuRPPg_DyFMxVSS"};
+function Rede(canais,aoMsg,aoEstado){
+  var ws=null,viva=true,ref=0,bate=null,tenta=0,prontos={},vistos=0,espera=null;
+  function manda(o){ if(ws&&ws.readyState===1) ws.send(JSON.stringify(o)); }
+  function liga(){
+    if(!viva) return; clearTimeout(espera); prontos={}; var w; try{ w=new WebSocket(SERV.ws+"?apikey="+SERV.k+"&vsn=1.0.0"); }catch(e){ depois(); return; } ws=w;
+    var limite=setTimeout(function(){ if(ws===w&&!tudo()) w.close(); },9000);
+    w.onopen=function(){ vistos=Date.now(); canais.forEach(function(c){ var r=String(++ref); manda({topic:"realtime:"+c,event:"phx_join",payload:{config:{broadcast:{ack:false,self:true},presence:{enabled:false},postgres_changes:[],private:false}},ref:r,join_ref:r}); });
+      clearInterval(bate); bate=setInterval(function(){ if(Date.now()-vistos>45000){ w.close(); return; } manda({topic:"phoenix",event:"heartbeat",payload:{},ref:String(++ref)}); },15000); };
+    w.onmessage=function(m){ vistos=Date.now(); var d; try{ d=JSON.parse(m.data); }catch(e){ return; } var c=String(d.topic||"").replace(/^realtime:/,"");
+      if(d.event==="phx_reply"&&canais.indexOf(c)>=0&&d.payload){ if(d.payload.status==="ok"){ var antes=tudo(); prontos[c]=1; if(!antes&&tudo()){ clearTimeout(limite); tenta=0; aoEstado(true); } } else w.close(); }
+      else if(d.event==="broadcast"&&d.payload) aoMsg(c,d.payload.event,d.payload.payload||{});
+      else if((d.event==="phx_close"||d.event==="phx_error")&&canais.indexOf(c)>=0) w.close(); };
+    w.onclose=function(){ clearTimeout(limite); if(ws!==w) return; clearInterval(bate); ws=null; aoEstado(false); depois(); };
+  }
+  function tudo(){ return canais.every(function(c){ return prontos[c]; }); }
+  function depois(){ if(viva) espera=setTimeout(liga,Math.min(5000,400*Math.pow(1.7,tenta++))+Math.random()*300); }
+  function acorda(){ if(!viva||document.hidden) return; if(!ws){ tenta=0; liga(); } else if(Date.now()-vistos>20000) ws.close(); }
+  window.addEventListener("online",acorda); document.addEventListener("visibilitychange",acorda); liga();
+  return {fecha:function(){ viva=false; clearInterval(bate); clearTimeout(espera); if(ws) ws.close(); },on:tudo};
+}
+/* envia uma ou mais mensagens; se a internet falhar, tenta de novo */
+function envia(lista,n){
+  n=n||0; return fetch(SERV.http,{method:"POST",headers:{apikey:SERV.k,"Content-Type":"application/json"},body:JSON.stringify({messages:lista.map(function(m){ return {topic:m[0],event:m[1],payload:m[2],private:false}; })})})
+    .then(function(r){ if(!r.ok) throw new Error("rede "+r.status); return true; }).catch(function(e){ if(n>=5) return false; return new Promise(function(ok){ setTimeout(ok,300*Math.pow(1.8,n)+Math.random()*200); }).then(function(){ return envia(lista,n+1); }); });
+}
+
+var BANCO=ESC; BANCO.vfe=VFE;
+var PAC={c:"tur-",perg:"turma-perguntas",tema:"geral",menu:["quiz", "quem", "vf", "num", "botao", "cabo", "corrida"],entre:"Entre no desafio!",campeoes:"🏆 Os campeões da turma!",
+  temas:{geral:["🎲","Tudo misturado"],meus:["✏️","Minhas perguntas"],port:["📝","Português"],mat:["➗","Matemática"],hist:["🏛️","História"],geo:["🌎","Geografia"],cien:["🧬","Biologia"],fisq:["⚗️","Física e Química"],ing:["🇬🇧","Inglês"],lit:["📚","Literatura"]},
+  geral:["port","hist","geo","cien","fisq","ing","lit"],gera:{mat:gMat},quem:QUEM_ESC,quemTxt:"Personagens da história, da ciência e das artes. As dicas aparecem aos poucos.",vfTemas:["vfe"],
+  nums:{esc:["🧠","Conhecimentos gerais",NUME],mat:["➗","Cálculo de cabeça",gMatNum]},niveis:["Fáceis","Fáceis e médias","Todas"]};
+/* ===== peças comuns ===== */
+var EQ=["Azul","Vermelha","Verde","Laranja"],EQC=["#1d4ed8","#be123c","#15803d","#b45309"],LET="ABCD";
+var PAC=PAC||window.PAC||{}; PAC.c=PAC.c||"gin-"; PAC.perg=PAC.perg||"gincana-perguntas"; PAC.menu=PAC.menu||["quiz","quem","botao","cabo","corrida"]; PAC.tema=PAC.tema||"biblia"; PAC.gera=PAC.gera||{};
+var TEM=PAC.temas||{biblia:["📖","Bíblia"],meus:["✏️","Minhas perguntas"],geral:["🎲","Conhecimentos gerais"],ciencias:["🔬","Ciências"],geografia:["🌎","Geografia"],historia:["🏛️","História"],animais:["🦁","Animais"],esportes:["⚽","Esportes"],portugues:["📚","Português"],artes:["🎨","Artes"]};
+function h(t,c,f){ var e=document.createElement(t); if(c) e.className=c; [].concat(f==null?[]:f).forEach(function(x){ e.appendChild(typeof x==="object"?x:document.createTextNode(x)); }); if(t==="button") e.type="button"; return e; }
+function bt(c,t,f){ var b=h("button",c,t); b.addEventListener("click",f); return b; }
+function poe(el,l){ el.textContent=""; l.forEach(function(x){ if(x) el.appendChild(x); }); }
+function jl(k,p){ try{ var v=JSON.parse(lsGet(k)); return v==null?p:v; }catch(e){ return p; } }
+function js(k,v){ lsSet(k,JSON.stringify(v)); }
+function agora(){ return Date.now(); }
+function modo(m){ ["inicio","cel","tv","editor"].forEach(function(x){ $(x).hidden=x!==m; }); document.body.className=m==="cel"?"mcel":m==="tv"?"mtv":""; window.scrollTo(0,0); }
+var trava=null; function acesa(){ try{ if(navigator.wakeLock&&!document.hidden) navigator.wakeLock.request("screen").then(function(w){ trava=w; }).catch(function(){}); }catch(e){} }
+document.addEventListener("visibilitychange",function(){ if(!document.hidden&&(!$("cel").hidden||!$("tv").hidden)) acesa(); });
+function festa(){ if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches) return; var c=["#ec4899","#3b82f6","#fbbf24","#22c55e","#a78bfa"]; for(var i=0;i<70;i++){ var d=h("div","conf-p"); d.style.left=Math.random()*100+"vw"; d.style.background=c[i%5]; d.style.animationDuration=2.2+Math.random()*2.4+"s"; d.style.animationDelay=Math.random()*1.2+"s"; d.addEventListener("animationend",function(){ this.remove(); }); document.body.appendChild(d); } }
+function meusQ(){ return jl(PAC.perg,[]); }
+function ehVf(q){ return q[4]==null&&(q[2]==="Verdadeiro"||q[2]==="Falso"); }
+function opcoes(q){ return ehVf(q)?["Verdadeiro","Falso"]:q[4]==null?[q[2],q[3]].sort():sorteia(q.slice(2,6)); }
+function vf(l){ return l.map(function(q){ return q.length===4&&(q[2]==="V"||q[2]==="F")?[q[0],q[1],q[2]==="V"?"Verdadeiro":"Falso",q[2]==="V"?"Falso":"Verdadeiro",null,null,q[3]]:q; }); }
+function banco(tema,nivel,meus){ if(tema==="meus") return meus||meusQ(); if(PAC.gera[tema]) return PAC.gera[tema](nivel); var a=[]; (tema==="geral"?(PAC.geral||["ciencias","geografia","historia","animais","esportes","portugues","artes"]):[tema]).forEach(function(k){ a=a.concat(vf(BANCO[k]).filter(function(q){ return q[0]<=nivel; })); }); return a; }
+function cronometro(barra,num,ini,ms){ var t=setInterval(pinta,100),u=-1; function pinta(){ if(!barra.isConnected){ clearInterval(t); return; } var r=Math.max(0,ms-Math.max(0,agora()-ini)); barra.style.transform="scaleX("+r/ms+")"; if(num){ var s=Math.ceil(r/1000); num.textContent=s; if(s!==u&&s<=5&&s>0&&agora()>=ini) som("tique"); u=s; } if(!r) clearInterval(t); } pinta(); }
+/* ===== celular ===== */
+var C={rede:null,id:lsGet("gin-id"),cod:"",nome:"",v:0,E:null,eu:{},ult:null,dentro:false,tent:0};
+if(!C.id){ C.id=Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,6); lsSet("gin-id",C.id); }
+function cEnvia(o,guarda){ o.id=C.id; if(guarda) C.ult=o; return envia([[PAC.c+C.cod+"-telao","c",o]]); }
+function cEntra(){
+  C.cod=$("cod").value.replace(/\D/g,""); C.nome=cleanName($("nome").value).slice(0,14); $("erro").textContent="";
+  if(C.cod.length!==4){ $("erro").textContent="Digite os 4 números que estão no telão."; $("cpCod").hidden=false; $("cod").focus(); return; } if(!C.nome){ $("erro").textContent="Escreva o seu nome."; $("nome").focus(); return; }
+  lsSet(NAME_KEY,C.nome); js(PAC.c+"ultima",{c:C.cod,n:C.nome,t:agora()}); C.v=0; C.E=null; C.dentro=false; C.tent=0; modo("cel"); acesa(); pararNarra(); $("celNome").textContent=C.nome; $("celSala").textContent="Sala "+C.cod; $("celPts").textContent=""; cMsg("⏳","Entrando...","");
+  if(C.rede) C.rede.fecha();
+  C.rede=Rede([PAC.c+C.cod,PAC.c+C.cod+"-"+C.id],cRecebe,function(on){ $("celRede").hidden=on; if(on){ cEnvia({t:"entra",n:C.nome}); if(C.ult) cEnvia(C.ult); cEspera(); } });
+}
+function cEspera(){ clearTimeout(C.te); if(C.dentro) return; C.te=setTimeout(function(){ if(C.dentro||!C.rede) return; if(++C.tent<3){ cEnvia({t:"entra",n:C.nome}); cEspera(); } else cSai("Não achei a sala "+C.cod+". Confira o número no telão."); },3500); }
+function cSai(m){ if(C.rede) C.rede.fecha(); C.rede=null; C.ult=null; clearTimeout(C.te); modo("inicio"); $("cpCod").hidden=false; $("erro").textContent=m||""; }
+function cMsg(e,t,p,c,mais){ $("celCorpo").className=c||""; poe($("celCorpo"),[h("div","msgE",e),h("div","msgT",t),p?h("div","msgP",p):null].concat(mais||[])); }
+function cRecebe(canal,ev,E){
+  if(ev==="repete"){ if(C.ult) cEnvia(C.ult); if(!C.dentro) cEnvia({t:"entra",n:C.nome}); return; } if(ev!=="e") return;
+  if(E.f==="fora"){ cSai("Você saiu da sala."); return; } if(E.f==="tchau"){ cSai("A sala foi encerrada. Obrigado por jogar!"); return; }
+  if(E.eu){ C.eu=E.eu; C.dentro=true; C.nome=E.eu.n; } if(!C.dentro||E.v<C.v||(E.v===C.v&&!E.eu)) return;
+  var mesma=E.v===C.v&&C.E&&C.E.q===E.q&&C.E.f===E.f; C.v=E.v; C.E=E; C.rec=agora();
+  if(E.r&&E.r[C.id]){ var r=E.r[C.id]; C.eu.p=r[2]; C.eu.pos=r[3]; } if(E.lados){ C.eu.lado=E.lados[C.id]; C.eu.k=0; }
+  $("celNome").textContent=C.eu.n; $("celPts").textContent=(C.eu.p||0)+" pts"; $("celTopo").style.setProperty("--eq",E.eqs&&C.eu.e!=null?EQC[C.eu.e]:"var(--line)");
+  if(mesma&&E.f!=="sala") return; if(C.ult&&C.ult.q!==E.q) C.ult=null; cPinta(E);
+}
+function cPinta(E){
+  var eu=C.eu,r=E.r&&E.r[C.id]; $("celCorpo").className=""; clearTimeout(C.to);
+  if(E.f==="sala"){ var g=null; if(E.eqs&&E.lobby){ g=h("div","eqs"); for(var i=0;i<E.eqs;i++) (function(i){ var b=bt("eqb e"+i+(eu.e===i?" on":""),["Equipe "+EQ[i]],function(){ eu.e=i; som("clique"); cEnvia({t:"eq",e:i}); cPinta(E); $("celTopo").style.setProperty("--eq",EQC[i]); }); g.appendChild(b); })(i); }
+    cMsg(E.eqs&&!E.lobby?"👀":"🎉",E.lobby?"Você entrou, "+eu.n+"!":"Olhe para o telão!",g?"Toque para escolher a sua equipe:":E.eqs?"Você é da equipe "+EQ[eu.e]+".":"A próxima brincadeira já vai começar.","",g?[g]:[]); return; }
+  if(E.f==="perg"){ if(eu.ja===E.q){ cMsg("✅","Resposta enviada!","Agora é torcer. Olhe o telão!"); return; } cMsg("👀","Prepare-se!",E.p); C.to=setTimeout(function(){ cOpcoes(E); },Math.max(0,E.abre)); return; }
+  if(E.f==="num"){ if(eu.ja===E.q){ cMsg("✅","Palpite enviado!","Agora é torcer. Olhe o telão!"); return; } cMsg("👀","Prepare-se!",E.p); C.to=setTimeout(function(){ cNum(E); },Math.max(0,E.abre)); return; }
+  if(E.f==="res"&&E.num){ if(r&&r[1]>0){ cMsg(r[4]?"🎯":"👏",r[4]?"Na mosca!":"Chegou perto!","+"+r[1]+" pontos. A resposta era "+E.certa+".","ok"); som("certo"); vibra([60,40,60]); } else if(r) { cMsg("😅","Ficou longe","A resposta era "+E.certa+". Você está em "+r[3]+"º lugar.","nao"); som("errado"); } else cMsg("👀","A resposta era:",E.certa); return; }
+  if(E.f==="res"){ if(r&&r[0]===1){ cMsg("🎉","Acertou!","+"+r[1]+" pontos. Você está em "+r[3]+"º lugar.","ok"); som("certo"); vibra([60,40,60]); } else if(r&&r[0]===0){ cMsg("😅","Não foi dessa vez",(E.certa?"A resposta era: "+E.certa+". ":"")+"Você está em "+r[3]+"º lugar.","nao"); som("errado"); vibra(200); } else if(E.certa) cMsg("👀","A resposta era:",E.certa); else cMsg("👀","Olhe para o telão!",""); return; }
+  if(E.f==="botao"){ if((E.bloq||[]).indexOf(C.id)>=0){ cMsg("🤐","Você já tentou","Agora é a vez dos outros."); return; } if(eu.ja===E.q){ cMsg("⏱️","Você apertou!","Olhe o telão para ver quem foi o primeiro."); return; }
+    var ini=C.rec+E.abre,b=bt("",["APERTE!"],function(){ if(b.disabled) return; eu.ja=E.q; vibra(80); som("estouro"); cEnvia({t:"b",q:E.q,ms:agora()-ini},true); cMsg("⏱️","Você apertou!","Olhe o telão para ver quem foi o primeiro."); }); b.id="botaozao"; b.disabled=E.abre>0; if(b.disabled) b.textContent="Espere..."; $("celCorpo").className=""; poe($("celCorpo"),[E.p?h("div","cperg",E.p):null,b,h("div","msgP","Quem apertar primeiro responde!")]); C.to=setTimeout(function(){ b.disabled=false; b.textContent="APERTE!"; vibra(40); },Math.max(0,E.abre)); return; }
+  if(E.f==="vez"){ if(E.id===C.id){ cMsg("🎤","É a sua vez!","Responda em voz alta!","ok"); vibra([100,50,100,50,100]); } else cMsg("👂",E.n+" foi mais rápido","Fique atento: se errar, a vez pode ser sua."); return; }
+  if(E.f==="puxa"){ if(E.tipo==="corrida"&&eu.lado==null){ cMsg("📣","Torça pelos corredores!","Olhe o telão."); return; } cMsg(E.tipo==="cabo"?"💪":"🏃","Prepare-se!",E.tipo==="cabo"?"Você puxa para o lado "+EQ[eu.lado]+". Cada acerto puxa a corda!":"Cada acerto faz você andar. Seja rápido!"); C.k=eu.k||0; C.fimP=agora()+E.abre+E.ms; C.sac=[]; C.to=setTimeout(function(){ cPuxa(E); },Math.max(0,E.abre)); return; }
+  if(E.f==="puxaf"){ if(r&&r[1]>0){ cMsg("🏆",E.tipo==="cabo"?"Seu lado venceu!":"Muito bem!","+"+r[1]+" pontos","ok"); som("vitoria"); vibra([60,40,60]); } else cMsg("👏","Acabou!",E.txt); return; }
+  if(E.f==="fim"){ var l=eu.pos||0; cMsg(l===1?"🏆":l===2?"🥈":l===3?"🥉":"👏",l?l+"º lugar":"Fim de jogo!",(eu.p||0)+" pontos. Obrigado por jogar, "+eu.n+"!"); if(l&&l<=3){ festa(); som("vitoria"); } }
+}
+function vibra(v){ try{ if(navigator.vibrate) navigator.vibrate(v); }catch(e){} }
+function marcaOp(l,i){ return l.length===2&&l[0]==="Verdadeiro"?[i?"kF":"kV",i?"✘":"✔"]:["k"+i,LET[i]]; }
+function cOps(l,f){ var g=h("div","cops"+(l.length===2?" duas":"")); l.forEach(function(t,i){ var m=marcaOp(l,i),b=bt("cop "+m[0],[h("i","",m[1]),h("span","",t)],function(){ f(i,b,g); }); g.appendChild(b); }); return g; }
+function cOpcoes(E){
+  if(C.E!==E) return; var ini=C.rec+E.abre,tb=h("div","tbar",[h("i")]); $("celCorpo").className="";
+  var g=cOps(E.o,function(i,b,g){ if(C.eu.ja===E.q) return; C.eu.ja=E.q; vibra(30); som("clique"); cEnvia({t:"r",q:E.q,o:i,ms:agora()-ini},true); Array.prototype.forEach.call(g.children,function(x){ x.disabled=true; }); b.classList.add("foi"); tb.replaceWith(h("div","msgP","✅ Enviada! Olhe o telão.")); });
+  poe($("celCorpo"),[h("div","cperg",E.p),tb,g]); cronometro(tb.firstChild,null,ini,E.ms); C.to=setTimeout(function(){ if(C.E===E&&C.eu.ja!==E.q) cMsg("⌛","O tempo acabou!","Olhe o telão."); },E.ms-(agora()-ini)+300);
+}
+function lerNum(t){ t=String(t).replace(/\s/g,""); if(/,/.test(t)) t=t.replace(/\./g,"").replace(",","."); else if(/^-?\d{1,3}(\.\d{3})+$/.test(t)) t=t.replace(/\./g,""); return t===""||!/^-?\d*\.?\d+$/.test(t)?NaN:+t; }
+function fmt(v){ return Number(v).toLocaleString("pt-BR",{maximumFractionDigits:2}); }
+function cNum(E){
+  if(C.E!==E) return; var ini=C.rec+E.abre,tb=h("div","tbar",[h("i")]),inp=h("input","numin"),msg=h("div","msgP",E.un?"Responda em "+E.un+".":"Digite só o número."); inp.inputMode="decimal"; inp.autocomplete="off"; inp.placeholder="?"; inp.setAttribute("aria-label","Seu palpite"); inp.maxLength=12;
+  function vai(){ if(C.eu.ja===E.q) return; var v=lerNum(inp.value); if(!isFinite(v)){ msg.textContent="Digite um número, por exemplo 40 ou 2,5."; inp.focus(); return; } C.eu.ja=E.q; vibra(30); som("clique"); inp.blur(); cEnvia({t:"n",q:E.q,v:v,ms:agora()-ini},true); cMsg("✅","Palpite enviado: "+fmt(v)+(E.un?" "+E.un:""),"Agora é torcer. Olhe o telão!"); }
+  inp.addEventListener("keydown",function(e){ if(e.key==="Enter") vai(); });
+  $("celCorpo").className=""; poe($("celCorpo"),[h("div","cperg",E.p),tb,inp,msg,bt("big-btn","Enviar palpite",vai)]); cronometro(tb.firstChild,null,ini,E.ms); setTimeout(function(){ try{ inp.focus(); }catch(e){} },50);
+  C.to=setTimeout(function(){ if(C.E===E&&C.eu.ja!==E.q) cMsg("⌛","O tempo acabou!","Olhe o telão."); },E.ms-(agora()-ini)+300);
+}
+var pSuja=false,pUlt=0;
+function cPuxaEnvia(){ if(!pSuja||!C.E||C.E.f!=="puxa") return; if(agora()-pUlt<C.E.ritmo) return; pSuja=false; pUlt=agora(); cEnvia({t:"p",q:C.E.q,k:C.k},true); }
+setInterval(cPuxaEnvia,200);
+function cPuxa(E){
+  if(C.E!==E) return; if(agora()>C.fimP){ cMsg("⌛","Acabou o tempo!","Olhe o telão."); return; } if(!C.sac.length) C.sac=sorteia(banco(E.tema,E.nivel,E.meus)); var q=C.sac.pop(),o=opcoes(q),fim=false;
+  var g=cOps(o,function(i,b,g){ if(fim||C.E!==E) return; fim=true; var ok=o[i]===q[2]; Array.prototype.forEach.call(g.children,function(x,n){ x.disabled=true; if(o[n]===q[2]) x.classList.add("foi"); }); if(ok){ C.k++; C.eu.k=C.k; pSuja=true; cPuxaEnvia(); som("certo"); vibra(30); } else { som("errado"); vibra(160); } pl.textContent=ok?"Isso! +1":"A certa era: "+q[2]; C.to=setTimeout(function(){ cPuxa(E); },ok?450:1900); }),pl=h("div","msgP",C.k+(C.k===1?" acerto":" acertos"));
+  $("celCorpo").className=""; poe($("celCorpo"),[pl,h("div","cperg",q[1]),g]);
+}
+/* ===== telão ===== */
+var S=null,R=null,T={rede:null,E:null,em:0,prin:null,to:[]};
+function jogs(){ return Object.keys(S.jog).map(function(k){ return S.jog[k]; }); }
+function ordem(){ return jogs().sort(function(a,b){ return b.p-a.p||a.s-b.s; }); }
+function pos(){ var m={},u=null,c=0; ordem().forEach(function(j,i){ if(j.p!==u){ c=i+1; u=j.p; } m[j.id]=c; }); return m; }
+function eqPts(){ var r=[]; for(var i=0;i<S.eqs;i++){ var l=jogs().filter(function(j){ return j.e===i; }); r.push({i:i,n:l.length,p:l.length?Math.round(l.reduce(function(a,j){ return a+j.p; },0)/l.length):0}); } return r.sort(function(a,b){ return b.p-a.p; }); }
+function salva(){ S.t=agora(); js(PAC.c+"sala",S); }
+function depois(f,ms){ var t=setTimeout(f,ms); T.to.push(t); return t; }
+function limpa(){ T.to.forEach(clearTimeout); T.to=[]; clearInterval(T.iv); pararNarra(); }
+function copia(){ var E=JSON.parse(JSON.stringify(T.E)),d=agora()-T.em; if(E.abre!=null){ var a=E.abre; E.abre=a-d; } return E; }
+function publica(E){ S.v=Math.max(agora(),S.v+1); E.v=S.v; E.eqs=S.eqs; T.E=E; T.em=agora(); salva(); return envia([[PAC.c+S.cod,"e",E]]); }
+function pessoal(j){ var E=copia(),p=pos(); E.eu={n:j.n,p:j.p,e:j.e,pos:p[j.id]}; if(R&&R.q===E.q){ if((R.resp&&R.resp[j.id])||(R.ap&&R.ap[j.id]!=null)) E.eu.ja=E.q; if(R.lados&&R.lados[j.id]!=null){ E.eu.lado=R.lados[j.id]; E.eu.k=R.k[j.id]||0; } } if(E.r) E.r=E.r[j.id]?(function(o){ o[j.id]=E.r[j.id]; return o; })({}):null; delete E.lados; return [PAC.c+S.cod+"-"+j.id,"e",E]; }
+function menorEq(){ var c=[]; for(var i=0;i<S.eqs;i++) c.push(jogs().filter(function(j){ return j.e===i; }).length); return c.indexOf(Math.min.apply(null,c)); }
+function tRecebe(canal,ev,m){
+  if(ev!=="c"||!m.id||!S) return; var id=String(m.id).slice(0,12),j=S.jog[id];
+  if(m.t==="entra"){
+    if(S.fora&&S.fora[id]){ envia([[PAC.c+S.cod+"-"+id,"e",{f:"fora"}]]); return; } var n=cleanName(m.n).slice(0,14)||"Jogador";
+    if(!j){ if(jogs().length>=180) return; var base=n,k=2; while(jogs().some(function(x){ return x.n.toLowerCase()===n.toLowerCase(); })) n=base.slice(0,12)+" "+k++; j=S.jog[id]={id:id,n:n,p:0,s:++S.seq,e:S.eqs?menorEq():null,falta:0}; som("certo"); if(R&&R.lados&&R.tipo==="cabo"){ var a=0,b=0; for(var x in R.lados) R.lados[x]?b++:a++; R.lados[id]=S.eqs===2?j.e:a<=b?0:1; } }
+    j.falta=0; salva(); envia([pessoal(j)]); if(T.novo) T.novo(); return;
+  }
+  if(!j) return; if(m.t!=="eq") j.falta=0;
+  if(m.t==="eq"&&S.eqs&&T.E.lobby&&m.e>=0&&m.e<S.eqs){ j.e=m.e|0; salva(); if(T.novo) T.novo(); return; }
+  if(!R||m.q!==R.q) return; var dec=agora()-R.ini,ms=Math.max(0,Math.min(+m.ms||0,dec)); ms=Math.max(ms,dec-4000,0);
+  if(m.t==="r"&&R.f==="perg"&&!R.resp[id]&&m.o>=0&&m.o<4){ R.resp[id]={o:m.o|0,ms:Math.min(ms,R.ms)}; som("clique"); if(R.novo) R.novo(); }
+  if(m.t==="n"&&R.f==="num"&&!R.resp[id]&&isFinite(+m.v)){ R.resp[id]={v:+m.v,ms:Math.min(ms,R.ms)}; som("clique"); if(R.novo) R.novo(); }
+  if(m.t==="b"&&R.f==="botao"&&R.bloq.indexOf(id)<0&&R.ap[id]==null){ R.ap[id]=ms; if(!R.esp){ R.esp=depois(bVez,700); som("estouro"); } else if(R.novo) R.novo(); }
+  if(m.t==="p"&&R.f==="puxa"&&R.lados[id]!=null&&m.k>(R.k[id]||0)&&m.k<=dec/700+3){ R.k[id]=m.k|0; if(R.novo) R.novo(id); }
+}
+function tAbre(velha){
+  S=velha||{cod:String(inteiro(1000,9999)),eqs:0,jog:{},seq:0,v:agora(),fora:{},us:{},cf:jl(PAC.c+"conf",{tema:PAC.tema,nivel:2,qt:10,tp:20})}; modo("tv"); acesa(); pararNarra(); $("tvSala").textContent="Sala "+S.cod; R=null;
+  if(T.rede) T.rede.fecha(); T.rede=Rede([PAC.c+S.cod+"-telao"],tRecebe,function(on){ T.on=on; tAviso(on?"":"Sem internet. Tentando de novo..."); if(on) envia([[PAC.c+S.cod,"repete",{}]]); });
+  clearInterval(T.rep); T.rep=setInterval(function(){ if(S&&T.E&&T.on) envia([[PAC.c+S.cod,"e",copia()]],5); },20000); if(velha&&jogs().length) tMenu(); else tSala();
+}
+function tAviso(t){ var a=$("tvAviso"); if(a) a.remove(); if(t){ a=h("div","aviso-tv",t); a.id="tvAviso"; $("tv").insertBefore(a,$("tvCorpo")); a.style.top="auto"; } T.av=t; }
+function tela(info,corpo,barra){ $("tvInfo").textContent=info||""; poe($("tvCorpo"),corpo); T.prin=null; T.novo=null; var l=barra.map(function(b){ if(b==="-") return h("span","sep"); var e=bt("tb "+(b[2]||""),b[0],b[1]); if(b[2]==="p"&&!T.prin) T.prin=e; return e; }); l.push(h("span","sep"),tVoz(),bt("tb","⛶",function(){ try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }catch(e){} })); l[l.length-1].title="Tela cheia"; poe($("tvBarra"),l); return $("tvCorpo"); }
+function tVoz(){ var b=bt("tb",narraLig?"📢 Voz ligada":"🔇 Voz desligada",function(){ $("narraBtn").click(); b.textContent=narraLig?"📢 Voz ligada":"🔇 Voz desligada"; }); return b; }
+function seg(l,at,f){ var d=h("div","lin"); l.forEach(function(x){ var b=bt("tb"+(x[0]===at?" on":""),x[1],function(){ Array.prototype.forEach.call(d.children,function(y){ y.classList.toggle("on",y===b); }); som("clique"); f(x[0]); }); d.appendChild(b); }); return d; }
+function endereco(){ return location.origin+location.pathname.replace(/index\.html$/,""); }
+function qr(){ var q=qrcode(0,"M"); q.addData(endereco()+"?s="+S.cod); q.make(); var d=h("div","qrb"); d.innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true}); d.insertBefore(h("div","","Aponte a câmera do celular"),d.firstChild); d.appendChild(h("div","sn",S.cod)); d.appendChild(h("small","","ou abra "+endereco().replace(/^https?:\/\//,"").replace(/\/$/,"")+" e digite o número")); return d; }
+function nomes(sel,f){ var d=h("div","nomes"); jogs().sort(function(a,b){ return a.s-b.s; }).forEach(function(j){ var b=bt("nm"+(S.eqs?" e"+j.e:"")+(sel&&sel.indexOf(j.id)>=0?" on":""),j.n,function(){ f(j,b); }); d.appendChild(b); }); return d; }
+function tSala(){
+  limpa(); R=null; var dir=h("div"),cont=h("div","gr pg l"),lista=h("div"); dir.appendChild(h("div","gr pg",PAC.entre||"Entre na gincana!")); dir.appendChild(cont); dir.appendChild(lista);
+  tela("",[(function(){ var d=h("div","lobby"); d.appendChild(qr()); d.appendChild(dir); return d; })()],[["Escolher a brincadeira ▶",tMenu,"p"],"-"]);
+  $("tvBarra").insertBefore(seg([[0,"Cada um por si"],[2,"2 equipes"],[3,"3 equipes"],[4,"4 equipes"]],S.eqs,function(n){ S.eqs=n; jogs().sort(function(a,b){ return a.s-b.s; }).forEach(function(j,i){ j.e=n?i%n:null; }); salva(); pub(); novo(); if(n) envia(jogs().map(pessoal)); }),$("tvBarra").firstChild);
+  function pub(){ publica({f:"sala",lobby:1}); }
+  function novo(){ var n=jogs().length; cont.textContent=n===0?"Ninguém entrou ainda":n===1?"1 pessoa na sala":n+" pessoas na sala"; poe(lista,[nomes(null,function(j,b){ if(b.dataset.c){ S.fora[j.id]=1; delete S.jog[j.id]; salva(); envia([[PAC.c+S.cod+"-"+j.id,"e",{f:"fora"}]]); novo(); return; } b.dataset.c=1; b.textContent="Tirar "+j.n+"?"; setTimeout(function(){ if(b.isConnected){ delete b.dataset.c; b.textContent=j.n; } },3000); })]); }
+  pub(); novo(); T.novo=novo;
+}
+var MODOS={quiz:["🧠","Quiz","Todos respondem juntos. Quem acerta mais rápido ganha mais.",cfQuiz],quem:["🕵️","Quem Sou Eu?",PAC.quemTxt||"As dicas aparecem aos poucos. Descubra o personagem da Bíblia.",cfQuem],vf:["✅","Verdadeiro ou Falso","Uma frase no telão. Certo ou errado? Decida rápido!",cfVf],num:["🎯","Mais Perto Ganha","A resposta é um número. Ganha quem chutar mais perto.",cfNum],botao:["🔴","Aperte o Botão","Quem aperta primeiro responde em voz alta.",cfBotao],cabo:["🪢","Cabo de Guerra","Dois lados. Cada acerto puxa a corda.",cfCabo],corrida:["🏃","Corrida","De 2 a 4 pessoas. Cada acerto faz andar.",cfCorrida]};
+var MENU=PAC.menu.map(function(k){ return MODOS[k]; });
+function tMenu(){
+  limpa(); R=null; publica({f:"sala"}); var m=h("div","menu"); MENU.forEach(function(x){ m.appendChild(bt("mc",[h("b","",x[0]),h("strong","",x[1]),h("span","",x[2])],function(){ som("clique"); if(!jogs().length){ tFalta(1); return; } x[3](); })); });
+  var man=bt("tb","📖 Como jogar",function(){ window.open(endereco()+"#manual","_blank"); }); var fim=bt("tb r","🏆 Pódio final",function(){ tPodio(); }); tela("",[h("div","gr pg","Qual vai ser a brincadeira?"),m],[["📱 Entrada (QR Code)",tSala],["📊 Placar",tPlacar],"-"]); $("tvBarra").insertBefore(fim,$("tvBarra").children[2]); $("tvBarra").insertBefore(man,$("tvBarra").children[3]);
+}
+function tFalta(n){ tAviso(n===1?"Ninguém entrou na sala ainda.":"Precisa de pelo menos "+n+" pessoas."); setTimeout(function(){ if(T.on) tAviso(""); },3000); }
+function confTela(tit,sub,partes,vai){ var c=h("div","conf"); c.appendChild(h("div","gr pg",tit)); c.appendChild(h("div","exp",sub)); partes.forEach(function(p){ if(p[0]) c.appendChild(h("h3","",p[0])); c.appendChild(p[1]); }); tela("",[c],[["Começar ▶",function(){ js(PAC.c+"conf",S.cf); vai(); },"p"],["Voltar",tMenu]]); }
+function segTema(){ var n=meusQ().length,l=Object.keys(TEM).filter(function(k){ return k!=="meus"||n>=1; }).map(function(k){ return [k,TEM[k][0]+" "+TEM[k][1]+(k==="meus"?" ("+n+")":"")]; }); if((S.cf.tema==="meus"&&!n)||!TEM[S.cf.tema]) S.cf.tema=PAC.tema; return ["Assunto",seg(l,S.cf.tema,function(v){ S.cf.tema=v; })]; }
+function segNivel(){ var n=PAC.niveis||["Fáceis","Fáceis e médias","Todas"]; return [PAC.nivelTit||"Perguntas",seg([[1,n[0]],[2,n[1]],[3,n[2]]],S.cf.nivel,function(v){ S.cf.nivel=v; })]; }
+function tira(n){ var a=sorteia(banco(S.cf.tema,S.cf.nivel)); a.sort(function(x,y){ return (S.us[x[1]]||0)-(S.us[y[1]]||0); }); return a.slice(0,n); }
+/* ---- quiz e quem sou eu ---- */
+function cfQuiz(){ confTela("🧠 Quiz","A pergunta aparece aqui e as respostas, no celular.",[segTema(),segNivel(),["Quantas perguntas?",seg([[5,"5"],[10,"10"],[15,"15"],[20,"20"]],S.cf.qt,function(v){ S.cf.qt=v; })],["Tempo para responder",seg([[10,"10 s"],[15,"15 s"],[20,"20 s"],[30,"30 s"]],S.cf.tp,function(v){ S.cf.tp=v; })]],function(){
+  R={lista:tira(S.cf.qt).map(function(q){ return {p:q[1],o:opcoes(q),c:q[2],x:q[6]||""}; }),i:0}; pergunta(); }); }
+function cfQuem(){ S.cf.qp=S.cf.qp||5; confTela("🕵️ Quem Sou Eu?","São quatro dicas. Quem descobre antes ganha mais pontos, mas só pode responder uma vez!",[["Quantos personagens?",seg([[3,"3"],[5,"5"],[8,"8"],[10,"10"]],S.cf.qp,function(v){ S.cf.qp=v; })]],function(){
+  var a=sorteia(PAC.quem||QUEM).sort(function(x,y){ return (S.us[x[0]]||0)-(S.us[y[0]]||0); }).slice(0,S.cf.qp); R={lista:a.map(function(q){ return {p:"Quem sou eu?",d:q[2],o:sorteia([q[0]].concat(sorteia((PAC.quem||QUEM).filter(function(z){ return z[1]===q[1]&&z[0]!==q[0]; })).slice(0,3).map(function(z){ return z[0]; }))),c:q[0],x:""}; }),i:0}; pergunta(); }); }
+function cfVf(){ S.cf.tvf=S.cf.tvf||8; S.cf.qvf=S.cf.qvf||10; var tv=PAC.vfTemas||["vfb"]; if(tv.indexOf(S.cf.temaVf)<0) S.cf.temaVf=tv[0];
+  confTela("✅ Verdadeiro ou Falso","Aparece uma frase. Cada um decide no celular se ela é verdadeira ou falsa.",[tv.length>1?["Assunto",seg(tv.map(function(k){ return [k,TEM[k]?TEM[k][0]+" "+TEM[k][1]:k]; }),S.cf.temaVf,function(v){ S.cf.temaVf=v; })]:null,segNivel(),["Quantas frases?",seg([[5,"5"],[10,"10"],[15,"15"],[20,"20"]],S.cf.qvf,function(v){ S.cf.qvf=v; })],["Tempo para responder",seg([[5,"5 s"],[8,"8 s"],[12,"12 s"],[20,"20 s"]],S.cf.tvf,function(v){ S.cf.tvf=v; })]].filter(Boolean),function(){
+  var a=sorteia(banco(S.cf.temaVf,S.cf.nivel)).filter(ehVf); a.sort(function(x,y){ return (S.us[x[1]]||0)-(S.us[y[1]]||0); }); if(!a.length){ tFalta(1); return; }
+  R={lista:a.slice(0,S.cf.qvf).map(function(q){ return {p:q[1],o:["Verdadeiro","Falso"],c:q[2],x:q[6]||"",ms:S.cf.tvf*1000}; }),i:0}; pergunta(); }); }
+function numTemas(){ return Object.keys(PAC.nums||{}); }
+function cfNum(){ var ks=numTemas(); if(!ks.length) return; if(ks.indexOf(S.cf.temaN)<0) S.cf.temaN=ks[0]; S.cf.qn=S.cf.qn||8; S.cf.tn=S.cf.tn||20;
+  confTela("🎯 Mais Perto Ganha","A resposta é um número. Cada um digita o seu palpite no celular. Quem acertar em cheio ganha 1.000 pontos; quem chegar mais perto, também ganha.",[ks.length>1?["Assunto",seg(ks.map(function(k){ return [k,PAC.nums[k][0]+" "+PAC.nums[k][1]]; }),S.cf.temaN,function(v){ S.cf.temaN=v; })]:null,segNivel(),["Quantas perguntas?",seg([[5,"5"],[8,"8"],[10,"10"],[15,"15"]],S.cf.qn,function(v){ S.cf.qn=v; })],["Tempo para responder",seg([[10,"10 s"],[20,"20 s"],[30,"30 s"]],S.cf.tn,function(v){ S.cf.tn=v; })]].filter(Boolean),function(){
+  var f=PAC.nums[S.cf.temaN][2],a=typeof f==="function"?f(S.cf.nivel):sorteia(f.filter(function(q){ return q[0]<=S.cf.nivel; })); a.sort(function(x,y){ return (S.us[x[1]]||0)-(S.us[y[1]]||0); }); if(!a.length){ tFalta(1); return; }
+  R={lista:a.slice(0,S.cf.qn),i:0}; numRodada(); }); }
+function numRodada(){
+  limpa(); var it=R.lista[R.i],ult=R.i===R.lista.length-1,un=it[4]||""; S.us[it[1]]=(S.us[it[1]]||0)+1; R.q=agora()%1e9; R.f="num"; R.resp={}; R.ms=S.cf.tn*1000; var abre=Math.min(6000,Math.max(3000,2300+it[1].length*38)); R.ini=agora()+abre;
+  publica({f:"num",q:R.q,p:it[1],un:un,abre:abre,ms:R.ms}); var info="Pergunta "+(R.i+1)+" de "+R.lista.length,pg=h("div","gr pg"+(it[1].length>75?" l":""),it[1]),qt=h("span","");
+  tela(info,[pg,h("div","exp","🎯 Digite o seu palpite no celular"+(un?" (em "+un+")":""))],[["Encerrar agora",revela],"-"]); narra(it[1]);
+  R.novo=function(){ var n=Object.keys(R.resp).length,esp=jogs().filter(function(j){ return j.falta<2; }); qt.textContent="📱 "+n+" de "+jogs().length; if(esp.length&&esp.every(function(j){ return R.resp[j.id]; })) depois(revela,500); };
+  var q0=R.q; depois(function(){ if(R.q!==q0) return; var bar=h("div","tbar",[h("i")]),num=h("b"); R.novo(); poe($("tvCorpo"),[pg,h("div","exp","🎯 Digite o seu palpite no celular"+(un?" (em "+un+")":"")),h("div","rel",[num,bar,qt])]); cronometro(bar.firstChild,num,R.ini,R.ms); },abre);
+  depois(revela,abre+R.ms+1300);
+  function revela(){
+    if(R.q!==q0||R.f!=="num") return; R.f="res"; limpa(); var v=it[2],tol=Math.max(Math.abs(v)*.1,1e-9),l=[],ganho={},m={},pr=[700,500,300];
+    jogs().forEach(function(j){ var r=R.resp[j.id]; if(!r){ j.falta++; return; } l.push({j:j,v:r.v,d:Math.abs(r.v-v),ms:r.ms}); });
+    l.sort(function(a,b){ return a.d-b.d||a.ms-b.ms; }); l.forEach(function(x,i){ var g=x.d<1e-9?1000:i<3?pr[i]:x.d<=tol?100:0; ganho[x.j.id]=g; x.j.p+=g; });
+    var ps=pos(); l.forEach(function(x){ m[x.j.id]=[ganho[x.j.id]>0?1:0,ganho[x.j.id],x.j.p,ps[x.j.id],x.d<1e-9?1:0]; }); var cer=fmt(v)+(un?" "+un:"");
+    publica({f:"res",num:1,q:R.q,certa:cer,r:m}); som(l.length?"vitoria":"errado");
+    var esq=h("div","conf",[h("div","gr pg l",it[1]),h("div","gr certaG",cer)]); if(it[3]) esq.appendChild(h("div","exp",it[3]));
+    var top=h("div","painel",[h("h3","","🎯 Mais perto")]); l.slice(0,5).forEach(function(x,i){ top.appendChild(h("div","rk",[h("b","",(i+1)+"º"),h("span","",x.j.n),h("small","",x.d<1e-9?"na mosca!":"+"+ganho[x.j.id]),h("em","",fmt(x.v))])); }); if(!l.length) top.appendChild(h("div","exp","Ninguém deu palpite.")); esq.appendChild(top);
+    var dir=h("div","painel",[h("h3","","Placar")]); ranking(dir,6,ganho); tela(info,[h("div","resu",[esq,dir])],[[ult?"Terminar ▶":"Próxima ▶",function(){ if(ult) tPlacar(); else { R.i++; numRodada(); } },"p"],ult?null:["Parar por aqui",tMenu]].filter(Boolean));
+    narra(["A resposta é "+cer+".",it[3]||"",l[0]?l[0].j.n+(l[0].d<1e-9?" acertou em cheio!":" chegou mais perto!"):""].filter(Boolean),{espera:900});
+  }
+}
+function pergunta(){
+  limpa(); var it=R.lista[R.i],ult=R.i===R.lista.length-1; S.us[it.d?it.c:it.p]=(S.us[it.d?it.c:it.p]||0)+1; R.q=agora()%1e9; R.f="perg"; R.resp={}; R.ms=it.ms||(it.d?32000:S.cf.tp*1000); var abre=it.d?3000:Math.min(6500,Math.max(3000,2300+it.p.length*38)); R.ini=agora()+abre;
+  publica({f:"perg",q:R.q,p:it.p,o:it.o,abre:abre,ms:R.ms}); var info=(it.d?"Personagem ":"Pergunta ")+(R.i+1)+" de "+R.lista.length,pg=h("div","gr pg"+(it.p.length>75?" l":""),it.p),baixo=h("div"),qt=h("span","","");
+  tela(info,[pg,it.d?null:h("div","exp","Prepare-se..."),baixo],[["Encerrar agora",revela],"-"]); narra(it.p);
+  R.novo=function(){ var n=Object.keys(R.resp).length,esp=jogs().filter(function(j){ return j.falta<2; }); qt.textContent="📱 "+n+" de "+jogs().length; if(esp.length&&esp.every(function(j){ return R.resp[j.id]; })) depois(revela,500); };
+  var q0=R.q; depois(function(){ if(R.q!==q0) return; var bar=h("div","tbar",[h("i")]),num=h("b"),rel=h("div","rel",[num,bar,qt]),l=[rel]; R.novo();
+    if(it.d){ var ds=h("div","dicas"),els=it.d.map(function(t,i){ var e=h("div","dica",(i+1)+"ª dica: "+t); ds.appendChild(e); return e; }); l=[ds,rel]; els.forEach(function(e,i){ depois(function(){ if(R&&R.q===q0&&R.f==="perg"){ e.classList.add("v"); som("clique"); narra(it.d[i]); } },i*8000); }); }
+    else { var g=h("div","alts"); it.o.forEach(function(t,i){ var m=marcaOp(it.o,i); g.appendChild(h("div","alt "+m[0],[h("i","",m[1]),h("span","",t)])); }); l.push(g); }
+    poe($("tvCorpo"),[pg].concat(l)); cronometro(bar.firstChild,num,R.ini,R.ms); },abre);
+  depois(revela,abre+R.ms+1300);
+  function revela(){
+    if(R.q!==q0||R.f!=="perg") return; R.f="res"; limpa(); var ok=it.o.indexOf(it.c),prim=null,ct=[0,0,0,0],ganho={};
+    jogs().forEach(function(j){ var r=R.resp[j.id]; if(!r){ j.falta++; return; } ct[r.o]++; if(r.o===ok){ var f=1-r.ms/R.ms; ganho[j.id]=Math.round((it.d?300+700*f:500+500*f)/10)*10; if(!prim||r.ms<prim.ms) prim={ms:r.ms,j:j}; } else ganho[j.id]=0; });
+    if(prim) ganho[prim.j.id]+=100; jogs().forEach(function(j){ j.p+=ganho[j.id]||0; }); var ps=pos(),m={}; for(var k in ganho) m[k]=[ganho[k]>0?1:0,ganho[k],S.jog[k].p,ps[k]]; publica({f:"res",q:R.q,certa:it.c,r:m});
+    som(prim?"vitoria":"errado"); var esq=h("div","conf"),n=Object.keys(R.resp).length,ac=ct[ok];
+    esq.appendChild(h("div","gr pg l",it.p)); esq.appendChild(h("div","gr certaG",it.d||it.o.length===2?it.c:LET[ok]+" · "+it.c)); if(it.x) esq.appendChild(h("div","exp",it.x)); esq.appendChild(h("div","exp",n?(ac===1?"1 pessoa acertou":ac+" pessoas acertaram")+", de "+n+" que responderam.":"Ninguém respondeu.")); if(prim) esq.appendChild(h("div","gr prim","⚡ Mais rápido: "+prim.j.n+" ("+(prim.ms/1000).toFixed(1).replace(".",",")+" s)"));
+    var dir=h("div","painel",[h("h3","","Placar")]); ranking(dir,6,ganho); tela(info,[h("div","resu",[esq,dir])],[[ult?"Terminar ▶":"Próxima ▶",function(){ if(ult) tPlacar(); else { R.i++; pergunta(); } },"p"],ult?null:["Parar por aqui",tMenu]].filter(Boolean)); narra([it.d?"Eu sou "+it.c+"!":"A resposta é: "+it.c+".",it.x,prim?prim.j.n+" foi o mais rápido!":""].filter(Boolean),{espera:900});
+  }
+}
+function ranking(d,n,g){ if(S.eqs) eqPts().forEach(function(e,i){ d.appendChild(h("div","rk e"+e.i,[h("b","",(i+1)+"º"),h("span","","Equipe "+EQ[e.i]),h("em","",String(e.p))])); }); var ps=pos(); ordem().slice(0,S.eqs?Math.max(3,n-S.eqs):n).forEach(function(j){ d.appendChild(h("div","rk",[h("b","",ps[j.id]+"º"),h("span","",j.n),g&&g[j.id]?h("small","","+"+g[j.id]):h("small"),h("em","",String(j.p))])); }); if(S.eqs) d.appendChild(h("div","exp","Equipe: média dos pontos de cada um")); }
+function tPlacar(){ limpa(); R=null; publica({f:"sala"}); var a=h("div","painel",[h("h3","","📊 Placar")]); ranking(a,8); a.style.width="min(100%,900px)"; a.style.alignSelf="center"; tela("",[a],[["Outra brincadeira ▶",tMenu,"p"],["🏆 Pódio final",tPodio]]); }
+/* ---- aperte o botão ---- */
+function cfBotao(){ S.cf.bt=S.cf.bt||"tela"; confTela("🔴 Aperte o Botão","Quem apertar primeiro responde em voz alta. Você diz se acertou.",[["De onde vêm as perguntas?",seg([["tela","Aparecem no telão"],["voz","Eu falo na hora"]],S.cf.bt,function(v){ S.cf.bt=v; })],segTema(),segNivel()],function(){ R={n:0,lista:S.cf.bt==="tela"?tira(60):null}; bNova(); }); }
+function bNova(){ limpa(); R.n++; R.it=R.lista?R.lista[(R.n-1)%R.lista.length]:null; if(R.it) S.us[R.it[1]]=(S.us[R.it[1]]||0)+1; R.bloq=[]; R.f="pre"; R.q=0; if(R.it) publica({f:"sala"}); var p=R.it?R.it[1]:"Preste atenção na pergunta!"; tela("Rodada "+R.n,[h("div","gr pg",p),h("div","exp","Espere o botão ficar vermelho no celular.")],[["Valendo! 🔴",bAbre,"p"],R.it?["Trocar pergunta",function(){ R.n--; R.lista.splice((R.n)%R.lista.length,1); if(!R.lista.length) R.lista=tira(60); bNova(); }]:null,["Voltar ao menu",tMenu]].filter(Boolean)); if(R.it) narra(p); }
+function bAbre(){ limpa(); R.q=agora()%1e9; R.f="botao"; R.ap={}; R.esp=null; R.ini=agora()+1200; publica({f:"botao",q:R.q,abre:1200,bloq:R.bloq,p:R.it?R.it[1]:""}); tela("Rodada "+R.n,[R.it?h("div","gr pg l",R.it[1]):null,h("div","alarme gr","APERTE!"),h("div","exp","Quem será o mais rápido?")],[["Ninguém sabe",function(){ bFim(null); }],["Voltar ao menu",tMenu]]); som("estouro"); }
+function bVez(){
+  var fila=Object.keys(R.ap).filter(function(k){ return S.jog[k]&&R.bloq.indexOf(k)<0; }).sort(function(a,b){ return R.ap[a]-R.ap[b]; }); if(!fila.length){ if(jogs().every(function(j){ return R.bloq.indexOf(j.id)>=0; })) bFim(null); else bAbre(); return; }
+  var j=S.jog[fila[0]]; R.f="vez"; publica({f:"vez",q:R.q,id:j.id,n:j.n}); som("vitoria"); var mais=fila.slice(1,4).map(function(k,i){ return (i+2)+"º "+S.jog[k].n; }).join("   ·   ");
+  tela("Rodada "+R.n,[R.it?h("div","gr pg l",R.it[1]):null,h("div","exp","Responda em voz alta:"),h("div","gr vez","🎤 "+j.n),mais?h("div","exp","Depois: "+mais):null],[["✅ Acertou (+500)",function(){ bFim(j); },"p"],["❌ Errou",function(){ R.bloq.push(j.id); som("errado"); bVez(); },"r"],R.it?["Ver a resposta",function(){ tAviso("Resposta: "+R.it[2]); setTimeout(function(){ if(T.on) tAviso(""); },5000); }]:null].filter(Boolean)); narra(j.n+"!",{espera:700});
+}
+function bFim(j){ limpa(); R.f="res"; var m={},g={}; if(j){ j.p+=500; g[j.id]=500; } var ps=pos(); if(j) m[j.id]=[1,500,j.p,ps[j.id]]; R.bloq.forEach(function(k){ if(S.jog[k]&&!m[k]) m[k]=[0,0,S.jog[k].p,ps[k]]; }); publica({f:"res",q:R.q,certa:R.it?R.it[2]:"",r:m}); som(j?"vitoria":"errado");
+  var d=h("div","painel",[h("h3","","Placar")]); ranking(d,6,g); tela("Rodada "+R.n,[h("div","resu",[h("div","conf",[h("div","gr pg",j?"🎉 "+j.n+" acertou!":"Ninguém acertou")].concat(R.it?[h("div","gr pg l",R.it[1]),h("div","gr certaG",R.it[2]),h("div","exp",R.it[6]||"")]:[])),d])],[["Próxima rodada ▶",bNova,"p"],["Terminar",tPlacar]]); if(R.it) narra("A resposta é: "+R.it[2]+". "+(R.it[6]||""),{espera:900}); }
+/* ---- cabo de guerra e corrida: cada celular recebe as próprias perguntas ---- */
+function puxaIni(tipo,lados){ limpa(); R={tipo:tipo,lados:lados,k:{},q:agora()%1e9,f:"puxa",ms:tipo==="cabo"?90000:120000}; R.ini=agora()+5000; publica({f:"puxa",tipo:tipo,q:R.q,abre:5000,ms:R.ms,lados:lados,tema:S.cf.tema,nivel:S.cf.nivel,meus:S.cf.tema==="meus"?meusQ():null,ritmo:Math.max(700,jogs().length*35)}); }
+function contagem(f){ var n=h("div","gr cont","5"); $("tvCorpo").appendChild(n); n.style.cssText="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-shadow:0 8px 30px #000;z-index:3"; [4,3,2,1].forEach(function(x,i){ depois(function(){ n.textContent=x; som("tique"); },1000*(i+1)); }); depois(function(){ n.remove(); som("vitoria"); f(); },5000); }
+var BON='<svg viewBox="0 0 52 90"><circle cx="20" cy="14" r="11" fill="#f2b98a"/><path d="M9 13a11 11 0 0 1 22 0q-11-7-22 0z" fill="#3b2314"/><path d="M14 26q10-4 16 2l-4 32H8z" fill="C"/><path d="M26 34l20 14M22 38l24 12" stroke="#f2b98a" stroke-width="6" stroke-linecap="round"/><path d="M12 58L6 86M20 58l12 26" stroke="#1f2937" stroke-width="8" stroke-linecap="round"/></svg>';
+function cfCabo(){ if(jogs().length<2){ tFalta(2); return; } confTela("🪢 Cabo de Guerra",S.eqs===2?"Equipe Azul contra Equipe Vermelha. Cada acerto no celular puxa a corda!":"Vou dividir todo mundo em dois lados: Azul e Vermelho.",[segTema(),segNivel()],function(){ var l={}; (S.eqs===2?jogs():sorteia(jogs())).forEach(function(j,i){ l[j.id]=S.eqs===2?j.e:i%2; }); var z=0; for(var k in l) z+=l[k]; if(!z||z===jogs().length){ tFalta(2); tAviso("Uma das equipes está vazia."); return; } cabo(l); }); }
+function cabo(l){
+  puxaIni("cabo",l); var corda=h("div","corda",[h("div","laco")]),a=h("div","puxa a"),b=h("div","puxa b"); a.innerHTML=[1,2,3,4].map(function(){ return BON.replace("C","#1d4ed8"); }).join(""); b.innerHTML=[1,2,3,4].map(function(){ return BON.replace("C","#be123c"); }).join(""); corda.appendChild(a); corda.appendChild(b);
+  var cb=h("div","cabo",[corda]),pa=h("b","","0"),pb=h("b","","0"),bar=h("div","tbar",[h("i")]),num=h("b"),ct=[0,0]; for(var k in l) ct[l[k]]++;
+  function ld(i,p){ return h("div","lado gr e"+i,[h("span","","Lado "+(i?"Vermelho":"Azul")),h("small","",ct[i]+(ct[i]===1?" pessoa":" pessoas")),p]); }
+  tela("🪢 Cabo de Guerra",[h("div","lados",[ld(0,pa),ld(1,pb)]),cb,h("div","rel",[num,bar])],[["Encerrar agora",function(){ fim(); }]]); var q=R.q; contagem(function(){ cronometro(bar.firstChild,num,R.ini,R.ms); });
+  function conta(){ var s=[0,0],n=[0,0]; for(var k in R.lados){ n[R.lados[k]]++; s[R.lados[k]]+=R.k[k]||0; } return {s:s,x:Math.max(-1,Math.min(1,(s[1]/Math.max(1,n[1])-s[0]/Math.max(1,n[0]))/5))}; }
+  R.novo=function(id){ var c=conta(),g=R.lados[id]?b:a; pa.textContent=c.s[0]; pb.textContent=c.s[1]; corda.style.transform="translateX("+c.x*12+"%)"; g.classList.remove("mexe"); void g.offsetWidth; g.classList.add("mexe"); som("clique"); if(Math.abs(c.x)>=1) fim(); };
+  depois(fim,5000+R.ms+900);
+  function fim(){ if(!R||R.q!==q||R.f!=="puxa") return; var c=conta(),v=c.x===0?-1:c.x<0?0:1; puxaFim(function(j){ return R.lados[j.id]===v?300:0; },v<0?"Empate!":"O lado "+(v?"Vermelho":"Azul")+" venceu!",v<0?"Ninguém cedeu a corda.":"Cada um do lado vencedor ganhou 300 pontos."); }
+}
+var BIC=["🐑","🦁","🐪","🐴"];
+function cfCorrida(){ if(jogs().length<2){ tFalta(2); return; } var sel=[],lg=h("div"); function pinta(){ poe(lg,[nomes(sel,function(j){ var i=sel.indexOf(j.id); if(i>=0) sel.splice(i,1); else if(sel.length<4) sel.push(j.id); som("clique"); pinta(); })]); lg.firstChild.style.justifyContent="center"; }
+  function sorte(){ sel=sorteia(jogs()).slice(0,4).map(function(j){ return j.id; }); pinta(); } sorte(); confTela("🏃 Corrida","O primeiro a acertar 10 perguntas chega!",[["Toque nos nomes para escolher de 2 a 4 corredores",lg],["",bt("tb","🎲 Sortear os corredores",sorte)],segTema(),segNivel()],function(){ if(sel.length<2){ tFalta(2); return; } var l={}; sel.forEach(function(k,i){ l[k]=i; }); corrida(l); }); }
+function corrida(l){
+  puxaIni("corrida",l); var p=h("div","pista"),cs={},bar=h("div","tbar",[h("i")]),num=h("b"),q=R.q; Object.keys(l).forEach(function(k){ var c=h("div","c",[h("i","",BIC[l[k]]),h("b","",S.jog[k].n)]); c.style.setProperty("--x",0); cs[k]=c; p.appendChild(h("div","raia",[c])); });
+  tela("🏃 Corrida",[p,h("div","rel",[num,bar])],[["Encerrar agora",function(){ fim(); }]]); contagem(function(){ cronometro(bar.firstChild,num,R.ini,R.ms); }); R.che={};
+  R.novo=function(id){ cs[id].style.setProperty("--x",Math.min(1,R.k[id]/10)); som("clique"); R.che[id]=agora(); if(R.k[id]>=10) depois(fim,700); }; depois(fim,5000+R.ms+900);
+  function fim(){ if(!R||R.q!==q||R.f!=="puxa") return; var o=Object.keys(l).filter(function(k){ return S.jog[k]; }).sort(function(a,b){ return Math.min(10,R.k[b]||0)-Math.min(10,R.k[a]||0)||(R.che[a]||9e15)-(R.che[b]||9e15); }),pr=[500,300,200,100]; puxaFim(function(j){ var i=o.indexOf(j.id); return i>=0&&R.k[j.id]?pr[i]:0; },R.k[o[0]]?S.jog[o[0]].n+" venceu!":"Ninguém saiu do lugar!",o.map(function(k,i){ return (i+1)+"º "+S.jog[k].n; }).join("   ·   ")); }
+}
+function puxaFim(val,tit,sub){ limpa(); R.f="fim"; var g={},m={}; jogs().forEach(function(j){ g[j.id]=val(j); j.p+=g[j.id]; }); var ps=pos(); jogs().forEach(function(j){ if(R.lados[j.id]!=null) m[j.id]=[g[j.id]>0?1:0,g[j.id],j.p,ps[j.id]]; }); publica({f:"puxaf",tipo:R.tipo,q:R.q,txt:tit,r:m}); som("vitoria"); festa(); narra(tit,{espera:900}); var d=h("div","painel",[h("h3","","Placar")]); ranking(d,6,g); var t=R.tipo; tela("",[h("div","resu",[h("div","conf",[h("div","gr vez",tit),h("div","exp",sub)]),d])],[["Outra brincadeira ▶",tMenu,"p"],["De novo",t==="cabo"?cfCabo:cfCorrida]]); }
+/* ---- pódio ---- */
+function tPodio(){
+  limpa(); R=null; var o=ordem(),ps=pos(),m={}; o.forEach(function(j){ m[j.id]=[2,0,j.p,ps[j.id]]; }); publica({f:"fim",r:m}); var d=h("div","podio"),al=[19,15,12],me=["🥇","🥈","🥉"],cor=["#fde047","#d1d5db","#fdba74"]; [1,0,2].forEach(function(i){ var j=o[i]; if(!j) return; var bl=h("div","bl",[me[i],h("small","",j.p+" pontos")]); bl.style.height="calc(var(--u)*"+al[i]+")"; bl.style.background=cor[i]; var g=h("div","deg",[h("div","n",j.n),bl]); g.style.animationDelay=[2.4,1.2,.2][i]+"s"; d.appendChild(g); });
+  var e=S.eqs?eqPts()[0]:null; tela("",[h("div","gr pg",e?"🏆 Equipe campeã: "+EQ[e.i]+"!":PAC.campeoes||"🏆 Os campeões da gincana!"),d],[["Voltar ao menu",tMenu],["Zerar os pontos",function(){ if(!conf2(this)) return; jogs().forEach(function(j){ j.p=0; }); salva(); tSala(); envia(jogs().map(pessoal)); }],["Encerrar a sala",function(){ if(!conf2(this)) return; limpa(); envia([[PAC.c+S.cod,"e",{f:"tchau"}]]); T.rede.fecha(); T.rede=null; clearInterval(T.rep); S=null; lsSet(PAC.c+"sala",""); modo("inicio"); casa(); },"r"]]);
+  depois(function(){ festa(); som("vitoria"); },3000); if(o[0]) narra(["Em primeiro lugar: "+o[0].n+"!",e?"A equipe campeã é a "+EQ[e.i]+"!":""].filter(Boolean),{espera:3300});
+}
+function conf2(b){ if(b.dataset.c) return true; b.dataset.c=1; var t=b.textContent; b.textContent="Tem certeza?"; setTimeout(function(){ if(b.isConnected){ delete b.dataset.c; b.textContent=t; } },3000); return false; }
+document.addEventListener("keydown",function(e){ if($("tv").hidden||e.repeat||!T.prin||!T.prin.isConnected||document.activeElement&&document.activeElement.tagName==="BUTTON"&&document.activeElement!==document.body&&e.key!=="PageDown"&&e.key!=="ArrowRight") return; if(e.key===" "||e.key==="Enter"||e.key==="PageDown"||e.key==="ArrowRight"){ e.preventDefault(); T.prin.click(); } });
+/* ===== minhas perguntas ===== */
+function paraTexto(l){ return l.map(function(q){ return [q[1],"*"+q[2],q[3],q[4],q[5]].join("\n"); }).join("\n\n"); }
+function deTexto(t){ var ok=[],ruim=0; t.replace(/\r/g,"").split(/\n\s*\n/).forEach(function(b){ var l=b.split("\n").map(function(x){ return x.trim(); }).filter(Boolean); if(!l.length) return; var p=l.shift().slice(0,160),c=l.filter(function(x){ return x[0]==="*"; }).map(function(x){ return x.slice(1).trim(); }),e=l.filter(function(x){ return x[0]!=="*"; }); if(p&&c.length===1&&c[0]&&e.length===3) ok.push([1,p,c[0].slice(0,60),e[0].slice(0,60),e[1].slice(0,60),e[2].slice(0,60),""]); else ruim++; }); return {ok:ok,ruim:ruim}; }
+function editor(){
+  modo("editor"); pararNarra(); var l=meusQ(),cs=["Pergunta","Resposta certa","Resposta errada","Outra errada","Outra errada"].map(function(t,i){ var a=h(i?"input":"textarea"); a.maxLength=i?60:160; if(!i) a.style.minHeight="76px"; return {el:a,lb:h("label","campo",[t,a])}; }),msg=h("div","erro"),lista=h("div"),tx=h("textarea"),arq=h("input"); arq.type="file"; arq.accept=".txt,text/plain"; arq.hidden=true; lista.style.cssText="display:grid;gap:8px"; tx.placeholder="Quem construiu a arca?\n*Noé\nDavi\nMoisés\nPedro"; tx.setAttribute("aria-label","Colar várias perguntas");
+  function guarda(){ js(PAC.perg,l); pinta(); }
+  function junta(t){ var r=deTexto(t); l=l.concat(r.ok.filter(function(q){ return !l.some(function(z){ return z[1]===q[1]; }); })); guarda(); msg.textContent=r.ok.length+(r.ok.length===1?" pergunta lida.":" perguntas lidas.")+(r.ruim?" "+r.ruim+" com formato errado: confira se tem uma resposta com * e três sem.":""); return r; }
+  function pinta(){ poe(lista,[h("h2","",l.length?l.length+(l.length===1?" pergunta guardada":" perguntas guardadas"):"Nenhuma pergunta guardada ainda")].concat(l.map(function(q,i){ return h("div","pq",[h("div","",[q[1],h("small","","✔ "+q[2])]),(function(){ var b=bt("","🗑️",function(){ l.splice(i,1); guarda(); }); b.setAttribute("aria-label","Apagar: "+q[1]); return b; })()]); }))); }
+  arq.addEventListener("change",function(){ var f=arq.files[0]; if(f) f.text().then(junta); arq.value=""; });
+  poe($("editor"),[h("div","caixa",[h("h2","","✏️ Nova pergunta")].concat(cs.map(function(c){ return c.lb; }),[bt("big-btn","Guardar pergunta",function(){ var v=cs.map(function(c){ return c.el.value.replace(/\s+/g," ").trim(); }); if(v.some(function(x){ return !x; })){ msg.textContent="Preencha a pergunta e as quatro respostas."; return; } if(new Set(v.slice(1).map(norm)).size!==4){ msg.textContent="As quatro respostas precisam ser diferentes."; return; } l.push([1].concat(v,"")); guarda(); cs.forEach(function(c){ c.el.value=""; }); msg.textContent="Guardada!"; som("certo"); cs[0].el.focus(); }),msg])),
+    lista,h("div","caixa",[h("h2","","📋 Várias de uma vez"),h("p","","Escreva a pergunta e as quatro respostas, uma por linha. Coloque * na certa e pule uma linha entre as perguntas."),tx,bt("sec-btn","Ler o texto acima",function(){ if(junta(tx.value).ok.length) tx.value=""; window.scrollTo(0,0); })]),
+    h("div","caixa",[h("h2","","💻 Levar para outro computador"),h("p","","As perguntas ficam guardadas só neste aparelho. Baixe o arquivo aqui e abra no computador do telão."),h("div","dupla",[bt("sec-btn","⬇️ Baixar arquivo",function(){ if(!l.length){ msg.textContent="Não há perguntas para baixar."; window.scrollTo(0,0); return; } var a=h("a"); a.href=URL.createObjectURL(new Blob([paraTexto(l)],{type:"text/plain"})); a.download="perguntas da gincana.txt"; a.click(); }),bt("sec-btn","📂 Abrir arquivo",function(){ arq.click(); })]),arq]),bt("big-btn","Voltar",function(){ modo("inicio"); casa(); })]); pinta();
+}
+/* ===== começo ===== */
+function casa(){ var v=jl(PAC.c+"sala",null),b=$("voltarSala"); b.hidden=!(v&&v.cod&&agora()-v.t<432e5); if(!b.hidden) b.textContent="Voltar para a sala "+v.cod; }
+$("entrar").addEventListener("click",function(){ som("clique"); cEntra(); }); ["cod","nome"].forEach(function(i){ $(i).addEventListener("keydown",function(e){ if(e.key==="Enter") cEntra(); }); });
+$("abrirTv").addEventListener("click",function(){ som("clique"); tAbre(null); }); $("voltarSala").addEventListener("click",function(){ tAbre(jl(PAC.c+"sala",null)); }); $("abrirEd").addEventListener("click",editor);
+(function(){ $("nome").value=cleanName(lsGet(NAME_KEY)||""); casa(); if(location.hash==="#manual"){ $("manual").open=true; setTimeout(function(){ $("manual").scrollIntoView(); },100); } var m=/[?&]s=(\d{4})/.exec(location.search); if(m){ $("cod").value=m[1]; $("cpCod").hidden=true; $("cxTv").hidden=true; $("manual").hidden=true; document.querySelector("#cxEntrar h2").textContent="📱 Sala "+m[1]; var u=jl(PAC.c+"ultima",null); if(u&&u.c===m[1]&&agora()-u.t<216e5){ $("nome").value=u.n; cEntra(); } } })();
+window.__gin=function(){ return R; };
+
+})();
+</script>
+<!-- Instalar como aplicativo -->
+<style>
+#installWrap button{display:inline-block;margin-top:8px;background:#6d28d9;color:#fff;border:none;border-radius:99px;min-height:44px;padding:8px 20px;font-weight:800;font-size:.95rem;text-decoration:none;cursor:pointer}
+#instBox{position:fixed;inset:0;z-index:10001;background:rgba(5,6,15,.82);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}#instBox.on{display:flex}
+#instCard{max-width:400px;width:100%;max-height:90vh;overflow:auto;box-sizing:border-box;background:#141634;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px 20px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;text-align:center}
+#instCard img{width:88px;height:88px;border-radius:20px;display:block;margin:0 auto 10px}#instCard h2{margin:0 0 6px;font-size:21px;line-height:1.25;color:#fff}#instCard p{margin:0;color:#fff}
+#instCard ol{margin:12px 0 0;padding-left:24px;text-align:left}#instCard li{margin:6px 0}
+#instCard button{display:block;width:100%;min-height:50px;margin-top:12px;border:0;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}#instJa{background:linear-gradient(135deg,#ff6ec7,#ffd166);color:#1a0b2e}#instNao{background:#2a2d5c;color:#fff}#instCard [hidden]{display:none}
+</style>
+<div id="instBox" role="dialog" aria-modal="true" aria-labelledby="instTit"><div id="instCard"><img src="icons/icon-192.png" alt="" width="88" height="88"><h2 id="instTit">Instalar Desafio da Turma</h2><p id="instTxt"></p><ol id="instPassos" hidden></ol><button id="instJa" type="button" hidden>📲 Instalar agora</button><button id="instNao" type="button">Agora não</button></div></div>
+<script>
+(function(){
+  var $=function(i){ return document.getElementById(i); },wrap=$('installWrap'),btn=$('installBtn'),box=$('instBox'),ua=navigator.userAgent,HUB=false,deferred=null,feito=false,espera=false;
+  if(!wrap||!btn) return;
+  if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone){ document.documentElement.classList.add('instalado'); return; }
+  var ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);
+  function passos(){
+    if(/Claude\//.test(ua)||/FBAN|FBAV|Instagram|WhatsApp|; wv\)/i.test(ua)) return ['Este navegador não instala aplicativos.',[ios?'Abra este endereço no Safari.':'Abra este endereço no Chrome ou no Edge.','Toque em Instalar outra vez.']];
+    if(ios) return ['No iPhone e no iPad é assim:',['Toque no botão Compartilhar (o quadrado com a seta para cima).','Escolha Adicionar à Tela de Início.','Toque em Adicionar.']];
+    if(android) return ['Pelo menu do navegador:',['Toque nos três pontinhos ⋮, no canto da tela.','Escolha Instalar aplicativo ou Adicionar à tela inicial.','Se aparecer Abrir, ele já está instalado.']];
+    if(/Firefox\//.test(ua)) return ['O Firefox não instala este aplicativo.',['Abra este endereço no Microsoft Edge ou no Chrome.','Clique em Instalar outra vez.']];
+    if(/Macintosh/.test(ua)&&/Safari\//.test(ua)&&!/Chrome|Edg/.test(ua)) return ['No Safari do Mac é assim:',['Abra o menu Arquivo.','Escolha Adicionar ao Dock.']];
+    return ['Pelo navegador:',['Clique no ícone de instalar, no fim da barra de endereço.','Confirme em Instalar.','Se aparecer Abrir no aplicativo, ele já está instalado.']];
+  }
+  function pinta(){
+    var t=$('instTxt'),l=$('instPassos'),j=$('instJa'); j.hidden=true; l.hidden=true; l.textContent='';
+    if(feito){ $('instTit').textContent='Pronto!'; t.textContent='Desafio da Turma já está no seu aparelho. Procure o ícone junto com os seus aplicativos.'; $('instNao').textContent='Fechar'; return; }
+    if(deferred){ t.textContent=HUB?'Fica com todos os jogos num aplicativo só. Quer também um ícone para cada jogo? Instale os jogos separados primeiro.':'O jogo vira um aplicativo, com ícone próprio, e funciona sem internet.'; j.hidden=false; return; }
+    if(espera){ t.textContent='Preparando...'; return; }
+    var p=passos(); t.textContent=p[0]; if(!HUB&&!ios&&/menu|navegador:/.test(p[0])) p[1].push('Se você já tem o aplicativo Joguinhos, este jogo já está dentro dele.'); p[1].forEach(function(x){ var i=document.createElement('li'); i.textContent=x; l.appendChild(i); }); l.hidden=false;
+  }
+  function abre(){ if(!deferred&&!feito&&!ios){ espera=true; setTimeout(function(){ espera=false; pinta(); },2500); } pinta(); box.classList.add('on'); $('instNao').focus(); }
+  function fecha(){ box.classList.remove('on'); if(location.hash==='#instalar') history.replaceState(null,'',location.pathname+location.search); }
+  btn.textContent=HUB?'📲 Instalar no aparelho':'📲 Instalar este jogo'; wrap.hidden=false;
+  btn.addEventListener('click',abre); $('instNao').addEventListener('click',fecha); box.addEventListener('click',function(e){ if(e.target===box) fecha(); });
+  document.addEventListener('keydown',function(e){ if(box.classList.contains('on')){ e.stopPropagation(); if(e.key==='Escape') fecha(); } },true);
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; feito=false; pinta(); });
+  $('instJa').addEventListener('click',function(){ var d=deferred; if(!d) return; deferred=null; d.prompt(); d.userChoice.then(function(r){ if(r.outcome==='accepted'){ feito=true; pinta(); } else fecha(); }); });
+  window.addEventListener('appinstalled',function(){ feito=true; wrap.hidden=true; pinta(); });
+  if(location.hash==='#instalar') abre();
+  window.addEventListener('hashchange',function(){ if(location.hash==='#instalar') abre(); });
+})();
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
+
+<!-- Ajuda: Como jogar -->
+<style>
+#ajudaBox{position:fixed;inset:0;z-index:9999;background:rgba(5,6,15,.82);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#ajudaBox.on{display:flex}
+#ajudaCard{max-width:440px;width:100%;max-height:88vh;overflow:auto;background:#141634;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:20px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;text-align:left}
+#ajudaCard h2{margin:0 0 6px;font-size:20px}
+#ajudaCard h3{margin:14px 0 4px;font-size:14px;color:#ffd166;text-transform:uppercase;letter-spacing:.04em}
+#ajudaCard p{margin:0}
+#ajudaCard ul{margin:0;padding-left:20px}
+#ajudaCard li{margin:2px 0}
+#ajudaFechar{margin-top:16px;width:100%;padding:11px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff6ec7,#ffd166);color:#1a0b2e;font-weight:800;font-size:15px;cursor:pointer}
+</style>
+<div id="ajudaBox" role="dialog" aria-modal="true" aria-labelledby="ajudaTit"><div id="ajudaCard">
+<h2 id="ajudaTit">Como jogar: Desafio da Turma</h2>
+<p>Jogar em grupo: o telão mostra o jogo e cada pessoa usa o próprio celular.</p>
+<h3>No computador</h3><ul><li>Abra o telão no computador ligado ao projetor.</li><li>As pessoas entram com o QR Code ou com o número da sala.</li><li>Escolha a brincadeira e clique em Começar. A barra de espaço avança.</li></ul>
+<h3>No celular</h3><ul><li>Aponte a câmera para o QR Code do telão, ou digite o número da sala.</li><li>Escreva o seu nome e toque em Entrar.</li><li>Responda pelos botões do celular.</li></ul>
+<h3>Dicas</h3><ul><li>Todos precisam de internet, no Wi-Fi ou nos dados do celular.</li><li>Se a internet cair, é só esperar: você volta para o mesmo lugar, com os mesmos pontos.</li><li>O manual completo está na tela inicial, em Como jogar.</li><li>O botão 📢 liga e desliga a narração.</li></ul>
+<button id="ajudaFechar">Entendi</button>
+</div></div>
+<script>
+(function(){var b=document.getElementById('ajudaBtn'),bx=document.getElementById('ajudaBox');
+function abre(e){if(e){e.stopPropagation();}bx.classList.add('on');}
+function fecha(){bx.classList.remove('on');}
+b.addEventListener('click',abre);
+document.getElementById('ajudaFechar').addEventListener('click',fecha);
+bx.addEventListener('click',function(e){if(e.target===bx)fecha();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bx.classList.contains('on'))fecha();});
+})();
+</script>
+
+</body>
+</html>

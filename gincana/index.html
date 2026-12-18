@@ -103,7 +103,7 @@ body.mtv,body.mcel{padding:0;gap:0}body.mtv>header,body.mtv>footer,body.mcel>hea
 .lobby{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*4);align-items:center}.qrb{background:#fff;color:#14152e;border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.6);text-align:center;font-weight:800;width:calc(var(--u)*32)}.qrb svg{display:block;width:100%;height:auto}.qrb .sn{font-family:var(--font-display);font-size:calc(var(--u)*6);line-height:1;letter-spacing:.08em}.qrb small{font-size:calc(var(--u)*1.35);display:block;overflow-wrap:anywhere;line-height:1.3}
 .nomes{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8);align-content:flex-start;max-height:calc(var(--u)*27);overflow:auto;margin-top:calc(var(--u)*1.5)}.nm{border:none;background:#34387a;color:#fff;border-radius:99px;padding:.3em .9em;font-weight:800;font-size:calc(var(--u)*1.9);cursor:pointer;animation:pop .3s}.nm.off{opacity:.4}.nm.on{outline:4px solid #fde047}@keyframes pop{from{transform:scale(.3);opacity:0}}
 .e0{background:#1d4ed8!important}.e1{background:#be123c!important}.e2{background:#15803d!important}.e3{background:#b45309!important}
-.menu{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*1.4)}.mc{border:3px solid #444a95;border-radius:calc(var(--u)*2);background:#1f2252;color:#fff;padding:calc(var(--u)*1.8) calc(var(--u)*1);cursor:pointer;font-weight:700;font-size:calc(var(--u)*1.4);line-height:1.3;display:flex;flex-direction:column;gap:.5em;align-items:center;text-align:center}.mc:hover,.mc:focus-visible{border-color:#fde047;background:#2c3070}.mc b{font-size:calc(var(--u)*5);line-height:1.1;font-weight:400}.mc strong{font-family:var(--font-display);font-size:calc(var(--u)*2.1);line-height:1.1}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u)*17),1fr));gap:calc(var(--u)*1.4)}.mc{border:3px solid #444a95;border-radius:calc(var(--u)*2);background:#1f2252;color:#fff;padding:calc(var(--u)*1.8) calc(var(--u)*1);cursor:pointer;font-weight:700;font-size:calc(var(--u)*1.4);line-height:1.3;display:flex;flex-direction:column;gap:.5em;align-items:center;text-align:center}.mc:hover,.mc:focus-visible{border-color:#fde047;background:#2c3070}.mc b{font-size:calc(var(--u)*5);line-height:1.1;font-weight:400}.mc strong{font-family:var(--font-display);font-size:calc(var(--u)*2.1);line-height:1.1}
 .conf{display:grid;gap:calc(var(--u)*1);justify-items:center}.conf h3{font-size:calc(var(--u)*1.7);font-weight:800;color:#c7cdfb}.lin{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8);justify-content:center}
 .pg{font-size:calc(var(--u)*4.1)}.pg.l{font-size:calc(var(--u)*3.2)}.alts{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.4)}.alt{border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.2) calc(var(--u)*1.6);display:flex;align-items:center;gap:calc(var(--u)*1.4);font-weight:800;font-size:calc(var(--u)*2.7);line-height:1.15;min-height:calc(var(--u)*8.4);transition:opacity .3s}.alt i{width:calc(var(--u)*5);height:calc(var(--u)*5);font-size:calc(var(--u)*3.2)}.alt .qt{margin-left:auto;background:#fff;color:#14152e;border-radius:99px;padding:0 .6em;font-size:.8em}.alt.fora{opacity:.28}.alt.certa{outline:calc(var(--u)*.6) solid #fde047}
 .rel{display:flex;align-items:center;gap:calc(var(--u)*1.6)}.rel .tbar{flex:1;height:calc(var(--u)*1.4);background:#2b2f63}.rel b{font-family:var(--font-display);font-size:calc(var(--u)*3.4);min-width:2em;text-align:center;font-variant-numeric:tabular-nums}.rel span{font-weight:800;white-space:nowrap}
@@ -125,6 +125,8 @@ body.mtv,body.mcel{padding:0;gap:0}body.mtv>header,body.mtv>footer,body.mcel>hea
 @media(max-width:760px){.lobby,.resu{grid-template-columns:1fr}.menu{grid-template-columns:1fr 1fr}#tv{height:auto;min-height:100dvh;overflow:auto;--u:1.7vw}.qrb{margin:0 auto;width:60vw}}
 @media(prefers-reduced-motion:reduce){.alarme,.conf-p{animation:none}}
 .manual{gap:8px;line-height:1.45}.manual summary{font-family:var(--font-display);font-weight:800;font-size:1.15rem;cursor:pointer;min-height:40px;display:flex;align-items:center}.manual h3{font-family:var(--font-display);font-size:1.05rem;margin-top:8px}.manual p,.manual li{color:var(--text)!important;font-weight:600;font-size:.95rem}.manual ol,.manual ul{padding-left:22px;display:grid;gap:4px}
+.kV{background:#15803d}.kF{background:#b91c1c}.cops.duas{grid-template-columns:1fr 1fr;max-height:300px}.cops.duas .cop{flex-direction:column;justify-content:center;text-align:center;font-size:1.3rem}.cops.duas .cop i{width:56px;height:56px;font-size:2rem}
+.numin{font-family:var(--font-display);font-weight:800;font-size:2.6rem;text-align:center;padding:10px;border-radius:18px;border:3px solid var(--accent);background:var(--panel);color:var(--text);width:100%;min-width:0}
 .icon-btn.desl{opacity:.45;position:relative}.icon-btn.desl::after{content:"";position:absolute;left:7px;right:7px;top:50%;height:3px;border-radius:3px;background:var(--bad);transform:rotate(-45deg)}
 @media(max-width:430px){.hbtns{gap:5px}.icon-btn{width:38px;height:40px}h1{font-size:1.1rem}}@media(max-width:345px){.hbtns{gap:3px}.icon-btn{width:36px}h1{font-size:.98rem}}
 .ouvir-jogo{align-self:center;justify-self:center;border:2px solid var(--line);background:var(--panel);border-radius:99px;min-height:44px;padding:6px 18px;font-weight:800;font-size:.95rem;cursor:pointer;margin:0 auto}
@@ -175,6 +177,8 @@ body.mtv,body.mcel{padding:0;gap:0}body.mtv>header,body.mtv>footer,body.mcel>hea
     <h3>As brincadeiras</h3>
     <p><b>🧠 Quiz:</b> a pergunta aparece no telão e as quatro respostas, no celular. Todos respondem ao mesmo tempo. Quem acerta ganha de 500 a 1.000 pontos: quanto mais rápido, mais pontos. O mais rápido de todos ganha mais 100. Dá para escolher o assunto, a dificuldade, quantas perguntas e o tempo.</p>
     <p><b>🕵️ Quem Sou Eu?:</b> um personagem da Bíblia dá quatro dicas, uma a cada 8 segundos, da mais difícil para a mais fácil. Cada um só pode responder uma vez. Quem acerta antes ganha mais.</p>
+    <p><b>✅ Verdadeiro ou Falso:</b> aparece uma frase no telão, e cada um toca em Verdadeiro ou Falso no celular. Quem acerta mais rápido ganha mais pontos. O tempo é curto: de 5 a 20 segundos.</p>
+    <p><b>🎯 Mais Perto Ganha:</b> a resposta é um número, e cada um digita o seu palpite no celular. Quem acerta em cheio ganha 1.000 pontos. Os três mais perto ganham 700, 500 e 300, e quem chegar a menos de 10% da resposta ganha 100.</p>
     <p><b>🔴 Aperte o Botão:</b> a pergunta aparece no telão (ou o apresentador fala na hora). Quando o botão ficar vermelho no celular, quem apertar primeiro responde em voz alta. O apresentador clica em <b>Acertou</b> (+500 pontos) ou <b>Errou</b>, e a vez passa para o próximo mais rápido.</p>
     <p><b>🪢 Cabo de Guerra:</b> dois lados, Azul e Vermelho (com 2 equipes, são as próprias equipes). Cada pessoa recebe perguntas no próprio celular, e cada acerto puxa a corda. Vence o lado que puxar a corda até o fim ou estiver na frente quando o tempo acabar (1 minuto e meio). Cada um do lado vencedor ganha 300 pontos.</p>
     <p><b>🏃 Corrida:</b> de 2 a 4 corredores, escolhidos pelo apresentador ou sorteados. Cada acerto no celular faz o bichinho andar. Ganha quem acertar 10 primeiro. Pontos: 500, 300, 200 e 100. Quem não corre, torce.</p>
@@ -510,6 +514,7 @@ biblia:[
 [3,"Qual rainha arriscou a vida para salvar o seu povo?","Ester","Rute","Débora","Jezabel","Ester falou com o rei da Pérsia para salvar os judeus."],
 [3,"Em qual rio Jesus foi batizado?","Jordão","Nilo","Eufrates","Tigre","João Batista batizou Jesus no rio Jordão."]]
 };
+
 /* perguntas a mais para a gincana: [nível, pergunta, certa, errada, errada, errada, explicação] */
 BANCO.biblia=BANCO.biblia.concat([
 [1,"Quem foi o primeiro homem criado por Deus?","Adão","Abel","Noé","Abraão","Está em Gênesis 2."],
@@ -608,6 +613,178 @@ var QUEM=[
 ["Maria Madalena","m",["Jesus me libertou de sete demônios.","Eu estava perto da cruz.","Pensei que Jesus ressuscitado era o jardineiro.","Fui das primeiras a ver o túmulo vazio."]],
 ["Marta","m",["Eu morava em Betânia.","Jesus disse que eu andava preocupada com muitas coisas.","Eu servia a casa enquanto a minha irmã ouvia Jesus.","Sou irmã de Maria e de Lázaro."]]
 ];
+
+/* ===== conteúdo de igreja: Verdadeiro ou Falso, números e livros da Bíblia ===== */
+var BANCO=BANCO||{};
+/* Verdadeiro ou Falso: [nível, frase, "V" ou "F", explicação] */
+BANCO.vfb=[
+[1,"Noé construiu uma arca antes do dilúvio.","V","Deus mandou Noé construir a arca, em Gênesis 6."],
+[1,"Davi venceu o gigante Golias com uma espada.","F","Davi usou uma funda e uma pedra."],
+[1,"Jesus nasceu em Belém.","V","Mateus 2 conta que Jesus nasceu em Belém da Judeia."],
+[1,"Jonas foi engolido por um leão.","F","Jonas foi engolido por um grande peixe."],
+[1,"Moisés recebeu os Dez Mandamentos.","V","Ele recebeu as tábuas no monte Sinai."],
+[1,"Adão e Eva viviam no jardim do Éden.","V","Está em Gênesis 2."],
+[1,"Jesus escolheu 10 apóstolos.","F","Jesus escolheu 12 apóstolos."],
+[1,"Daniel foi jogado na cova dos leões.","V","E Deus fechou a boca dos leões."],
+[1,"A Bíblia começa com o livro de Gênesis.","V","Gênesis quer dizer origem, começo."],
+[1,"Pedro era carpinteiro antes de seguir Jesus.","F","Pedro era pescador."],
+[1,"Jesus ressuscitou no terceiro dia.","V","O túmulo foi encontrado vazio no primeiro dia da semana."],
+[1,"Maria era a mãe de João Batista.","F","A mãe de João Batista era Isabel."],
+[1,"Jesus transformou água em vinho num casamento.","V","Foi em Caná da Galileia, o primeiro milagre."],
+[1,"No dilúvio, choveu por 7 dias e 7 noites.","F","Choveu 40 dias e 40 noites."],
+[1,"Sansão tinha uma força muito grande.","V","A força dele vinha de Deus."],
+[1,"Abraão foi o primeiro rei de Israel.","F","O primeiro rei foi Saul."],
+[1,"O último livro da Bíblia é Apocalipse.","V","Apocalipse fecha o Novo Testamento."],
+[1,"Jesus andou sobre as águas.","V","Está em Mateus 14."],
+[1,"Caim e Abel eram filhos de Noé.","F","Caim e Abel eram filhos de Adão e Eva."],
+[1,"José foi vendido pelos próprios irmãos.","V","Ele foi levado para o Egito."],
+[2,"A Bíblia tem 66 livros.","V","São 39 no Antigo Testamento e 27 no Novo."],
+[2,"O Novo Testamento tem 39 livros.","F","O Novo Testamento tem 27 livros. O Antigo é que tem 39."],
+[2,"Saulo e Paulo são a mesma pessoa.","V","Saulo era o nome dele antes de se converter."],
+[2,"Lázaro era irmão de Marta e Maria.","V","Eles moravam em Betânia."],
+[2,"Josué levou o povo pelo mar Vermelho.","F","Quem abriu o mar Vermelho foi Moisés. Josué atravessou o rio Jordão."],
+[2,"Jesus foi batizado no rio Jordão.","V","Quem o batizou foi João Batista."],
+[2,"Zaqueu subiu numa árvore para ver Jesus.","V","Ele era baixinho, em Lucas 19."],
+[2,"Os muros de Jericó caíram no primeiro dia de marcha.","F","Os muros caíram no sétimo dia."],
+[2,"Salomão pediu riquezas a Deus.","F","Salomão pediu sabedoria, e Deus também lhe deu riquezas."],
+[2,"Rute era moabita.","V","Ela era de Moabe e foi fiel à sogra, Noemi."],
+[2,"O povo de Israel comeu maná no deserto.","V","O maná caía do céu todas as manhãs."],
+[2,"Judas Iscariotes traiu Jesus por 30 moedas de prata.","V","Está em Mateus 26."],
+[2,"Elias subiu ao céu num carro de fogo.","V","Foi num redemoinho, em 2 Reis 2."],
+[2,"Paulo escreveu o livro de Apocalipse.","F","O Apocalipse foi escrito por João."],
+[2,"Gideão venceu os midianitas com 300 homens.","V","Deus foi diminuindo o exército até sobrarem 300."],
+[2,"Ester foi rainha do Egito.","F","Ester foi rainha da Pérsia."],
+[2,"O bom samaritano ajudou o homem ferido na estrada.","V","É uma parábola contada em Lucas 10."],
+[2,"Tomé duvidou da ressurreição de Jesus.","V","Ele quis ver as marcas dos cravos."],
+[3,"Matusalém é o homem que mais viveu na Bíblia.","V","Ele viveu 969 anos."],
+[3,"O livro de Salmos tem 100 capítulos.","F","Salmos tem 150 capítulos."],
+[3,"Lucas era médico.","V","Paulo o chama de médico amado, em Colossenses 4."],
+[3,"Estêvão foi o primeiro mártir cristão.","V","Ele foi apedrejado, em Atos 7."],
+[3,"Débora foi juíza de Israel.","V","Está em Juízes 4."],
+[3,"O muro de Jerusalém, no tempo de Neemias, ficou pronto em 52 dias.","V","Está em Neemias 6:15."],
+[3,"Matias substituiu Pedro entre os apóstolos.","F","Matias substituiu Judas Iscariotes."],
+[3,"João estava na ilha de Patmos quando recebeu o Apocalipse.","V","Está em Apocalipse 1:9."],
+[3,"Jacó trabalhou 14 anos para casar com Raquel.","V","Foram 7 anos e mais 7."],
+[3,"Absalão era filho de Salomão.","F","Absalão era filho de Davi."],
+[3,"O livro de Ester não cita o nome de Deus.","V","É uma curiosidade bem conhecida do livro."],
+[3,"Moisés entrou na Terra Prometida.","F","Moisés viu a terra do alto do monte Nebo, mas não entrou."],
+[3,"Eliseu recebeu a capa de Elias.","V","Está em 2 Reis 2."],
+[3,"Jesus contou a parábola do filho pródigo.","V","Está em Lucas 15."]
+];
+/* Mais Perto Ganha: [nível, pergunta, valor, explicação, unidade] */
+var NUMB=[
+[1,"Quantos livros tem a Bíblia?",66,"São 39 no Antigo Testamento e 27 no Novo."],
+[1,"Quantos apóstolos Jesus escolheu?",12,"Os doze apóstolos."],
+[1,"Por quantos dias choveu no dilúvio?",40,"Foram 40 dias e 40 noites.","dias"],
+[1,"Quantos mandamentos Deus deu a Moisés?",10,"Os Dez Mandamentos, em Êxodo 20."],
+[1,"Quantos dias Jonas ficou dentro do grande peixe?",3,"Foram três dias e três noites.","dias"],
+[1,"Quantos pães o menino tinha quando Jesus alimentou a multidão?",5,"Eram 5 pães e 2 peixes."],
+[1,"Quantos dias Jesus jejuou no deserto?",40,"Está em Mateus 4.","dias"],
+[1,"Quantas vezes Pedro negou Jesus?",3,"Antes de o galo cantar."],
+[1,"Quantas pragas caíram sobre o Egito?",10,"Estão em Êxodo 7 a 12."],
+[1,"Quantas tribos tinha Israel?",12,"Uma para cada filho de Jacó."],
+[2,"Quantos anos viveu Matusalém?",969,"É o homem que mais viveu na Bíblia.","anos"],
+[2,"Quantos anos tinha Abraão quando Isaque nasceu?",100,"Está em Gênesis 21.","anos"],
+[2,"Quantos anos tinha Sara quando Isaque nasceu?",90,"Por isso ela riu da promessa.","anos"],
+[2,"Quantos livros tem o Antigo Testamento?",39,"De Gênesis a Malaquias."],
+[2,"Quantos livros tem o Novo Testamento?",27,"De Mateus a Apocalipse."],
+[2,"Quantos capítulos tem o livro de Salmos?",150,"É o livro com mais capítulos."],
+[2,"Quantos anos o povo andou pelo deserto?",40,"Até chegar à Terra Prometida.","anos"],
+[2,"Com quantos homens Gideão venceu os midianitas?",300,"Está em Juízes 7.","homens"],
+[2,"Quantas moedas de prata Judas recebeu?",30,"Está em Mateus 26.","moedas"],
+[2,"Quantos dias Lázaro ficou no túmulo antes de Jesus chegar?",4,"Está em João 11.","dias"],
+[2,"Quantos cestos sobraram quando Jesus alimentou os cinco mil?",12,"Doze cestos cheios.","cestos"],
+[2,"Quantos homens foram alimentados com 5 pães e 2 peixes?",5000,"Sem contar mulheres e crianças.","homens"],
+[2,"Quantas ovelhas tinha o pastor da parábola da ovelha perdida?",100,"Ele deixou 99 para buscar uma.","ovelhas"],
+[3,"Quantos anos viveu Adão?",930,"Está em Gênesis 5:5.","anos"],
+[3,"Quantos anos tinha Noé quando começou o dilúvio?",600,"Está em Gênesis 7:6.","anos"],
+[3,"Quantos versículos tem o Salmo 119?",176,"É o maior capítulo da Bíblia.","versículos"],
+[3,"Quantas pessoas se converteram no dia de Pentecostes?",3000,"Está em Atos 2:41.","pessoas"],
+[3,"Em quantos dias o muro de Jerusalém foi reconstruído no tempo de Neemias?",52,"Está em Neemias 6:15.","dias"],
+[3,"Quantos capítulos tem o livro de Gênesis?",50,"Termina com a morte de José."],
+[3,"Quantos capítulos tem o livro de Apocalipse?",22,"É o último livro da Bíblia."],
+[3,"Quantos anos Davi reinou?",40,"Sete anos em Hebrom e 33 em Jerusalém.","anos"],
+[3,"Quantos anos Jacó trabalhou para casar com Raquel?",14,"Foram 7 anos e mais 7.","anos"],
+[3,"Quantos provérbios Salomão falou, segundo 1 Reis 4?",3000,"E os cânticos dele foram 1.005.","provérbios"],
+[3,"Quantos anos a mais de vida Deus deu ao rei Ezequias?",15,"Está em 2 Reis 20.","anos"],
+[3,"Quantos côvados de comprimento tinha a arca de Noé?",300,"Está em Gênesis 6:15.","côvados"],
+[3,"Jesus disse para perdoar setenta vezes sete. Quanto dá essa conta?",490,"Mas a ideia é perdoar sempre!","vezes"]
+];
+/* ===== Livros da Bíblia: as perguntas são criadas a partir da lista ===== */
+var LIVROS=[["Gênesis","Pentateuco"],["Êxodo","Pentateuco"],["Levítico","Pentateuco"],["Números","Pentateuco"],["Deuteronômio","Pentateuco"],
+["Josué","Históricos"],["Juízes","Históricos"],["Rute","Históricos"],["1 Samuel","Históricos"],["2 Samuel","Históricos"],["1 Reis","Históricos"],["2 Reis","Históricos"],["1 Crônicas","Históricos"],["2 Crônicas","Históricos"],["Esdras","Históricos"],["Neemias","Históricos"],["Ester","Históricos"],
+["Jó","Poéticos"],["Salmos","Poéticos"],["Provérbios","Poéticos"],["Eclesiastes","Poéticos"],["Cantares","Poéticos"],
+["Isaías","Profetas maiores"],["Jeremias","Profetas maiores"],["Lamentações","Profetas maiores"],["Ezequiel","Profetas maiores"],["Daniel","Profetas maiores"],
+["Oseias","Profetas menores"],["Joel","Profetas menores"],["Amós","Profetas menores"],["Obadias","Profetas menores"],["Jonas","Profetas menores"],["Miqueias","Profetas menores"],["Naum","Profetas menores"],["Habacuque","Profetas menores"],["Sofonias","Profetas menores"],["Ageu","Profetas menores"],["Zacarias","Profetas menores"],["Malaquias","Profetas menores"],
+["Mateus","Evangelhos"],["Marcos","Evangelhos"],["Lucas","Evangelhos"],["João","Evangelhos"],["Atos","Histórico do Novo Testamento"],
+["Romanos","Cartas de Paulo"],["1 Coríntios","Cartas de Paulo"],["2 Coríntios","Cartas de Paulo"],["Gálatas","Cartas de Paulo"],["Efésios","Cartas de Paulo"],["Filipenses","Cartas de Paulo"],["Colossenses","Cartas de Paulo"],["1 Tessalonicenses","Cartas de Paulo"],["2 Tessalonicenses","Cartas de Paulo"],["1 Timóteo","Cartas de Paulo"],["2 Timóteo","Cartas de Paulo"],["Tito","Cartas de Paulo"],["Filemom","Cartas de Paulo"],
+["Hebreus","Cartas gerais"],["Tiago","Cartas gerais"],["1 Pedro","Cartas gerais"],["2 Pedro","Cartas gerais"],["1 João","Cartas gerais"],["2 João","Cartas gerais"],["3 João","Cartas gerais"],["Judas","Cartas gerais"],["Apocalipse","Profecia do Novo Testamento"]];
+var FAMOSOS=["Gênesis","Êxodo","Josué","Juízes","Rute","1 Samuel","1 Reis","Ester","Jó","Salmos","Provérbios","Eclesiastes","Isaías","Jeremias","Daniel","Jonas","Malaquias","Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","Gálatas","Efésios","Filipenses","Hebreus","Tiago","1 Pedro","Apocalipse"];
+var GRUPO={"Pentateuco":"do Pentateuco (os cinco primeiros livros)","Evangelhos":"um dos Evangelhos","Cartas de Paulo":"uma carta de Paulo","Profetas menores":"um dos profetas menores","Profetas maiores":"um dos profetas maiores","Poéticos":"um dos livros poéticos","Históricos":"um dos livros históricos do Antigo Testamento"};
+function livroN(i){ return LIVROS[i][0]; }
+function testamento(i){ return i<39?"Antigo Testamento":"Novo Testamento"; }
+function gLivros(nivel){
+  var out=[],tent=0,ix=LIVROS.map(function(x,i){ return i; }),pool=nivel===1?ix.filter(function(i){ return FAMOSOS.indexOf(LIVROS[i][0])>=0; }):ix;
+  function outros(n,ok,lista){ return sorteia((lista||ix).filter(function(i){ return ok(i); })).slice(0,n).map(livroN); }
+  while(out.length<70&&tent++<600){
+    var i=sorteia(pool)[0],tipo=sorteia(nivel===1?["test","grupo","grupo","primeiro","vf"]:nivel===2?["test","grupo","depois","antes","primeiro","vf"]:["depois","antes","grupo","primeiro","vf","test"])[0],q=null;
+    if(tipo==="test") q=[nivel,livroN(i)+" está em qual parte da Bíblia?",testamento(i),testamento(i)==="Antigo Testamento"?"Novo Testamento":"Antigo Testamento",null,null,livroN(i)+" é o "+(i<39?i+1:i-38)+"º livro do "+testamento(i)+"."];
+    if(tipo==="depois"&&i<65){ var e=outros(3,function(j){ return j!==i+1&&Math.abs(j-i)<=4; }); if(e.length===3) q=[nivel,"Qual livro vem logo depois de "+livroN(i)+"?",livroN(i+1)].concat(e,[livroN(i)+", depois "+livroN(i+1)+"."]); }
+    if(tipo==="antes"&&i>0){ var e2=outros(3,function(j){ return j!==i-1&&j!==i&&Math.abs(j-i)<=4; }); if(e2.length===3) q=[nivel,"Qual livro vem logo antes de "+livroN(i)+"?",livroN(i-1)].concat(e2,[livroN(i-1)+", depois "+livroN(i)+"."]); }
+    if(tipo==="grupo"){ var g=sorteia(Object.keys(GRUPO).filter(function(k){ return nivel>1||["Pentateuco","Evangelhos","Cartas de Paulo","Poéticos"].indexOf(k)>=0; }))[0],dentro=ix.filter(function(j){ return LIVROS[j][1]===g&&(nivel>1||FAMOSOS.indexOf(LIVROS[j][0])>=0); }),c=sorteia(dentro)[0]; if(c!=null){ var e3=outros(3,function(j){ return LIVROS[j][1]!==g; },pool); q=[nivel,"Qual destes livros é "+GRUPO[g]+"?",livroN(c)].concat(e3,[livroN(c)+" faz parte do grupo: "+g+"."]); } }
+    if(tipo==="primeiro"){ var qs=sorteia(pool).slice(0,4).sort(function(a,b){ return a-b; }); q=[nivel,"Qual destes livros aparece primeiro na Bíblia?",livroN(qs[0]),livroN(qs[1]),livroN(qs[2]),livroN(qs[3]),"A ordem é: "+qs.map(livroN).join(", ")+"."]; }
+    if(tipo==="vf"){ var errado=Math.random()<.5,gg=LIVROS[i][1],ff=sorteia(Object.keys(GRUPO).filter(function(k){ return k!==gg; }))[0]; if(GRUPO[gg]||errado){ var gr=errado?ff:gg; q=[nivel,livroN(i)+" é "+GRUPO[gr]+".",errado?"Falso":"Verdadeiro",errado?"Verdadeiro":"Falso",null,null,livroN(i)+" faz parte do grupo: "+gg+"."]; } }
+    if(q&&!out.some(function(z){ return z[1]===q[1]; })) out.push(q);
+  }
+  return out;
+}
+function gLivrosNum(nivel){ var out=[[1,"Quantos livros tem a Bíblia?",66,"São 39 no Antigo e 27 no Novo Testamento."],[1,"Quantos são os Evangelhos?",4,"Mateus, Marcos, Lucas e João."],[2,"Quantas cartas Paulo escreveu na Bíblia?",13,"De Romanos a Filemom."],[2,"Quantos livros tem o Pentateuco?",5,"De Gênesis a Deuteronômio."],[2,"Quantos são os profetas menores?",12,"De Oseias a Malaquias."]];
+  sorteia(LIVROS.map(function(x,i){ return i; }).filter(function(i){ return i>0&&(nivel>1||FAMOSOS.indexOf(LIVROS[i][0])>=0); })).slice(0,25).forEach(function(i){ out.push([nivel,"Em que posição está o livro de "+livroN(i)+", contando desde Gênesis?",i+1,livroN(i)+" é o "+(i+1)+"º livro da Bíblia."]); });
+  return sorteia(out.filter(function(q){ return q[0]<=nivel; }));
+}
+
+/* ===== Matemática: as perguntas são criadas na hora ===== */
+function rnd(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function nf(v){ return Number(v).toLocaleString("pt-BR",{maximumFractionDigits:2}); }
+function opc(c,lista,un){ un=un||""; var e=[]; lista.concat([c+1,c-1,c+10,c-10,c*2,Math.round(c/2),c+2,c-2]).forEach(function(x){ x=Math.round(x*100)/100; if(x!==c&&e.indexOf(x)<0&&e.length<3&&(c<0||x>=0)) e.push(x); }); return [nf(c)+un].concat(e.map(function(x){ return nf(x)+un; })); }
+var GMAT=[
+ function(){ var a=rnd(120,899),b=rnd(120,899); return [1,"Quanto é "+a+" + "+b+"?",opc(a+b,[a+b+100,a+b-100,a+b+1]),a+" + "+b+" = "+nf(a+b)+"."]; },
+ function(){ var a=rnd(300,999),b=rnd(101,299); return [1,"Quanto é "+a+" − "+b+"?",opc(a-b,[a-b+100,a-b-1,a+b]),a+" − "+b+" = "+(a-b)+"."]; },
+ function(){ var a=rnd(6,15),b=rnd(6,15); return [1,"Quanto é "+a+" × "+b+"?",opc(a*b,[a*b+a,a*b-b,a*(b+1)]),a+" × "+b+" = "+a*b+"."]; },
+ function(){ var b=rnd(3,12),c=rnd(4,15); return [1,"Quanto é "+b*c+" ÷ "+b+"?",opc(c,[c+1,c-1,b]),b+" × "+c+" = "+b*c+"."]; },
+ function(){ var p=[10,20,25,50][rnd(0,3)],v=rnd(2,20)*20; return [1,"Quanto é "+p+"% de "+v+"?",opc(v*p/100,[v*p/10,v-p,p]),p+"% de "+v+" = "+v+" × "+p+" ÷ 100 = "+nf(v*p/100)+"."]; },
+ function(){ var a=rnd(2,9),b=rnd(2,9),c=rnd(2,9); return [1,"Quanto é "+a+" + "+b+" × "+c+"?",opc(a+b*c,[(a+b)*c,a*b+c]),"Primeiro a multiplicação: "+b+" × "+c+" = "+b*c+". Depois soma "+a+"."]; },
+ function(){ var a=rnd(2,15); return [2,"Quanto é "+a+"²?",opc(a*a,[a*2,a*a+a,(a+1)*(a+1)]),a+"² = "+a+" × "+a+" = "+a*a+"."]; },
+ function(){ var a=rnd(4,20); return [2,"Qual é a raiz quadrada de "+a*a+"?",opc(a,[a*2,a+2,a-1]),a+" × "+a+" = "+a*a+"."]; },
+ function(){ var d=[2,3,4,5,8][rnd(0,4)],n=rnd(1,d-1),v=d*rnd(3,15); return [2,"Quanto é "+n+"/"+d+" de "+v+"?",opc(v/d*n,[v/n,v/d,v-n]),v+" ÷ "+d+" = "+v/d+", vezes "+n+" = "+v/d*n+"."]; },
+ function(){ var x=rnd(2,15),a=rnd(2,9),b=rnd(1,20); return [2,"Qual é o valor de x em "+a+"x + "+b+" = "+(a*x+b)+"?",opc(x,[x+1,x-1,a*x]),a+"x = "+(a*x+b)+" − "+b+" = "+a*x+", então x = "+x+"."]; },
+ function(){ var a=rnd(2,12),b=rnd(2,12); return [2,"Quanto é (−"+a+") × (−"+b+")?",opc(a*b,[-a*b,a+b,-(a+b)]),"Menos vezes menos dá mais: "+a*b+"."]; },
+ function(){ var a=rnd(5,20),b=rnd(21,40); return [2,"Quanto é −"+b+" + "+a+"?",opc(a-b,[b-a,-(a+b),a+b]),"−"+b+" + "+a+" = "+(a-b)+"."]; },
+ function(){ var p=[5,15,30,40,75][rnd(0,4)],v=rnd(2,20)*20; return [2,"Quanto é "+p+"% de "+v+"?",opc(v*p/100,[v*p/10,v-p,v*p/1000]),v+" × "+p+" ÷ 100 = "+nf(v*p/100)+"."]; },
+ function(){ var b=rnd(2,5),e=rnd(2,5); return [2,"Quanto é "+b+" elevado a "+e+"?",opc(Math.pow(b,e),[b*e,Math.pow(b,e-1),Math.pow(e,b)]),b+" multiplicado por ele mesmo "+e+" vezes = "+Math.pow(b,e)+"."]; },
+ function(){ var v=rnd(4,30)*10,p=[10,15,20,25][rnd(0,3)]; return [3,"Um produto de R$ "+v+" teve aumento de "+p+"%. Qual é o novo preço?",opc(v*(1+p/100),[v+p,v*p/100,v*(1-p/100)],""),"Aumento: "+v+" × "+p+"% = "+nf(v*p/100)+". Novo preço: "+nf(v*(1+p/100))+" reais."]; },
+ function(){ var v=rnd(4,30)*10,p=[10,20,25,30,50][rnd(0,4)]; return [3,"Uma camisa de R$ "+v+" está com "+p+"% de desconto. Quanto ela custa?",opc(v*(1-p/100),[v-p,v*p/100,v*(1+p/100)]),"Desconto: "+nf(v*p/100)+" reais. Preço final: "+nf(v*(1-p/100))+" reais."]; },
+ function(){ var a=rnd(2,6),b=a*rnd(2,5),c=rnd(2,9); return [3,"Se "+a+" cadernos custam R$ "+a*c+", quanto custam "+b+" cadernos?",opc(b*c,[a*c+b,b*c+c,b*c-c]),"Um caderno custa R$ "+c+". Então "+b+" custam R$ "+b*c+"."]; },
+ function(){ var x=rnd(2,12),a=rnd(3,9),b=rnd(1,a-1),c=rnd(1,15),d=a*x-b*x+c; return [3,"Qual é x em "+a+"x − "+b+"x + "+c+" = "+d+"?",opc(x,[x+1,x-1,x*2]),(a-b)+"x = "+(d-c)+", então x = "+x+"."]; },
+ function(){ var a=rnd(2,5),b=rnd(1,9),x=rnd(2,10); return [3,"Se f(x) = "+a+"x + "+b+", quanto é f("+x+")?",opc(a*x+b,[a*(x+b),a+x+b,a*x-b]),a+" × "+x+" + "+b+" = "+(a*x+b)+"."]; },
+ function(){ var a1=rnd(1,10),r=rnd(2,7),n=rnd(5,12); return [3,"Numa sequência que começa em "+a1+" e soma "+r+" a cada passo, qual é o "+n+"º número?",opc(a1+(n-1)*r,[a1+n*r,a1*n,a1+(n-2)*r]),"É uma PA: "+a1+" + ("+n+" − 1) × "+r+" = "+(a1+(n-1)*r)+"."]; },
+ function(){ var c=rnd(2,20)*100,t=rnd(2,10),m=rnd(2,6); return [3,"R$ "+nf(c)+" aplicados a juros simples de "+t+"% ao mês. Quanto rendem em "+m+" meses?",opc(c*t/100*m,[c*t/100,c*t/100*(m+1),c*t*m/10]),"Por mês: "+nf(c*t/100)+". Em "+m+" meses: "+nf(c*t/100*m)+" reais."]; },
+ function(){ var e=rnd(2,6); return [3,"Quanto é o logaritmo de "+nf(Math.pow(10,e))+" na base 10?",opc(e,[e+1,e-1,Math.pow(10,e-1)]),"10 elevado a "+e+" = "+nf(Math.pow(10,e))+"."]; },
+ function(){ var r=rnd(2,6),k=rnd(2,6); return [3,"As raízes de x² − "+(r+k)+"x + "+r*k+" = 0 somam quanto?",opc(r+k,[r*k,r+k+1,r-k<0?k-r:r-k]),"As raízes são "+r+" e "+k+". Soma: "+(r+k)+"."]; }
+];
+function gMat(nivel){ var fs=GMAT.filter(function(f,i){ var n=f()[0]; return nivel===3?n>=2:n===nivel||(nivel===2&&n===1); }),out=[],vistos={},t=0;
+  while(out.length<60&&t++<400){ var g=sorteia(fs)[0](),o=g[2]; if(vistos[g[1]]||new Set(o).size<4) continue; vistos[g[1]]=1; out.push([g[0],g[1],o[0],o[1],o[2],o[3],g[3]]); } return out; }
+/* Mais Perto Ganha: cálculo de cabeça, sem tempo para fazer a conta no papel */
+function gMatNum(nivel){ var out=[];
+  for(var i=0;i<20;i++){ var t=rnd(0,nivel===1?2:4),a,b;
+    if(t===0){ a=rnd(21,99); b=rnd(21,99); out.push([nivel,"Chute rápido: quanto é "+a+" × "+b+"?",a*b,a+" × "+b+" = "+nf(a*b)+"."]); }
+    if(t===1){ a=rnd(101,999); b=rnd(101,999); c=rnd(101,999); out.push([nivel,"Quanto é "+a+" + "+b+" + "+c+"?",a+b+c,"A soma dá "+nf(a+b+c)+"."]); }
+    if(t===2){ a=rnd(2,20)*50; b=[12,15,18,35,45][rnd(0,4)]; out.push([nivel,"Quanto é "+b+"% de "+a+"?",a*b/100,nf(a)+" × "+b+" ÷ 100 = "+nf(a*b/100)+"."]); }
+    if(t===3){ a=rnd(11,35); out.push([nivel,"Quanto é "+a+"²?",a*a,a+" × "+a+" = "+nf(a*a)+"."]); }
+    if(t===4){ a=rnd(2,3); b=rnd(6,12); out.push([nivel,"Quanto é "+a+" elevado a "+b+"?",Math.pow(a,b),"Dá "+nf(Math.pow(a,b))+"."]); } }
+  return out; }
+var c;
+
 /* QR Code Generator, Copyright (c) 2009 Kazuhiko Arase, licença MIT */
 var qrcode = function() {
 /**
@@ -2222,6 +2399,7 @@ return utf8;
 return toUTF8Array(s);
 };
 }();
+
 /* ===== ligação entre os celulares e o telão (Supabase Realtime, só mensagens: nada fica guardado) ===== */
 var SERV=window.GIN_SERV||{ws:"wss://qhjttvnhilpvnnwoljsu.supabase.co/realtime/v1/websocket",http:"https://qhjttvnhilpvnnwoljsu.supabase.co/realtime/v1/api/broadcast",k:"sb_publishable_gn6dYAsJb4X2UIOSbuRPPg_DyFMxVSS"};
 function Rede(canais,aoMsg,aoEstado){
@@ -2249,9 +2427,13 @@ function envia(lista,n){
   n=n||0; return fetch(SERV.http,{method:"POST",headers:{apikey:SERV.k,"Content-Type":"application/json"},body:JSON.stringify({messages:lista.map(function(m){ return {topic:m[0],event:m[1],payload:m[2],private:false}; })})})
     .then(function(r){ if(!r.ok) throw new Error("rede "+r.status); return true; }).catch(function(e){ if(n>=5) return false; return new Promise(function(ok){ setTimeout(ok,300*Math.pow(1.8,n)+Math.random()*200); }).then(function(){ return envia(lista,n+1); }); });
 }
+
+
+var PAC={c:"gin-",perg:"gincana-perguntas",tema:"biblia",menu:["quiz", "quem", "vf", "num", "botao", "cabo", "corrida"],vfTemas:["vfb"],nums:{nb:["🔢","Números da Bíblia",NUMB]}};
 /* ===== peças comuns ===== */
 var EQ=["Azul","Vermelha","Verde","Laranja"],EQC=["#1d4ed8","#be123c","#15803d","#b45309"],LET="ABCD";
-var TEM={biblia:["📖","Bíblia"],meus:["✏️","Minhas perguntas"],geral:["🎲","Conhecimentos gerais"],ciencias:["🔬","Ciências"],geografia:["🌎","Geografia"],historia:["🏛️","História"],animais:["🦁","Animais"],esportes:["⚽","Esportes"],portugues:["📚","Português"],artes:["🎨","Artes"]};
+var PAC=PAC||window.PAC||{}; PAC.c=PAC.c||"gin-"; PAC.perg=PAC.perg||"gincana-perguntas"; PAC.menu=PAC.menu||["quiz","quem","botao","cabo","corrida"]; PAC.tema=PAC.tema||"biblia"; PAC.gera=PAC.gera||{};
+var TEM=PAC.temas||{biblia:["📖","Bíblia"],meus:["✏️","Minhas perguntas"],geral:["🎲","Conhecimentos gerais"],ciencias:["🔬","Ciências"],geografia:["🌎","Geografia"],historia:["🏛️","História"],animais:["🦁","Animais"],esportes:["⚽","Esportes"],portugues:["📚","Português"],artes:["🎨","Artes"]};
 function h(t,c,f){ var e=document.createElement(t); if(c) e.className=c; [].concat(f==null?[]:f).forEach(function(x){ e.appendChild(typeof x==="object"?x:document.createTextNode(x)); }); if(t==="button") e.type="button"; return e; }
 function bt(c,t,f){ var b=h("button",c,t); b.addEventListener("click",f); return b; }
 function poe(el,l){ el.textContent=""; l.forEach(function(x){ if(x) el.appendChild(x); }); }
@@ -2262,19 +2444,22 @@ function modo(m){ ["inicio","cel","tv","editor"].forEach(function(x){ $(x).hidde
 var trava=null; function acesa(){ try{ if(navigator.wakeLock&&!document.hidden) navigator.wakeLock.request("screen").then(function(w){ trava=w; }).catch(function(){}); }catch(e){} }
 document.addEventListener("visibilitychange",function(){ if(!document.hidden&&(!$("cel").hidden||!$("tv").hidden)) acesa(); });
 function festa(){ if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches) return; var c=["#ec4899","#3b82f6","#fbbf24","#22c55e","#a78bfa"]; for(var i=0;i<70;i++){ var d=h("div","conf-p"); d.style.left=Math.random()*100+"vw"; d.style.background=c[i%5]; d.style.animationDuration=2.2+Math.random()*2.4+"s"; d.style.animationDelay=Math.random()*1.2+"s"; d.addEventListener("animationend",function(){ this.remove(); }); document.body.appendChild(d); } }
-function meusQ(){ return jl("gincana-perguntas",[]); }
-function banco(tema,nivel,meus){ if(tema==="meus") return meus||meusQ(); var a=[]; (tema==="geral"?["ciencias","geografia","historia","animais","esportes","portugues","artes"]:[tema]).forEach(function(k){ a=a.concat(BANCO[k].filter(function(q){ return q[0]<=nivel; })); }); return a; }
+function meusQ(){ return jl(PAC.perg,[]); }
+function ehVf(q){ return q[4]==null&&(q[2]==="Verdadeiro"||q[2]==="Falso"); }
+function opcoes(q){ return ehVf(q)?["Verdadeiro","Falso"]:q[4]==null?[q[2],q[3]].sort():sorteia(q.slice(2,6)); }
+function vf(l){ return l.map(function(q){ return q.length===4&&(q[2]==="V"||q[2]==="F")?[q[0],q[1],q[2]==="V"?"Verdadeiro":"Falso",q[2]==="V"?"Falso":"Verdadeiro",null,null,q[3]]:q; }); }
+function banco(tema,nivel,meus){ if(tema==="meus") return meus||meusQ(); if(PAC.gera[tema]) return PAC.gera[tema](nivel); var a=[]; (tema==="geral"?(PAC.geral||["ciencias","geografia","historia","animais","esportes","portugues","artes"]):[tema]).forEach(function(k){ a=a.concat(vf(BANCO[k]).filter(function(q){ return q[0]<=nivel; })); }); return a; }
 function cronometro(barra,num,ini,ms){ var t=setInterval(pinta,100),u=-1; function pinta(){ if(!barra.isConnected){ clearInterval(t); return; } var r=Math.max(0,ms-Math.max(0,agora()-ini)); barra.style.transform="scaleX("+r/ms+")"; if(num){ var s=Math.ceil(r/1000); num.textContent=s; if(s!==u&&s<=5&&s>0&&agora()>=ini) som("tique"); u=s; } if(!r) clearInterval(t); } pinta(); }
 /* ===== celular ===== */
 var C={rede:null,id:lsGet("gin-id"),cod:"",nome:"",v:0,E:null,eu:{},ult:null,dentro:false,tent:0};
 if(!C.id){ C.id=Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,6); lsSet("gin-id",C.id); }
-function cEnvia(o,guarda){ o.id=C.id; if(guarda) C.ult=o; return envia([["gin-"+C.cod+"-telao","c",o]]); }
+function cEnvia(o,guarda){ o.id=C.id; if(guarda) C.ult=o; return envia([[PAC.c+C.cod+"-telao","c",o]]); }
 function cEntra(){
   C.cod=$("cod").value.replace(/\D/g,""); C.nome=cleanName($("nome").value).slice(0,14); $("erro").textContent="";
   if(C.cod.length!==4){ $("erro").textContent="Digite os 4 números que estão no telão."; $("cpCod").hidden=false; $("cod").focus(); return; } if(!C.nome){ $("erro").textContent="Escreva o seu nome."; $("nome").focus(); return; }
-  lsSet(NAME_KEY,C.nome); js("gin-ultima",{c:C.cod,n:C.nome,t:agora()}); C.v=0; C.E=null; C.dentro=false; C.tent=0; modo("cel"); acesa(); pararNarra(); $("celNome").textContent=C.nome; $("celSala").textContent="Sala "+C.cod; $("celPts").textContent=""; cMsg("⏳","Entrando...","");
+  lsSet(NAME_KEY,C.nome); js(PAC.c+"ultima",{c:C.cod,n:C.nome,t:agora()}); C.v=0; C.E=null; C.dentro=false; C.tent=0; modo("cel"); acesa(); pararNarra(); $("celNome").textContent=C.nome; $("celSala").textContent="Sala "+C.cod; $("celPts").textContent=""; cMsg("⏳","Entrando...","");
   if(C.rede) C.rede.fecha();
-  C.rede=Rede(["gin-"+C.cod,"gin-"+C.cod+"-"+C.id],cRecebe,function(on){ $("celRede").hidden=on; if(on){ cEnvia({t:"entra",n:C.nome}); if(C.ult) cEnvia(C.ult); cEspera(); } });
+  C.rede=Rede([PAC.c+C.cod,PAC.c+C.cod+"-"+C.id],cRecebe,function(on){ $("celRede").hidden=on; if(on){ cEnvia({t:"entra",n:C.nome}); if(C.ult) cEnvia(C.ult); cEspera(); } });
 }
 function cEspera(){ clearTimeout(C.te); if(C.dentro) return; C.te=setTimeout(function(){ if(C.dentro||!C.rede) return; if(++C.tent<3){ cEnvia({t:"entra",n:C.nome}); cEspera(); } else cSai("Não achei a sala "+C.cod+". Confira o número no telão."); },3500); }
 function cSai(m){ if(C.rede) C.rede.fecha(); C.rede=null; C.ult=null; clearTimeout(C.te); modo("inicio"); $("cpCod").hidden=false; $("erro").textContent=m||""; }
@@ -2293,6 +2478,8 @@ function cPinta(E){
   if(E.f==="sala"){ var g=null; if(E.eqs&&E.lobby){ g=h("div","eqs"); for(var i=0;i<E.eqs;i++) (function(i){ var b=bt("eqb e"+i+(eu.e===i?" on":""),["Equipe "+EQ[i]],function(){ eu.e=i; som("clique"); cEnvia({t:"eq",e:i}); cPinta(E); $("celTopo").style.setProperty("--eq",EQC[i]); }); g.appendChild(b); })(i); }
     cMsg(E.eqs&&!E.lobby?"👀":"🎉",E.lobby?"Você entrou, "+eu.n+"!":"Olhe para o telão!",g?"Toque para escolher a sua equipe:":E.eqs?"Você é da equipe "+EQ[eu.e]+".":"A próxima brincadeira já vai começar.","",g?[g]:[]); return; }
   if(E.f==="perg"){ if(eu.ja===E.q){ cMsg("✅","Resposta enviada!","Agora é torcer. Olhe o telão!"); return; } cMsg("👀","Prepare-se!",E.p); C.to=setTimeout(function(){ cOpcoes(E); },Math.max(0,E.abre)); return; }
+  if(E.f==="num"){ if(eu.ja===E.q){ cMsg("✅","Palpite enviado!","Agora é torcer. Olhe o telão!"); return; } cMsg("👀","Prepare-se!",E.p); C.to=setTimeout(function(){ cNum(E); },Math.max(0,E.abre)); return; }
+  if(E.f==="res"&&E.num){ if(r&&r[1]>0){ cMsg(r[4]?"🎯":"👏",r[4]?"Na mosca!":"Chegou perto!","+"+r[1]+" pontos. A resposta era "+E.certa+".","ok"); som("certo"); vibra([60,40,60]); } else if(r) { cMsg("😅","Ficou longe","A resposta era "+E.certa+". Você está em "+r[3]+"º lugar.","nao"); som("errado"); } else cMsg("👀","A resposta era:",E.certa); return; }
   if(E.f==="res"){ if(r&&r[0]===1){ cMsg("🎉","Acertou!","+"+r[1]+" pontos. Você está em "+r[3]+"º lugar.","ok"); som("certo"); vibra([60,40,60]); } else if(r&&r[0]===0){ cMsg("😅","Não foi dessa vez",(E.certa?"A resposta era: "+E.certa+". ":"")+"Você está em "+r[3]+"º lugar.","nao"); som("errado"); vibra(200); } else if(E.certa) cMsg("👀","A resposta era:",E.certa); else cMsg("👀","Olhe para o telão!",""); return; }
   if(E.f==="botao"){ if((E.bloq||[]).indexOf(C.id)>=0){ cMsg("🤐","Você já tentou","Agora é a vez dos outros."); return; } if(eu.ja===E.q){ cMsg("⏱️","Você apertou!","Olhe o telão para ver quem foi o primeiro."); return; }
     var ini=C.rec+E.abre,b=bt("",["APERTE!"],function(){ if(b.disabled) return; eu.ja=E.q; vibra(80); som("estouro"); cEnvia({t:"b",q:E.q,ms:agora()-ini},true); cMsg("⏱️","Você apertou!","Olhe o telão para ver quem foi o primeiro."); }); b.id="botaozao"; b.disabled=E.abre>0; if(b.disabled) b.textContent="Espere..."; $("celCorpo").className=""; poe($("celCorpo"),[E.p?h("div","cperg",E.p):null,b,h("div","msgP","Quem apertar primeiro responde!")]); C.to=setTimeout(function(){ b.disabled=false; b.textContent="APERTE!"; vibra(40); },Math.max(0,E.abre)); return; }
@@ -2302,17 +2489,27 @@ function cPinta(E){
   if(E.f==="fim"){ var l=eu.pos||0; cMsg(l===1?"🏆":l===2?"🥈":l===3?"🥉":"👏",l?l+"º lugar":"Fim de jogo!",(eu.p||0)+" pontos. Obrigado por jogar, "+eu.n+"!"); if(l&&l<=3){ festa(); som("vitoria"); } }
 }
 function vibra(v){ try{ if(navigator.vibrate) navigator.vibrate(v); }catch(e){} }
-function cOps(l,f){ var g=h("div","cops"); l.forEach(function(t,i){ var b=bt("cop k"+i,[h("i","",LET[i]),h("span","",t)],function(){ f(i,b,g); }); g.appendChild(b); }); return g; }
+function marcaOp(l,i){ return l.length===2&&l[0]==="Verdadeiro"?[i?"kF":"kV",i?"✘":"✔"]:["k"+i,LET[i]]; }
+function cOps(l,f){ var g=h("div","cops"+(l.length===2?" duas":"")); l.forEach(function(t,i){ var m=marcaOp(l,i),b=bt("cop "+m[0],[h("i","",m[1]),h("span","",t)],function(){ f(i,b,g); }); g.appendChild(b); }); return g; }
 function cOpcoes(E){
   if(C.E!==E) return; var ini=C.rec+E.abre,tb=h("div","tbar",[h("i")]); $("celCorpo").className="";
   var g=cOps(E.o,function(i,b,g){ if(C.eu.ja===E.q) return; C.eu.ja=E.q; vibra(30); som("clique"); cEnvia({t:"r",q:E.q,o:i,ms:agora()-ini},true); Array.prototype.forEach.call(g.children,function(x){ x.disabled=true; }); b.classList.add("foi"); tb.replaceWith(h("div","msgP","✅ Enviada! Olhe o telão.")); });
   poe($("celCorpo"),[h("div","cperg",E.p),tb,g]); cronometro(tb.firstChild,null,ini,E.ms); C.to=setTimeout(function(){ if(C.E===E&&C.eu.ja!==E.q) cMsg("⌛","O tempo acabou!","Olhe o telão."); },E.ms-(agora()-ini)+300);
 }
+function lerNum(t){ t=String(t).replace(/\s/g,""); if(/,/.test(t)) t=t.replace(/\./g,"").replace(",","."); else if(/^-?\d{1,3}(\.\d{3})+$/.test(t)) t=t.replace(/\./g,""); return t===""||!/^-?\d*\.?\d+$/.test(t)?NaN:+t; }
+function fmt(v){ return Number(v).toLocaleString("pt-BR",{maximumFractionDigits:2}); }
+function cNum(E){
+  if(C.E!==E) return; var ini=C.rec+E.abre,tb=h("div","tbar",[h("i")]),inp=h("input","numin"),msg=h("div","msgP",E.un?"Responda em "+E.un+".":"Digite só o número."); inp.inputMode="decimal"; inp.autocomplete="off"; inp.placeholder="?"; inp.setAttribute("aria-label","Seu palpite"); inp.maxLength=12;
+  function vai(){ if(C.eu.ja===E.q) return; var v=lerNum(inp.value); if(!isFinite(v)){ msg.textContent="Digite um número, por exemplo 40 ou 2,5."; inp.focus(); return; } C.eu.ja=E.q; vibra(30); som("clique"); inp.blur(); cEnvia({t:"n",q:E.q,v:v,ms:agora()-ini},true); cMsg("✅","Palpite enviado: "+fmt(v)+(E.un?" "+E.un:""),"Agora é torcer. Olhe o telão!"); }
+  inp.addEventListener("keydown",function(e){ if(e.key==="Enter") vai(); });
+  $("celCorpo").className=""; poe($("celCorpo"),[h("div","cperg",E.p),tb,inp,msg,bt("big-btn","Enviar palpite",vai)]); cronometro(tb.firstChild,null,ini,E.ms); setTimeout(function(){ try{ inp.focus(); }catch(e){} },50);
+  C.to=setTimeout(function(){ if(C.E===E&&C.eu.ja!==E.q) cMsg("⌛","O tempo acabou!","Olhe o telão."); },E.ms-(agora()-ini)+300);
+}
 var pSuja=false,pUlt=0;
 function cPuxaEnvia(){ if(!pSuja||!C.E||C.E.f!=="puxa") return; if(agora()-pUlt<C.E.ritmo) return; pSuja=false; pUlt=agora(); cEnvia({t:"p",q:C.E.q,k:C.k},true); }
 setInterval(cPuxaEnvia,200);
 function cPuxa(E){
-  if(C.E!==E) return; if(agora()>C.fimP){ cMsg("⌛","Acabou o tempo!","Olhe o telão."); return; } if(!C.sac.length) C.sac=sorteia(banco(E.tema,E.nivel,E.meus)); var q=C.sac.pop(),o=sorteia(q.slice(2,6)),fim=false;
+  if(C.E!==E) return; if(agora()>C.fimP){ cMsg("⌛","Acabou o tempo!","Olhe o telão."); return; } if(!C.sac.length) C.sac=sorteia(banco(E.tema,E.nivel,E.meus)); var q=C.sac.pop(),o=opcoes(q),fim=false;
   var g=cOps(o,function(i,b,g){ if(fim||C.E!==E) return; fim=true; var ok=o[i]===q[2]; Array.prototype.forEach.call(g.children,function(x,n){ x.disabled=true; if(o[n]===q[2]) x.classList.add("foi"); }); if(ok){ C.k++; C.eu.k=C.k; pSuja=true; cPuxaEnvia(); som("certo"); vibra(30); } else { som("errado"); vibra(160); } pl.textContent=ok?"Isso! +1":"A certa era: "+q[2]; C.to=setTimeout(function(){ cPuxa(E); },ok?450:1900); }),pl=h("div","msgP",C.k+(C.k===1?" acerto":" acertos"));
   $("celCorpo").className=""; poe($("celCorpo"),[pl,h("div","cperg",q[1]),g]);
 }
@@ -2322,17 +2519,17 @@ function jogs(){ return Object.keys(S.jog).map(function(k){ return S.jog[k]; });
 function ordem(){ return jogs().sort(function(a,b){ return b.p-a.p||a.s-b.s; }); }
 function pos(){ var m={},u=null,c=0; ordem().forEach(function(j,i){ if(j.p!==u){ c=i+1; u=j.p; } m[j.id]=c; }); return m; }
 function eqPts(){ var r=[]; for(var i=0;i<S.eqs;i++){ var l=jogs().filter(function(j){ return j.e===i; }); r.push({i:i,n:l.length,p:l.length?Math.round(l.reduce(function(a,j){ return a+j.p; },0)/l.length):0}); } return r.sort(function(a,b){ return b.p-a.p; }); }
-function salva(){ S.t=agora(); js("gin-sala",S); }
+function salva(){ S.t=agora(); js(PAC.c+"sala",S); }
 function depois(f,ms){ var t=setTimeout(f,ms); T.to.push(t); return t; }
 function limpa(){ T.to.forEach(clearTimeout); T.to=[]; clearInterval(T.iv); pararNarra(); }
 function copia(){ var E=JSON.parse(JSON.stringify(T.E)),d=agora()-T.em; if(E.abre!=null){ var a=E.abre; E.abre=a-d; } return E; }
-function publica(E){ S.v=Math.max(agora(),S.v+1); E.v=S.v; E.eqs=S.eqs; T.E=E; T.em=agora(); salva(); return envia([["gin-"+S.cod,"e",E]]); }
-function pessoal(j){ var E=copia(),p=pos(); E.eu={n:j.n,p:j.p,e:j.e,pos:p[j.id]}; if(R&&R.q===E.q){ if((R.resp&&R.resp[j.id])||(R.ap&&R.ap[j.id]!=null)) E.eu.ja=E.q; if(R.lados&&R.lados[j.id]!=null){ E.eu.lado=R.lados[j.id]; E.eu.k=R.k[j.id]||0; } } if(E.r) E.r=E.r[j.id]?(function(o){ o[j.id]=E.r[j.id]; return o; })({}):null; delete E.lados; return ["gin-"+S.cod+"-"+j.id,"e",E]; }
+function publica(E){ S.v=Math.max(agora(),S.v+1); E.v=S.v; E.eqs=S.eqs; T.E=E; T.em=agora(); salva(); return envia([[PAC.c+S.cod,"e",E]]); }
+function pessoal(j){ var E=copia(),p=pos(); E.eu={n:j.n,p:j.p,e:j.e,pos:p[j.id]}; if(R&&R.q===E.q){ if((R.resp&&R.resp[j.id])||(R.ap&&R.ap[j.id]!=null)) E.eu.ja=E.q; if(R.lados&&R.lados[j.id]!=null){ E.eu.lado=R.lados[j.id]; E.eu.k=R.k[j.id]||0; } } if(E.r) E.r=E.r[j.id]?(function(o){ o[j.id]=E.r[j.id]; return o; })({}):null; delete E.lados; return [PAC.c+S.cod+"-"+j.id,"e",E]; }
 function menorEq(){ var c=[]; for(var i=0;i<S.eqs;i++) c.push(jogs().filter(function(j){ return j.e===i; }).length); return c.indexOf(Math.min.apply(null,c)); }
 function tRecebe(canal,ev,m){
   if(ev!=="c"||!m.id||!S) return; var id=String(m.id).slice(0,12),j=S.jog[id];
   if(m.t==="entra"){
-    if(S.fora&&S.fora[id]){ envia([["gin-"+S.cod+"-"+id,"e",{f:"fora"}]]); return; } var n=cleanName(m.n).slice(0,14)||"Jogador";
+    if(S.fora&&S.fora[id]){ envia([[PAC.c+S.cod+"-"+id,"e",{f:"fora"}]]); return; } var n=cleanName(m.n).slice(0,14)||"Jogador";
     if(!j){ if(jogs().length>=180) return; var base=n,k=2; while(jogs().some(function(x){ return x.n.toLowerCase()===n.toLowerCase(); })) n=base.slice(0,12)+" "+k++; j=S.jog[id]={id:id,n:n,p:0,s:++S.seq,e:S.eqs?menorEq():null,falta:0}; som("certo"); if(R&&R.lados&&R.tipo==="cabo"){ var a=0,b=0; for(var x in R.lados) R.lados[x]?b++:a++; R.lados[id]=S.eqs===2?j.e:a<=b?0:1; } }
     j.falta=0; salva(); envia([pessoal(j)]); if(T.novo) T.novo(); return;
   }
@@ -2340,13 +2537,14 @@ function tRecebe(canal,ev,m){
   if(m.t==="eq"&&S.eqs&&T.E.lobby&&m.e>=0&&m.e<S.eqs){ j.e=m.e|0; salva(); if(T.novo) T.novo(); return; }
   if(!R||m.q!==R.q) return; var dec=agora()-R.ini,ms=Math.max(0,Math.min(+m.ms||0,dec)); ms=Math.max(ms,dec-4000,0);
   if(m.t==="r"&&R.f==="perg"&&!R.resp[id]&&m.o>=0&&m.o<4){ R.resp[id]={o:m.o|0,ms:Math.min(ms,R.ms)}; som("clique"); if(R.novo) R.novo(); }
+  if(m.t==="n"&&R.f==="num"&&!R.resp[id]&&isFinite(+m.v)){ R.resp[id]={v:+m.v,ms:Math.min(ms,R.ms)}; som("clique"); if(R.novo) R.novo(); }
   if(m.t==="b"&&R.f==="botao"&&R.bloq.indexOf(id)<0&&R.ap[id]==null){ R.ap[id]=ms; if(!R.esp){ R.esp=depois(bVez,700); som("estouro"); } else if(R.novo) R.novo(); }
   if(m.t==="p"&&R.f==="puxa"&&R.lados[id]!=null&&m.k>(R.k[id]||0)&&m.k<=dec/700+3){ R.k[id]=m.k|0; if(R.novo) R.novo(id); }
 }
 function tAbre(velha){
-  S=velha||{cod:String(inteiro(1000,9999)),eqs:0,jog:{},seq:0,v:agora(),fora:{},us:{},cf:jl("gin-conf",{tema:"biblia",nivel:2,qt:10,tp:20})}; modo("tv"); acesa(); pararNarra(); $("tvSala").textContent="Sala "+S.cod; R=null;
-  if(T.rede) T.rede.fecha(); T.rede=Rede(["gin-"+S.cod+"-telao"],tRecebe,function(on){ T.on=on; tAviso(on?"":"Sem internet. Tentando de novo..."); if(on) envia([["gin-"+S.cod,"repete",{}]]); });
-  clearInterval(T.rep); T.rep=setInterval(function(){ if(S&&T.E&&T.on) envia([["gin-"+S.cod,"e",copia()]],5); },20000); if(velha&&jogs().length) tMenu(); else tSala();
+  S=velha||{cod:String(inteiro(1000,9999)),eqs:0,jog:{},seq:0,v:agora(),fora:{},us:{},cf:jl(PAC.c+"conf",{tema:PAC.tema,nivel:2,qt:10,tp:20})}; modo("tv"); acesa(); pararNarra(); $("tvSala").textContent="Sala "+S.cod; R=null;
+  if(T.rede) T.rede.fecha(); T.rede=Rede([PAC.c+S.cod+"-telao"],tRecebe,function(on){ T.on=on; tAviso(on?"":"Sem internet. Tentando de novo..."); if(on) envia([[PAC.c+S.cod,"repete",{}]]); });
+  clearInterval(T.rep); T.rep=setInterval(function(){ if(S&&T.E&&T.on) envia([[PAC.c+S.cod,"e",copia()]],5); },20000); if(velha&&jogs().length) tMenu(); else tSala();
 }
 function tAviso(t){ var a=$("tvAviso"); if(a) a.remove(); if(t){ a=h("div","aviso-tv",t); a.id="tvAviso"; $("tv").insertBefore(a,$("tvCorpo")); a.style.top="auto"; } T.av=t; }
 function tela(info,corpo,barra){ $("tvInfo").textContent=info||""; poe($("tvCorpo"),corpo); T.prin=null; T.novo=null; var l=barra.map(function(b){ if(b==="-") return h("span","sep"); var e=bt("tb "+(b[2]||""),b[0],b[1]); if(b[2]==="p"&&!T.prin) T.prin=e; return e; }); l.push(h("span","sep"),tVoz(),bt("tb","⛶",function(){ try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }catch(e){} })); l[l.length-1].title="Tela cheia"; poe($("tvBarra"),l); return $("tvCorpo"); }
@@ -2356,36 +2554,65 @@ function endereco(){ return location.origin+location.pathname.replace(/index\.ht
 function qr(){ var q=qrcode(0,"M"); q.addData(endereco()+"?s="+S.cod); q.make(); var d=h("div","qrb"); d.innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true}); d.insertBefore(h("div","","Aponte a câmera do celular"),d.firstChild); d.appendChild(h("div","sn",S.cod)); d.appendChild(h("small","","ou abra "+endereco().replace(/^https?:\/\//,"").replace(/\/$/,"")+" e digite o número")); return d; }
 function nomes(sel,f){ var d=h("div","nomes"); jogs().sort(function(a,b){ return a.s-b.s; }).forEach(function(j){ var b=bt("nm"+(S.eqs?" e"+j.e:"")+(sel&&sel.indexOf(j.id)>=0?" on":""),j.n,function(){ f(j,b); }); d.appendChild(b); }); return d; }
 function tSala(){
-  limpa(); R=null; var dir=h("div"),cont=h("div","gr pg l"),lista=h("div"); dir.appendChild(h("div","gr pg","Entre na gincana!")); dir.appendChild(cont); dir.appendChild(lista);
+  limpa(); R=null; var dir=h("div"),cont=h("div","gr pg l"),lista=h("div"); dir.appendChild(h("div","gr pg",PAC.entre||"Entre na gincana!")); dir.appendChild(cont); dir.appendChild(lista);
   tela("",[(function(){ var d=h("div","lobby"); d.appendChild(qr()); d.appendChild(dir); return d; })()],[["Escolher a brincadeira ▶",tMenu,"p"],"-"]);
   $("tvBarra").insertBefore(seg([[0,"Cada um por si"],[2,"2 equipes"],[3,"3 equipes"],[4,"4 equipes"]],S.eqs,function(n){ S.eqs=n; jogs().sort(function(a,b){ return a.s-b.s; }).forEach(function(j,i){ j.e=n?i%n:null; }); salva(); pub(); novo(); if(n) envia(jogs().map(pessoal)); }),$("tvBarra").firstChild);
   function pub(){ publica({f:"sala",lobby:1}); }
-  function novo(){ var n=jogs().length; cont.textContent=n===0?"Ninguém entrou ainda":n===1?"1 pessoa na sala":n+" pessoas na sala"; poe(lista,[nomes(null,function(j,b){ if(b.dataset.c){ S.fora[j.id]=1; delete S.jog[j.id]; salva(); envia([["gin-"+S.cod+"-"+j.id,"e",{f:"fora"}]]); novo(); return; } b.dataset.c=1; b.textContent="Tirar "+j.n+"?"; setTimeout(function(){ if(b.isConnected){ delete b.dataset.c; b.textContent=j.n; } },3000); })]); }
+  function novo(){ var n=jogs().length; cont.textContent=n===0?"Ninguém entrou ainda":n===1?"1 pessoa na sala":n+" pessoas na sala"; poe(lista,[nomes(null,function(j,b){ if(b.dataset.c){ S.fora[j.id]=1; delete S.jog[j.id]; salva(); envia([[PAC.c+S.cod+"-"+j.id,"e",{f:"fora"}]]); novo(); return; } b.dataset.c=1; b.textContent="Tirar "+j.n+"?"; setTimeout(function(){ if(b.isConnected){ delete b.dataset.c; b.textContent=j.n; } },3000); })]); }
   pub(); novo(); T.novo=novo;
 }
-var MENU=[["🧠","Quiz","Todos respondem juntos. Quem acerta mais rápido ganha mais.",cfQuiz],["🕵️","Quem Sou Eu?","As dicas aparecem aos poucos. Descubra o personagem da Bíblia.",cfQuem],["🔴","Aperte o Botão","Quem aperta primeiro responde em voz alta.",cfBotao],["🪢","Cabo de Guerra","Dois lados. Cada acerto puxa a corda.",cfCabo],["🏃","Corrida","De 2 a 4 pessoas. Cada acerto faz andar.",cfCorrida]];
+var MODOS={quiz:["🧠","Quiz","Todos respondem juntos. Quem acerta mais rápido ganha mais.",cfQuiz],quem:["🕵️","Quem Sou Eu?",PAC.quemTxt||"As dicas aparecem aos poucos. Descubra o personagem da Bíblia.",cfQuem],vf:["✅","Verdadeiro ou Falso","Uma frase no telão. Certo ou errado? Decida rápido!",cfVf],num:["🎯","Mais Perto Ganha","A resposta é um número. Ganha quem chutar mais perto.",cfNum],botao:["🔴","Aperte o Botão","Quem aperta primeiro responde em voz alta.",cfBotao],cabo:["🪢","Cabo de Guerra","Dois lados. Cada acerto puxa a corda.",cfCabo],corrida:["🏃","Corrida","De 2 a 4 pessoas. Cada acerto faz andar.",cfCorrida]};
+var MENU=PAC.menu.map(function(k){ return MODOS[k]; });
 function tMenu(){
   limpa(); R=null; publica({f:"sala"}); var m=h("div","menu"); MENU.forEach(function(x){ m.appendChild(bt("mc",[h("b","",x[0]),h("strong","",x[1]),h("span","",x[2])],function(){ som("clique"); if(!jogs().length){ tFalta(1); return; } x[3](); })); });
   var man=bt("tb","📖 Como jogar",function(){ window.open(endereco()+"#manual","_blank"); }); var fim=bt("tb r","🏆 Pódio final",function(){ tPodio(); }); tela("",[h("div","gr pg","Qual vai ser a brincadeira?"),m],[["📱 Entrada (QR Code)",tSala],["📊 Placar",tPlacar],"-"]); $("tvBarra").insertBefore(fim,$("tvBarra").children[2]); $("tvBarra").insertBefore(man,$("tvBarra").children[3]);
 }
 function tFalta(n){ tAviso(n===1?"Ninguém entrou na sala ainda.":"Precisa de pelo menos "+n+" pessoas."); setTimeout(function(){ if(T.on) tAviso(""); },3000); }
-function confTela(tit,sub,partes,vai){ var c=h("div","conf"); c.appendChild(h("div","gr pg",tit)); c.appendChild(h("div","exp",sub)); partes.forEach(function(p){ if(p[0]) c.appendChild(h("h3","",p[0])); c.appendChild(p[1]); }); tela("",[c],[["Começar ▶",function(){ js("gin-conf",S.cf); vai(); },"p"],["Voltar",tMenu]]); }
-function segTema(){ var n=meusQ().length,l=Object.keys(TEM).filter(function(k){ return k!=="meus"||n>=1; }).map(function(k){ return [k,TEM[k][0]+" "+TEM[k][1]+(k==="meus"?" ("+n+")":"")]; }); if(S.cf.tema==="meus"&&!n) S.cf.tema="biblia"; return ["Assunto",seg(l,S.cf.tema,function(v){ S.cf.tema=v; })]; }
-function segNivel(){ return ["Perguntas",seg([[1,"Fáceis"],[2,"Fáceis e médias"],[3,"Todas"]],S.cf.nivel,function(v){ S.cf.nivel=v; })]; }
+function confTela(tit,sub,partes,vai){ var c=h("div","conf"); c.appendChild(h("div","gr pg",tit)); c.appendChild(h("div","exp",sub)); partes.forEach(function(p){ if(p[0]) c.appendChild(h("h3","",p[0])); c.appendChild(p[1]); }); tela("",[c],[["Começar ▶",function(){ js(PAC.c+"conf",S.cf); vai(); },"p"],["Voltar",tMenu]]); }
+function segTema(){ var n=meusQ().length,l=Object.keys(TEM).filter(function(k){ return k!=="meus"||n>=1; }).map(function(k){ return [k,TEM[k][0]+" "+TEM[k][1]+(k==="meus"?" ("+n+")":"")]; }); if((S.cf.tema==="meus"&&!n)||!TEM[S.cf.tema]) S.cf.tema=PAC.tema; return ["Assunto",seg(l,S.cf.tema,function(v){ S.cf.tema=v; })]; }
+function segNivel(){ var n=PAC.niveis||["Fáceis","Fáceis e médias","Todas"]; return [PAC.nivelTit||"Perguntas",seg([[1,n[0]],[2,n[1]],[3,n[2]]],S.cf.nivel,function(v){ S.cf.nivel=v; })]; }
 function tira(n){ var a=sorteia(banco(S.cf.tema,S.cf.nivel)); a.sort(function(x,y){ return (S.us[x[1]]||0)-(S.us[y[1]]||0); }); return a.slice(0,n); }
 /* ---- quiz e quem sou eu ---- */
 function cfQuiz(){ confTela("🧠 Quiz","A pergunta aparece aqui e as respostas, no celular.",[segTema(),segNivel(),["Quantas perguntas?",seg([[5,"5"],[10,"10"],[15,"15"],[20,"20"]],S.cf.qt,function(v){ S.cf.qt=v; })],["Tempo para responder",seg([[10,"10 s"],[15,"15 s"],[20,"20 s"],[30,"30 s"]],S.cf.tp,function(v){ S.cf.tp=v; })]],function(){
-  R={lista:tira(S.cf.qt).map(function(q){ return {p:q[1],o:sorteia(q.slice(2,6)),c:q[2],x:q[6]||""}; }),i:0}; pergunta(); }); }
+  R={lista:tira(S.cf.qt).map(function(q){ return {p:q[1],o:opcoes(q),c:q[2],x:q[6]||""}; }),i:0}; pergunta(); }); }
 function cfQuem(){ S.cf.qp=S.cf.qp||5; confTela("🕵️ Quem Sou Eu?","São quatro dicas. Quem descobre antes ganha mais pontos, mas só pode responder uma vez!",[["Quantos personagens?",seg([[3,"3"],[5,"5"],[8,"8"],[10,"10"]],S.cf.qp,function(v){ S.cf.qp=v; })]],function(){
-  var a=sorteia(QUEM).sort(function(x,y){ return (S.us[x[0]]||0)-(S.us[y[0]]||0); }).slice(0,S.cf.qp); R={lista:a.map(function(q){ return {p:"Quem sou eu?",d:q[2],o:sorteia([q[0]].concat(sorteia(QUEM.filter(function(z){ return z[1]===q[1]&&z[0]!==q[0]; })).slice(0,3).map(function(z){ return z[0]; }))),c:q[0],x:""}; }),i:0}; pergunta(); }); }
+  var a=sorteia(PAC.quem||QUEM).sort(function(x,y){ return (S.us[x[0]]||0)-(S.us[y[0]]||0); }).slice(0,S.cf.qp); R={lista:a.map(function(q){ return {p:"Quem sou eu?",d:q[2],o:sorteia([q[0]].concat(sorteia((PAC.quem||QUEM).filter(function(z){ return z[1]===q[1]&&z[0]!==q[0]; })).slice(0,3).map(function(z){ return z[0]; }))),c:q[0],x:""}; }),i:0}; pergunta(); }); }
+function cfVf(){ S.cf.tvf=S.cf.tvf||8; S.cf.qvf=S.cf.qvf||10; var tv=PAC.vfTemas||["vfb"]; if(tv.indexOf(S.cf.temaVf)<0) S.cf.temaVf=tv[0];
+  confTela("✅ Verdadeiro ou Falso","Aparece uma frase. Cada um decide no celular se ela é verdadeira ou falsa.",[tv.length>1?["Assunto",seg(tv.map(function(k){ return [k,TEM[k]?TEM[k][0]+" "+TEM[k][1]:k]; }),S.cf.temaVf,function(v){ S.cf.temaVf=v; })]:null,segNivel(),["Quantas frases?",seg([[5,"5"],[10,"10"],[15,"15"],[20,"20"]],S.cf.qvf,function(v){ S.cf.qvf=v; })],["Tempo para responder",seg([[5,"5 s"],[8,"8 s"],[12,"12 s"],[20,"20 s"]],S.cf.tvf,function(v){ S.cf.tvf=v; })]].filter(Boolean),function(){
+  var a=sorteia(banco(S.cf.temaVf,S.cf.nivel)).filter(ehVf); a.sort(function(x,y){ return (S.us[x[1]]||0)-(S.us[y[1]]||0); }); if(!a.length){ tFalta(1); return; }
+  R={lista:a.slice(0,S.cf.qvf).map(function(q){ return {p:q[1],o:["Verdadeiro","Falso"],c:q[2],x:q[6]||"",ms:S.cf.tvf*1000}; }),i:0}; pergunta(); }); }
+function numTemas(){ return Object.keys(PAC.nums||{}); }
+function cfNum(){ var ks=numTemas(); if(!ks.length) return; if(ks.indexOf(S.cf.temaN)<0) S.cf.temaN=ks[0]; S.cf.qn=S.cf.qn||8; S.cf.tn=S.cf.tn||20;
+  confTela("🎯 Mais Perto Ganha","A resposta é um número. Cada um digita o seu palpite no celular. Quem acertar em cheio ganha 1.000 pontos; quem chegar mais perto, também ganha.",[ks.length>1?["Assunto",seg(ks.map(function(k){ return [k,PAC.nums[k][0]+" "+PAC.nums[k][1]]; }),S.cf.temaN,function(v){ S.cf.temaN=v; })]:null,segNivel(),["Quantas perguntas?",seg([[5,"5"],[8,"8"],[10,"10"],[15,"15"]],S.cf.qn,function(v){ S.cf.qn=v; })],["Tempo para responder",seg([[10,"10 s"],[20,"20 s"],[30,"30 s"]],S.cf.tn,function(v){ S.cf.tn=v; })]].filter(Boolean),function(){
+  var f=PAC.nums[S.cf.temaN][2],a=typeof f==="function"?f(S.cf.nivel):sorteia(f.filter(function(q){ return q[0]<=S.cf.nivel; })); a.sort(function(x,y){ return (S.us[x[1]]||0)-(S.us[y[1]]||0); }); if(!a.length){ tFalta(1); return; }
+  R={lista:a.slice(0,S.cf.qn),i:0}; numRodada(); }); }
+function numRodada(){
+  limpa(); var it=R.lista[R.i],ult=R.i===R.lista.length-1,un=it[4]||""; S.us[it[1]]=(S.us[it[1]]||0)+1; R.q=agora()%1e9; R.f="num"; R.resp={}; R.ms=S.cf.tn*1000; var abre=Math.min(6000,Math.max(3000,2300+it[1].length*38)); R.ini=agora()+abre;
+  publica({f:"num",q:R.q,p:it[1],un:un,abre:abre,ms:R.ms}); var info="Pergunta "+(R.i+1)+" de "+R.lista.length,pg=h("div","gr pg"+(it[1].length>75?" l":""),it[1]),qt=h("span","");
+  tela(info,[pg,h("div","exp","🎯 Digite o seu palpite no celular"+(un?" (em "+un+")":""))],[["Encerrar agora",revela],"-"]); narra(it[1]);
+  R.novo=function(){ var n=Object.keys(R.resp).length,esp=jogs().filter(function(j){ return j.falta<2; }); qt.textContent="📱 "+n+" de "+jogs().length; if(esp.length&&esp.every(function(j){ return R.resp[j.id]; })) depois(revela,500); };
+  var q0=R.q; depois(function(){ if(R.q!==q0) return; var bar=h("div","tbar",[h("i")]),num=h("b"); R.novo(); poe($("tvCorpo"),[pg,h("div","exp","🎯 Digite o seu palpite no celular"+(un?" (em "+un+")":"")),h("div","rel",[num,bar,qt])]); cronometro(bar.firstChild,num,R.ini,R.ms); },abre);
+  depois(revela,abre+R.ms+1300);
+  function revela(){
+    if(R.q!==q0||R.f!=="num") return; R.f="res"; limpa(); var v=it[2],tol=Math.max(Math.abs(v)*.1,1e-9),l=[],ganho={},m={},pr=[700,500,300];
+    jogs().forEach(function(j){ var r=R.resp[j.id]; if(!r){ j.falta++; return; } l.push({j:j,v:r.v,d:Math.abs(r.v-v),ms:r.ms}); });
+    l.sort(function(a,b){ return a.d-b.d||a.ms-b.ms; }); l.forEach(function(x,i){ var g=x.d<1e-9?1000:i<3?pr[i]:x.d<=tol?100:0; ganho[x.j.id]=g; x.j.p+=g; });
+    var ps=pos(); l.forEach(function(x){ m[x.j.id]=[ganho[x.j.id]>0?1:0,ganho[x.j.id],x.j.p,ps[x.j.id],x.d<1e-9?1:0]; }); var cer=fmt(v)+(un?" "+un:"");
+    publica({f:"res",num:1,q:R.q,certa:cer,r:m}); som(l.length?"vitoria":"errado");
+    var esq=h("div","conf",[h("div","gr pg l",it[1]),h("div","gr certaG",cer)]); if(it[3]) esq.appendChild(h("div","exp",it[3]));
+    var top=h("div","painel",[h("h3","","🎯 Mais perto")]); l.slice(0,5).forEach(function(x,i){ top.appendChild(h("div","rk",[h("b","",(i+1)+"º"),h("span","",x.j.n),h("small","",x.d<1e-9?"na mosca!":"+"+ganho[x.j.id]),h("em","",fmt(x.v))])); }); if(!l.length) top.appendChild(h("div","exp","Ninguém deu palpite.")); esq.appendChild(top);
+    var dir=h("div","painel",[h("h3","","Placar")]); ranking(dir,6,ganho); tela(info,[h("div","resu",[esq,dir])],[[ult?"Terminar ▶":"Próxima ▶",function(){ if(ult) tPlacar(); else { R.i++; numRodada(); } },"p"],ult?null:["Parar por aqui",tMenu]].filter(Boolean));
+    narra(["A resposta é "+cer+".",it[3]||"",l[0]?l[0].j.n+(l[0].d<1e-9?" acertou em cheio!":" chegou mais perto!"):""].filter(Boolean),{espera:900});
+  }
+}
 function pergunta(){
-  limpa(); var it=R.lista[R.i],ult=R.i===R.lista.length-1; S.us[it.d?it.c:it.p]=(S.us[it.d?it.c:it.p]||0)+1; R.q=agora()%1e9; R.f="perg"; R.resp={}; R.ms=it.d?32000:S.cf.tp*1000; var abre=it.d?3000:Math.min(6500,Math.max(3000,2300+it.p.length*38)); R.ini=agora()+abre;
+  limpa(); var it=R.lista[R.i],ult=R.i===R.lista.length-1; S.us[it.d?it.c:it.p]=(S.us[it.d?it.c:it.p]||0)+1; R.q=agora()%1e9; R.f="perg"; R.resp={}; R.ms=it.ms||(it.d?32000:S.cf.tp*1000); var abre=it.d?3000:Math.min(6500,Math.max(3000,2300+it.p.length*38)); R.ini=agora()+abre;
   publica({f:"perg",q:R.q,p:it.p,o:it.o,abre:abre,ms:R.ms}); var info=(it.d?"Personagem ":"Pergunta ")+(R.i+1)+" de "+R.lista.length,pg=h("div","gr pg"+(it.p.length>75?" l":""),it.p),baixo=h("div"),qt=h("span","","");
   tela(info,[pg,it.d?null:h("div","exp","Prepare-se..."),baixo],[["Encerrar agora",revela],"-"]); narra(it.p);
   R.novo=function(){ var n=Object.keys(R.resp).length,esp=jogs().filter(function(j){ return j.falta<2; }); qt.textContent="📱 "+n+" de "+jogs().length; if(esp.length&&esp.every(function(j){ return R.resp[j.id]; })) depois(revela,500); };
   var q0=R.q; depois(function(){ if(R.q!==q0) return; var bar=h("div","tbar",[h("i")]),num=h("b"),rel=h("div","rel",[num,bar,qt]),l=[rel]; R.novo();
     if(it.d){ var ds=h("div","dicas"),els=it.d.map(function(t,i){ var e=h("div","dica",(i+1)+"ª dica: "+t); ds.appendChild(e); return e; }); l=[ds,rel]; els.forEach(function(e,i){ depois(function(){ if(R&&R.q===q0&&R.f==="perg"){ e.classList.add("v"); som("clique"); narra(it.d[i]); } },i*8000); }); }
-    else { var g=h("div","alts"); it.o.forEach(function(t,i){ g.appendChild(h("div","alt k"+i,[h("i","",LET[i]),h("span","",t)])); }); l.push(g); }
+    else { var g=h("div","alts"); it.o.forEach(function(t,i){ var m=marcaOp(it.o,i); g.appendChild(h("div","alt "+m[0],[h("i","",m[1]),h("span","",t)])); }); l.push(g); }
     poe($("tvCorpo"),[pg].concat(l)); cronometro(bar.firstChild,num,R.ini,R.ms); },abre);
   depois(revela,abre+R.ms+1300);
   function revela(){
@@ -2393,7 +2620,7 @@ function pergunta(){
     jogs().forEach(function(j){ var r=R.resp[j.id]; if(!r){ j.falta++; return; } ct[r.o]++; if(r.o===ok){ var f=1-r.ms/R.ms; ganho[j.id]=Math.round((it.d?300+700*f:500+500*f)/10)*10; if(!prim||r.ms<prim.ms) prim={ms:r.ms,j:j}; } else ganho[j.id]=0; });
     if(prim) ganho[prim.j.id]+=100; jogs().forEach(function(j){ j.p+=ganho[j.id]||0; }); var ps=pos(),m={}; for(var k in ganho) m[k]=[ganho[k]>0?1:0,ganho[k],S.jog[k].p,ps[k]]; publica({f:"res",q:R.q,certa:it.c,r:m});
     som(prim?"vitoria":"errado"); var esq=h("div","conf"),n=Object.keys(R.resp).length,ac=ct[ok];
-    esq.appendChild(h("div","gr pg l",it.p)); esq.appendChild(h("div","gr certaG",it.d?it.c:LET[ok]+" · "+it.c)); if(it.x) esq.appendChild(h("div","exp",it.x)); esq.appendChild(h("div","exp",n?(ac===1?"1 pessoa acertou":ac+" pessoas acertaram")+", de "+n+" que responderam.":"Ninguém respondeu.")); if(prim) esq.appendChild(h("div","gr prim","⚡ Mais rápido: "+prim.j.n+" ("+(prim.ms/1000).toFixed(1).replace(".",",")+" s)"));
+    esq.appendChild(h("div","gr pg l",it.p)); esq.appendChild(h("div","gr certaG",it.d||it.o.length===2?it.c:LET[ok]+" · "+it.c)); if(it.x) esq.appendChild(h("div","exp",it.x)); esq.appendChild(h("div","exp",n?(ac===1?"1 pessoa acertou":ac+" pessoas acertaram")+", de "+n+" que responderam.":"Ninguém respondeu.")); if(prim) esq.appendChild(h("div","gr prim","⚡ Mais rápido: "+prim.j.n+" ("+(prim.ms/1000).toFixed(1).replace(".",",")+" s)"));
     var dir=h("div","painel",[h("h3","","Placar")]); ranking(dir,6,ganho); tela(info,[h("div","resu",[esq,dir])],[[ult?"Terminar ▶":"Próxima ▶",function(){ if(ult) tPlacar(); else { R.i++; pergunta(); } },"p"],ult?null:["Parar por aqui",tMenu]].filter(Boolean)); narra([it.d?"Eu sou "+it.c+"!":"A resposta é: "+it.c+".",it.x,prim?prim.j.n+" foi o mais rápido!":""].filter(Boolean),{espera:900});
   }
 }
@@ -2438,7 +2665,7 @@ function puxaFim(val,tit,sub){ limpa(); R.f="fim"; var g={},m={}; jogs().forEach
 /* ---- pódio ---- */
 function tPodio(){
   limpa(); R=null; var o=ordem(),ps=pos(),m={}; o.forEach(function(j){ m[j.id]=[2,0,j.p,ps[j.id]]; }); publica({f:"fim",r:m}); var d=h("div","podio"),al=[19,15,12],me=["🥇","🥈","🥉"],cor=["#fde047","#d1d5db","#fdba74"]; [1,0,2].forEach(function(i){ var j=o[i]; if(!j) return; var bl=h("div","bl",[me[i],h("small","",j.p+" pontos")]); bl.style.height="calc(var(--u)*"+al[i]+")"; bl.style.background=cor[i]; var g=h("div","deg",[h("div","n",j.n),bl]); g.style.animationDelay=[2.4,1.2,.2][i]+"s"; d.appendChild(g); });
-  var e=S.eqs?eqPts()[0]:null; tela("",[h("div","gr pg",e?"🏆 Equipe campeã: "+EQ[e.i]+"!":"🏆 Os campeões da gincana!"),d],[["Voltar ao menu",tMenu],["Zerar os pontos",function(){ if(!conf2(this)) return; jogs().forEach(function(j){ j.p=0; }); salva(); tSala(); envia(jogs().map(pessoal)); }],["Encerrar a sala",function(){ if(!conf2(this)) return; limpa(); envia([["gin-"+S.cod,"e",{f:"tchau"}]]); T.rede.fecha(); T.rede=null; clearInterval(T.rep); S=null; lsSet("gin-sala",""); modo("inicio"); casa(); },"r"]]);
+  var e=S.eqs?eqPts()[0]:null; tela("",[h("div","gr pg",e?"🏆 Equipe campeã: "+EQ[e.i]+"!":PAC.campeoes||"🏆 Os campeões da gincana!"),d],[["Voltar ao menu",tMenu],["Zerar os pontos",function(){ if(!conf2(this)) return; jogs().forEach(function(j){ j.p=0; }); salva(); tSala(); envia(jogs().map(pessoal)); }],["Encerrar a sala",function(){ if(!conf2(this)) return; limpa(); envia([[PAC.c+S.cod,"e",{f:"tchau"}]]); T.rede.fecha(); T.rede=null; clearInterval(T.rep); S=null; lsSet(PAC.c+"sala",""); modo("inicio"); casa(); },"r"]]);
   depois(function(){ festa(); som("vitoria"); },3000); if(o[0]) narra(["Em primeiro lugar: "+o[0].n+"!",e?"A equipe campeã é a "+EQ[e.i]+"!":""].filter(Boolean),{espera:3300});
 }
 function conf2(b){ if(b.dataset.c) return true; b.dataset.c=1; var t=b.textContent; b.textContent="Tem certeza?"; setTimeout(function(){ if(b.isConnected){ delete b.dataset.c; b.textContent=t; } },3000); return false; }
@@ -2448,7 +2675,7 @@ function paraTexto(l){ return l.map(function(q){ return [q[1],"*"+q[2],q[3],q[4]
 function deTexto(t){ var ok=[],ruim=0; t.replace(/\r/g,"").split(/\n\s*\n/).forEach(function(b){ var l=b.split("\n").map(function(x){ return x.trim(); }).filter(Boolean); if(!l.length) return; var p=l.shift().slice(0,160),c=l.filter(function(x){ return x[0]==="*"; }).map(function(x){ return x.slice(1).trim(); }),e=l.filter(function(x){ return x[0]!=="*"; }); if(p&&c.length===1&&c[0]&&e.length===3) ok.push([1,p,c[0].slice(0,60),e[0].slice(0,60),e[1].slice(0,60),e[2].slice(0,60),""]); else ruim++; }); return {ok:ok,ruim:ruim}; }
 function editor(){
   modo("editor"); pararNarra(); var l=meusQ(),cs=["Pergunta","Resposta certa","Resposta errada","Outra errada","Outra errada"].map(function(t,i){ var a=h(i?"input":"textarea"); a.maxLength=i?60:160; if(!i) a.style.minHeight="76px"; return {el:a,lb:h("label","campo",[t,a])}; }),msg=h("div","erro"),lista=h("div"),tx=h("textarea"),arq=h("input"); arq.type="file"; arq.accept=".txt,text/plain"; arq.hidden=true; lista.style.cssText="display:grid;gap:8px"; tx.placeholder="Quem construiu a arca?\n*Noé\nDavi\nMoisés\nPedro"; tx.setAttribute("aria-label","Colar várias perguntas");
-  function guarda(){ js("gincana-perguntas",l); pinta(); }
+  function guarda(){ js(PAC.perg,l); pinta(); }
   function junta(t){ var r=deTexto(t); l=l.concat(r.ok.filter(function(q){ return !l.some(function(z){ return z[1]===q[1]; }); })); guarda(); msg.textContent=r.ok.length+(r.ok.length===1?" pergunta lida.":" perguntas lidas.")+(r.ruim?" "+r.ruim+" com formato errado: confira se tem uma resposta com * e três sem.":""); return r; }
   function pinta(){ poe(lista,[h("h2","",l.length?l.length+(l.length===1?" pergunta guardada":" perguntas guardadas"):"Nenhuma pergunta guardada ainda")].concat(l.map(function(q,i){ return h("div","pq",[h("div","",[q[1],h("small","","✔ "+q[2])]),(function(){ var b=bt("","🗑️",function(){ l.splice(i,1); guarda(); }); b.setAttribute("aria-label","Apagar: "+q[1]); return b; })()]); }))); }
   arq.addEventListener("change",function(){ var f=arq.files[0]; if(f) f.text().then(junta); arq.value=""; });
@@ -2457,10 +2684,11 @@ function editor(){
     h("div","caixa",[h("h2","","💻 Levar para outro computador"),h("p","","As perguntas ficam guardadas só neste aparelho. Baixe o arquivo aqui e abra no computador do telão."),h("div","dupla",[bt("sec-btn","⬇️ Baixar arquivo",function(){ if(!l.length){ msg.textContent="Não há perguntas para baixar."; window.scrollTo(0,0); return; } var a=h("a"); a.href=URL.createObjectURL(new Blob([paraTexto(l)],{type:"text/plain"})); a.download="perguntas da gincana.txt"; a.click(); }),bt("sec-btn","📂 Abrir arquivo",function(){ arq.click(); })]),arq]),bt("big-btn","Voltar",function(){ modo("inicio"); casa(); })]); pinta();
 }
 /* ===== começo ===== */
-function casa(){ var v=jl("gin-sala",null),b=$("voltarSala"); b.hidden=!(v&&v.cod&&agora()-v.t<432e5); if(!b.hidden) b.textContent="Voltar para a sala "+v.cod; }
+function casa(){ var v=jl(PAC.c+"sala",null),b=$("voltarSala"); b.hidden=!(v&&v.cod&&agora()-v.t<432e5); if(!b.hidden) b.textContent="Voltar para a sala "+v.cod; }
 $("entrar").addEventListener("click",function(){ som("clique"); cEntra(); }); ["cod","nome"].forEach(function(i){ $(i).addEventListener("keydown",function(e){ if(e.key==="Enter") cEntra(); }); });
-$("abrirTv").addEventListener("click",function(){ som("clique"); tAbre(null); }); $("voltarSala").addEventListener("click",function(){ tAbre(jl("gin-sala",null)); }); $("abrirEd").addEventListener("click",editor);
-(function(){ $("nome").value=cleanName(lsGet(NAME_KEY)||""); casa(); if(location.hash==="#manual"){ $("manual").open=true; setTimeout(function(){ $("manual").scrollIntoView(); },100); } var m=/[?&]s=(\d{4})/.exec(location.search); if(m){ $("cod").value=m[1]; $("cpCod").hidden=true; $("cxTv").hidden=true; $("manual").hidden=true; document.querySelector("#cxEntrar h2").textContent="📱 Sala "+m[1]; var u=jl("gin-ultima",null); if(u&&u.c===m[1]&&agora()-u.t<216e5){ $("nome").value=u.n; cEntra(); } } })();
+$("abrirTv").addEventListener("click",function(){ som("clique"); tAbre(null); }); $("voltarSala").addEventListener("click",function(){ tAbre(jl(PAC.c+"sala",null)); }); $("abrirEd").addEventListener("click",editor);
+(function(){ $("nome").value=cleanName(lsGet(NAME_KEY)||""); casa(); if(location.hash==="#manual"){ $("manual").open=true; setTimeout(function(){ $("manual").scrollIntoView(); },100); } var m=/[?&]s=(\d{4})/.exec(location.search); if(m){ $("cod").value=m[1]; $("cpCod").hidden=true; $("cxTv").hidden=true; $("manual").hidden=true; document.querySelector("#cxEntrar h2").textContent="📱 Sala "+m[1]; var u=jl(PAC.c+"ultima",null); if(u&&u.c===m[1]&&agora()-u.t<216e5){ $("nome").value=u.n; cEntra(); } } })();
+window.__gin=function(){ return R; };
 
 })();
 </script>
