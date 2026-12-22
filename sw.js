@@ -1,6 +1,6 @@
 /* Service worker: guarda tudo no aparelho para funcionar offline. */
 const PREFIX = 'joguinhos-hub-';
-const CACHE = PREFIX + 'v36';
+const CACHE = PREFIX + 'v37';
 const FILES = [
   "./",
   "./index.html",
@@ -617,7 +617,42 @@ const FILES = [
   "./basquete3d/fonts/baloo-2-latin-800-normal.woff2",
   "./basquete3d/fonts/nunito-latin-600-normal.woff2",
   "./basquete3d/fonts/nunito-latin-700-normal.woff2",
-  "./basquete3d/fonts/nunito-latin-800-normal.woff2"
+  "./basquete3d/fonts/nunito-latin-800-normal.woff2",
+  "./regina/",
+  "./regina/estilo.css",
+  "./regina/icons/apple-touch-icon.png",
+  "./regina/icons/icon-192.png",
+  "./regina/icons/icon-512.png",
+  "./regina/index.html",
+  "./regina/jogo.js",
+  "./regina/manifest.webmanifest",
+  "./regina/public/cenarios/biblioteca-das-letras.webp",
+  "./regina/public/cenarios/fazendinha.webp",
+  "./regina/public/cenarios/jardim-das-cores.webp",
+  "./regina/public/cenarios/sala-de-aula.webp",
+  "./regina/public/desenhos/abelha.webp",
+  "./regina/public/desenhos/bola.webp",
+  "./regina/public/desenhos/cachorro.webp",
+  "./regina/public/desenhos/casa.webp",
+  "./regina/public/desenhos/dado.webp",
+  "./regina/public/desenhos/elefante.webp",
+  "./regina/public/desenhos/flor.webp",
+  "./regina/public/desenhos/gato.webp",
+  "./regina/public/desenhos/ilha.webp",
+  "./regina/public/desenhos/leao.webp",
+  "./regina/public/desenhos/maca.webp",
+  "./regina/public/desenhos/macaco.webp",
+  "./regina/public/desenhos/ovo.webp",
+  "./regina/public/desenhos/paleta.webp",
+  "./regina/public/desenhos/passaro.webp",
+  "./regina/public/desenhos/pato.webp",
+  "./regina/public/desenhos/peixe.webp",
+  "./regina/public/desenhos/sapo.webp",
+  "./regina/public/desenhos/sol.webp",
+  "./regina/public/desenhos/tartaruga.webp",
+  "./regina/public/desenhos/uva.webp",
+  "./regina/public/desenhos/vaca.webp",
+  "./regina/public/fontes/baloo2.woff2"
 ];
 
 self.addEventListener('install', (e) => {
