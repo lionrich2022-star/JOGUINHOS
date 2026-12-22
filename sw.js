@@ -1,6 +1,6 @@
 /* Service worker: guarda tudo no aparelho para funcionar offline. */
 const PREFIX = 'joguinhos-hub-';
-const CACHE = PREFIX + 'v38';
+const CACHE = PREFIX + 'v39';
 const FILES = [
   "./",
   "./index.html",
@@ -660,7 +660,21 @@ const FILES = [
   "./regina/public/desenhos/tartaruga.webp",
   "./regina/public/desenhos/uva.webp",
   "./regina/public/desenhos/vaca.webp",
-  "./regina/public/fontes/baloo2.woff2"
+  "./regina/public/fontes/baloo2.woff2",
+  "./stop/",
+  "./stop/index.html",
+  "./stop/fonts.css",
+  "./stop/manifest.webmanifest",
+  "./stop/icons/icon-192.png",
+  "./stop/icons/icon-512.png",
+  "./stop/icons/apple-touch-icon.png",
+  "./stop/icons/icon.svg",
+  "./stop/fonts/baloo-2-latin-600-normal.woff2",
+  "./stop/fonts/baloo-2-latin-700-normal.woff2",
+  "./stop/fonts/baloo-2-latin-800-normal.woff2",
+  "./stop/fonts/nunito-latin-600-normal.woff2",
+  "./stop/fonts/nunito-latin-700-normal.woff2",
+  "./stop/fonts/nunito-latin-800-normal.woff2"
 ];
 
 self.addEventListener('install', (e) => {

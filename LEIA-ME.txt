@@ -10,6 +10,7 @@ O QUE TEM NESTA PASTA
 - cacapalavras/ ....... Caça-Palavras (6 temas e 3 tamanhos)
 - ingles2/ ............ Inglês com a Clarinha 2 (ouvir em inglês e tocar na figura)
 - duelo/ .............. Quiz em Dupla (dois jogadores, um contra o outro)
+- stop/ ............... Stop (adedonha ao vivo, de 2 a 12 pessoas, cada um no seu celular)
 - gincana/ ............ Gincana ao Vivo (quiz ao vivo no telão, cada um responde pelo celular)
 - turma/ .............. Desafio da Turma (quiz ao vivo para escolas, jovens e adultos)
 - matematica/ ......... Matemática Relâmpago (matemática ao vivo, do 6º ano ao ensino médio)
@@ -64,7 +65,7 @@ site com endereço https. Qualquer hospedagem de site simples serve:
       npx vercel --prod
 - GitHub Pages: suba a pasta num repositório e ligue o Pages.
 
-Depois é só abrir o link. A página inicial mostra os 44 jogos.
+Depois é só abrir o link. A página inicial mostra os 45 jogos.
 
 
 2) INSTALAR NO CELULAR
