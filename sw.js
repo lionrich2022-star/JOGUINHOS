@@ -1,6 +1,6 @@
 /* Service worker: guarda tudo no aparelho para funcionar offline. */
 const PREFIX = 'joguinhos-hub-';
-const CACHE = PREFIX + 'v37';
+const CACHE = PREFIX + 'v38';
 const FILES = [
   "./",
   "./index.html",
@@ -627,16 +627,23 @@ const FILES = [
   "./regina/jogo.js",
   "./regina/manifest.webmanifest",
   "./regina/public/cenarios/biblioteca-das-letras.webp",
+  "./regina/public/cenarios/espaco.webp",
   "./regina/public/cenarios/fazendinha.webp",
+  "./regina/public/cenarios/fundo-do-mar.webp",
   "./regina/public/cenarios/jardim-das-cores.webp",
   "./regina/public/cenarios/sala-de-aula.webp",
   "./regina/public/desenhos/abelha.webp",
+  "./regina/public/desenhos/baleia.webp",
   "./regina/public/desenhos/bola.webp",
   "./regina/public/desenhos/cachorro.webp",
+  "./regina/public/desenhos/caranguejo.webp",
   "./regina/public/desenhos/casa.webp",
   "./regina/public/desenhos/dado.webp",
   "./regina/public/desenhos/elefante.webp",
+  "./regina/public/desenhos/estrela-do-mar.webp",
+  "./regina/public/desenhos/estrela.webp",
   "./regina/public/desenhos/flor.webp",
+  "./regina/public/desenhos/foguete.webp",
   "./regina/public/desenhos/gato.webp",
   "./regina/public/desenhos/ilha.webp",
   "./regina/public/desenhos/leao.webp",
@@ -647,6 +654,7 @@ const FILES = [
   "./regina/public/desenhos/passaro.webp",
   "./regina/public/desenhos/pato.webp",
   "./regina/public/desenhos/peixe.webp",
+  "./regina/public/desenhos/polvo.webp",
   "./regina/public/desenhos/sapo.webp",
   "./regina/public/desenhos/sol.webp",
   "./regina/public/desenhos/tartaruga.webp",

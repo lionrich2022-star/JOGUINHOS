@@ -1,5 +1,5 @@
 'use strict';
-/* Aprendendo com a Regina — versão 1. Tudo roda no aparelho: nada é enviado nem guardado. */
+/* Aprendendo com a Regina — versão 2. Tudo roda no aparelho: nada é enviado nem guardado. */
 
 const $ = s => document.querySelector(s);
 const painel = $('#painel'), fundo = $('#fundo'), placar = $('#placar'), festa = $('#festa');
@@ -7,13 +7,14 @@ const btnSom = $('#btn-som'), btnCasa = $('#btn-casa');
 
 /* ---------- Conteúdo (fácil de aumentar depois) ---------- */
 
-// x e y dizem onde está o rosto da Regina em cada imagem (0 a 1)
+// x e y dizem onde está o rosto da Regina em cada imagem (0 a 1); "sobe" levanta a imagem no celular em pé
 const CENARIOS = {
   sala:       { img: 'sala-de-aula',          x: .445, y: .255 },
   jardim:     { img: 'jardim-das-cores',      x: .475, y: .19 },
   biblioteca: { img: 'biblioteca-das-letras', x: .495, y: .26 },
   fazendinha: { img: 'fazendinha',            x: .333, y: .23 },
-  // guardados para a próxima versão: fundo-do-mar e espaco
+  mar:        { img: 'fundo-do-mar',          x: .465, y: .32, sobe: .06 },
+  espaco:     { img: 'espaco',                x: .43,  y: .255 },
 };
 
 // "longe": cores parecidas que não aparecem juntas, para não confundir
@@ -61,6 +62,20 @@ const INGLES = [
   { id: 'bird',  pt: 'pássaro',  img: 'passaro' },
 ];
 
+const MAR = [
+  { id: 'fish',     pt: 'peixe',          img: 'peixe' },
+  { id: 'turtle',   pt: 'tartaruga',      img: 'tartaruga' },
+  { id: 'octopus',  pt: 'polvo',          img: 'polvo' },
+  { id: 'starfish', pt: 'estrela-do-mar', img: 'estrela-do-mar' },
+  { id: 'crab',     pt: 'caranguejo',     img: 'caranguejo' },
+  { id: 'whale',    pt: 'baleia',         img: 'baleia' },
+];
+
+// "fala" conta estrelas, por isso no feminino: uma, duas...
+const NUMEROS = [
+  { id: 1, fala: 'uma' }, { id: 2, fala: 'duas' }, { id: 3, fala: 'três' }, { id: 4, fala: 'quatro' }, { id: 5, fala: 'cinco' },
+];
+
 const ELOGIOS = ['Muito bem!', 'Isso mesmo!', 'Que legal!', 'Parabéns!'];
 const TINTAS = ['#d6246e', '#1769e0', '#0b8a4b', '#7b2fc4', '#d9480f'];
 
@@ -103,7 +118,7 @@ function escolheVoz(idioma) {
 function calaVoz() { falaAtual++; if (temVoz) speechSynthesis.cancel(); }
 
 // Fala uma lista [idioma, texto]. Sempre termina, mesmo sem voz no aparelho.
-function fala(partes) {
+function fala(partes, maximo = 6000) {
   calaVoz();
   const vez = falaAtual;
   if (!somLigado || !temVoz) return Promise.resolve();
@@ -120,7 +135,7 @@ function fala(partes) {
   }
   if (!lista.length) return Promise.resolve();
   return new Promise(fim => {
-    const limite = setTimeout(fim, 6000);
+    const limite = setTimeout(fim, maximo);
     const pronto = () => { clearTimeout(limite); fim(); };
     lista.forEach((u, i) => {
       guardadas.add(u);
@@ -162,8 +177,9 @@ function ajustaCenario() {
   const L = innerWidth, A = innerHeight;
   const l = fundo.naturalWidth || 1792, a = fundo.naturalHeight || 1344;
   const deitado = L >= A, alvo = deitado ? .25 : .5;
-  const e = Math.max(L / l, A / a, L * alvo / (cena.x * l), L * (1 - alvo) / ((1 - cena.x) * l));
-  const topo = deitado ? Math.min(Math.max(cena.y * a * e - A * .38, 0), a * e - A) : 0;
+  const sobe = deitado ? 0 : cena.sobe || 0;
+  const e = Math.max(L / l, A * (1 + sobe) / a, L * alvo / (cena.x * l), L * (1 - alvo) / ((1 - cena.x) * l));
+  const topo = deitado ? Math.min(Math.max(cena.y * a * e - A * .38, 0), a * e - A) : A * sobe;
   fundo.style.width = l * e + 'px';
   fundo.style.height = a * e + 'px';
   fundo.style.transform = `translate(${L * alvo - cena.x * l * e}px,${-topo}px)`;
@@ -189,7 +205,37 @@ function soltaEstrelas(x, y, quantas) {
   festa.innerHTML = h;
 }
 
-/* ---------- As três brincadeiras ---------- */
+/* ---------- As brincadeiras ---------- */
+
+const pausa = ms => new Promise(f => setTimeout(f, ms));
+
+// Brincadeira de palavra em inglês: serve para a fazendinha e para o fundo do mar
+const palavras = (cenario, lista) => ({
+  cenario,
+  rodadas: () => embaralha(lista),
+  opcoes: p => [p, ...embaralha(lista.filter(o => o !== p)).slice(0, 2)],
+  balao: p => `${desenho(p.img)}<span>Toque no desenho:<big>${p.id}</big></span>`,
+  pede: p => [['pt-BR', 'Toque no desenho:'], ['en-US', p.id]],
+  botao: p => ({ classe: 'carta', estilo: '', html: desenho(p.img), nome: p.pt }),
+  acerto: (p, elogio) => [['pt-BR', elogio], ['en-US', p.id], ['pt-BR', p.pt]],
+  premio: p => `${desenho(p.img)}<em>${p.id}</em><small>${p.pt}</small>`,
+});
+
+// Acende as estrelas uma de cada vez. "emVoz": a Regina conta junto.
+let contagem = 0;
+async function contaEstrelas(emVoz) {
+  const minha = ++contagem, vale = () => minha === contagem;
+  const estrelas = [...painel.querySelectorAll('.ceu > span')];
+  estrelas.forEach(e => e.classList.remove('acesa', 'pisca'));
+  for (const [i, e] of estrelas.entries()) {
+    if (!vale()) return false;
+    void e.offsetWidth;
+    e.classList.add(emVoz ? 'acesa' : 'pisca');
+    if (!emVoz) nota(523 + i * 60, 0, .25, .07, 'sine');
+    await Promise.all([pausa(emVoz ? 750 : 650), emVoz && fala([['pt-BR', NUMEROS[i].fala]], 2500)]);
+  }
+  return vale();
+}
 
 const JOGOS = {
   cores: {
@@ -216,15 +262,35 @@ const JOGOS = {
     acerto: (l, elogio) => [['pt-BR', `${elogio} ${l.som}, de ${l.palavra}!`]],
     premio: l => `${desenho(l.img)}<em>${l.id}</em> de <em>${l.palavra[0]}</em>${l.palavra.slice(1)}`,
   },
-  ingles: {
-    cenario: 'fazendinha',
-    rodadas: () => embaralha(INGLES),
-    opcoes: p => [p, ...embaralha(INGLES.filter(o => o !== p)).slice(0, 2)],
-    balao: p => `${desenho(p.img)}<span>Toque no desenho:<big>${p.id}</big></span>`,
-    pede: p => [['pt-BR', 'Toque no desenho:'], ['en-US', p.id]],
-    botao: p => ({ classe: 'carta', estilo: '', html: desenho(p.img), nome: p.pt }),
-    acerto: (p, elogio) => [['pt-BR', elogio], ['en-US', p.id], ['pt-BR', p.pt]],
-    premio: p => `${desenho(p.img)}<em>${p.id}</em><small>${p.pt}</small>`,
+  ingles: palavras('fazendinha', INGLES),
+  mar: palavras('mar', MAR),
+  espaco: {
+    cenario: 'espaco',
+    rodadas: () => { // começa com poucas estrelas e nunca repete o mesmo número em seguida
+      const l = [...embaralha(NUMEROS.slice(0, 3)), ...embaralha(NUMEROS.slice(3))];
+      while (l.length < 8) l.push(sorteia(NUMEROS.filter(n => !l.slice(-2).includes(n))));
+      return l;
+    },
+    opcoes: n => [n, ...embaralha(NUMEROS.filter(o => o !== n)).slice(0, 2)].sort((a, b) => a.id - b.id),
+    emOrdem: true,
+    balao: () => 'Quantas estrelas você vê?',
+    pede: () => [['pt-BR', 'Quantas estrelas você vê?']],
+    meio: n => `<div class="ceu" role="img" aria-label="Estrelas para contar">${`<span>${desenho('estrela')}<b></b></span>`.repeat(n.id)}</div>`,
+    botao: (n, i) => ({ classe: 'carta numero', estilo: `--c:${TINTAS[(i + rodada) % TINTAS.length]}`, html: `<span>${n.id}</span>`, nome: String(n.id) }),
+    async quase(balao) {
+      balao.textContent = 'Quase! Vamos contar de novo';
+      const vez = ++contagem;
+      await Promise.all([pausa(700), fala([['pt-BR', 'Quase! Vamos contar de novo.']])]);
+      if (vez === contagem) contaEstrelas(false);
+    },
+    async festeja(n, balao) {
+      await pausa(900);
+      if (!await contaEstrelas(true)) return;
+      const frase = `${n.fala} ${n.id > 1 ? 'estrelas' : 'estrela'}!`;
+      balao.textContent = frase[0].toUpperCase() + frase.slice(1);
+      await Promise.all([pausa(1500), fala([['pt-BR', frase]])]);
+    },
+    acerto: (n, elogio) => [['pt-BR', elogio]],
   },
 };
 
@@ -236,21 +302,23 @@ function desenhaPlacar() {
 }
 
 function inicio() {
-  partida++; calaVoz(); jogo = null; repete = null; lista = [];
+  partida++; contagem++; calaVoz(); jogo = null; repete = null; lista = [];
   mudaCenario('sala');
   btnCasa.hidden = true; placar.innerHTML = ''; placar.hidden = true;
   painel.className = 'inicio';
   painel.innerHTML = `<h1>Aprendendo <b>com a Regina</b></h1>
-    <nav class="menu">
+    <nav class="menu cinco">
       <button class="grande" data-jogo="cores" style="--c:#d6246e;--s:#9c1550">${desenho('paleta')}Cores</button>
       <button class="grande" data-jogo="abc" style="--c:#1769e0;--s:#0f489c">${desenho('abelha')}ABC</button>
       <button class="grande" data-jogo="ingles" style="--c:#138a3e;--s:#0b5f2a">${desenho('gato')}Inglês</button>
+      <button class="grande" data-jogo="mar" style="--c:#0b7d93;--s:#075564">${desenho('polvo')}Fundo do Mar</button>
+      <button class="grande" data-jogo="espaco" style="--c:#6a2fc0;--s:#481c8a">${desenho('foguete')}Espaço</button>
     </nav>`;
   painel.querySelectorAll('[data-jogo]').forEach(b => b.onclick = () => comeca(b.dataset.jogo));
 }
 
 function comeca(nome) {
-  partida++; jogo = JOGOS[nome]; jogo.nome = nome;
+  partida++; contagem++; jogo = JOGOS[nome]; jogo.nome = nome;
   lista = jogo.rodadas(); rodada = 0;
   mudaCenario(jogo.cenario);
   btnCasa.hidden = false; placar.hidden = false;
@@ -259,10 +327,11 @@ function comeca(nome) {
 }
 
 function mostraRodada() {
-  travado = false;
-  const certo = lista[rodada], opcoes = embaralha(jogo.opcoes(certo));
+  travado = false; contagem++;
+  const certo = lista[rodada], sorteadas = jogo.opcoes(certo), opcoes = jogo.emOrdem ? sorteadas : embaralha(sorteadas);
   desenhaPlacar();
-  painel.innerHTML = '<button class="balao" aria-live="polite"></button><div class="opcoes"></div>';
+  painel.innerHTML = '<button class="balao" aria-live="polite"></button>' + (jogo.meio ? jogo.meio(certo) : '') + '<div class="opcoes"></div>';
+  painel.classList.toggle('contar', !!jogo.meio);
   const balao = painel.firstChild, area = painel.lastChild;
   balao.innerHTML = jogo.balao(certo);
   opcoes.forEach((o, i) => {
@@ -275,7 +344,7 @@ function mostraRodada() {
     b.onclick = () => o === certo ? acertou(b, balao, area, certo) : errou(balao, area);
     area.append(b);
   });
-  repete = () => { if (!travado) { balao.innerHTML = jogo.balao(certo); fala(jogo.pede(certo)); } };
+  repete = () => { if (!travado) { contagem++; balao.innerHTML = jogo.balao(certo); fala(jogo.pede(certo)); } };
   balao.onclick = repete;
   fala(jogo.pede(certo));
 }
@@ -283,6 +352,7 @@ function mostraRodada() {
 function errou(balao, area) {
   if (travado) return;
   somQuase();
+  if (jogo.quase) return jogo.quase(balao);
   balao.textContent = 'Quase! Tenta de novo';
   fala([['pt-BR', 'Quase! Tenta de novo.']]);
   const certa = area.querySelector('[data-certo]');
@@ -291,7 +361,7 @@ function errou(balao, area) {
 
 async function acertou(botao, balao, area, certo) {
   if (travado) return;
-  travado = true;
+  travado = true; contagem++;
   const minha = partida, elogio = rodada === 0 ? ELOGIOS[0] : sorteia(ELOGIOS);
   const r = botao.getBoundingClientRect();
   soltaEstrelas(r.left + r.width / 2, r.top + r.height / 2, 26);
@@ -308,7 +378,9 @@ async function acertou(botao, balao, area, certo) {
   const espera = new Promise(f => setTimeout(f, jogo.premio ? 3000 : 2000));
   await new Promise(f => setTimeout(f, 380)); // deixa o som alegre tocar antes da voz
   if (minha !== partida) return;
-  await Promise.all([espera, fala(jogo.acerto(certo, elogio))]);
+  await Promise.all([jogo.festeja ? 0 : espera, fala(jogo.acerto(certo, elogio))]);
+  if (minha !== partida) return;
+  if (jogo.festeja) await jogo.festeja(certo, balao);
   if (minha !== partida) return;
   rodada < lista.length ? mostraRodada() : parabens();
 }
@@ -316,6 +388,7 @@ async function acertou(botao, balao, area, certo) {
 function parabens() {
   const n = lista.length;
   placar.hidden = true;
+  painel.className = '';
   painel.innerHTML = `<section class="fim"><h2>Parabéns!</h2>
       <div class="ganhas">${lista.map((_, i) => estrela('', `animation-delay:${i * .12}s`)).join('')}</div>
       <p>Você ganhou ${n} estrelinhas!</p></section>
@@ -355,6 +428,6 @@ inicio();
 
 // Adianta as imagens para não piscar na primeira rodada
 addEventListener('load', () => {
-  [...Object.values(CENARIOS).map(c => `cenarios/${c.img}`), ...[...LETRAS, ...INGLES].map(o => `desenhos/${o.img}`)]
+  [...Object.values(CENARIOS).map(c => `cenarios/${c.img}`), ...[...LETRAS, ...INGLES, ...MAR, { img: 'estrela' }].map(o => `desenhos/${o.img}`)]
     .forEach(n => { new Image().src = `public/${n}.webp`; });
 });
