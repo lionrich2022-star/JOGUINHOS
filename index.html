@@ -73,6 +73,7 @@ footer{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;font-
 </header>
 <p class="sub">Escolha um jogo. Depois de aberto uma vez, ele funciona sem internet. Para ter o jogo no aparelho, toque em 📲 Instalar.</p>
 <main class="grid">
+<div class="cx"><a class="card" href="salinasturbo/"><img src="salinasturbo/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Salinas Turbo</span><br><span class="d">Corrida 3D pelas ruas de Salinas: 5 fases, nitro, rampas e garagem de carros!</span><span class="lead" id="lead-salinasturbo"></span></span></a><a class="inst" href="salinasturbo/#instalar" aria-label="Instalar Salinas Turbo"><b>📲</b>Instalar</a></div>
 <div class="cx"><a class="card" href="regina/"><img src="regina/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Aprendendo com a Regina</span><br><span class="d">Cores, letras, números e inglês com a Regina. De 3 a 6 anos.</span></span></a><a class="inst" href="regina/#instalar" aria-label="Instalar Aprendendo com a Regina"><b>📲</b>Instalar</a></div>
 <div class="cx"><a class="card" href="stop/"><img src="stop/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Stop</span><br><span class="d">A adedonha ao vivo: pare a roleta e jogue com a turma pelo celular.</span></span></a><a class="inst" href="stop/#instalar" aria-label="Instalar Stop"><b>📲</b>Instalar</a></div>
 <div class="cx"><a class="card" href="turma/"><img src="turma/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Desafio da Turma</span><br><span class="d">Quiz ao vivo para escolas: cada aluno responde pelo celular.</span><span class="lead" id="lead-turma"></span></span></a><a class="inst" href="turma/#instalar" aria-label="Instalar Desafio da Turma"><b>📲</b>Instalar</a></div>
@@ -133,6 +134,7 @@ footer{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;font-
     var a=list(k).sort(function(x,y){ return low?(x.s-y.s):(y.s-x.s); }), el=document.getElementById("lead-"+slug);
     if(el&&a.length) el.textContent="🥇 "+a[0].n+" · "+a[0].s+suf;
   }
+  try{ var st=JSON.parse(localStorage.getItem("salinas_turbo_v1")||"{}"), sr=st.rank&&st.rank.centro&&st.rank.centro[0]; if(sr) document.getElementById("lead-salinasturbo").textContent="🥇 "+sr.n+" · "+Math.floor(sr.t/60)+":"+("0"+(sr.t%60).toFixed(1)).slice(-4); }catch(e){}
   lead("mapa","mapa",false," pontos"); lead("mercadinho","mercadinho",false," pontos"); lead("relogio","relogio",false," pontos"); lead("lixo","lixo",false," pontos");
   lead("cacapalavras","cacapalavras",false," pontos"); lead("ingles2","ingles2",false," pontos");
   

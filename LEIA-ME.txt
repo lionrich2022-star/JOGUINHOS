@@ -3,6 +3,7 @@ JOGUINHOS (PWA) - Criado por Wesley de Jesus
 
 O QUE TEM NESTA PASTA
 - index.html ......... página inicial com todos os jogos
+- salinasturbo/ ....... Salinas Turbo (corrida 3D por Salinas, 5 fases, garagem e progresso salvo)
 - mapa/ ............... Mapa do Brasil (estados, siglas e capitais)
 - mercadinho/ ......... Mercadinho (pagar a compra e dar o troco)
 - relogio/ ............ Que Horas São? (ler o relógio de ponteiros)
@@ -65,7 +66,7 @@ site com endereço https. Qualquer hospedagem de site simples serve:
       npx vercel --prod
 - GitHub Pages: suba a pasta num repositório e ligue o Pages.
 
-Depois é só abrir o link. A página inicial mostra os 45 jogos.
+Depois é só abrir o link. A página inicial mostra os 46 jogos.
 
 
 2) INSTALAR NO CELULAR
