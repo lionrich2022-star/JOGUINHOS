@@ -27,7 +27,7 @@ function letreiros(){const[c,g]=tela(1024,512);g.textAlign='center';g.textBaseli
 export const junta=o=>Object.assign(UV,o),UVde=k=>UV[k];
 export const SO=(k,x,y,w,h)=>{const[u0,v0,u1,v1,W,H]=UV[k],e=.00015;return[mix(u0,u1,x/W)+e,mix(v1,v0,(y+h)/H)+e,mix(u0,u1,(x+w)/W)-e,mix(v1,v0,y/H)-e]};
 // O = pe da ponta esquerda (quem olha), U = para a direita, N = para fora
-export function face(B0,k,O,U,N,F=[],c){const B={foto:[B0.foto,B0.foto2,B0.foto3][UV[k][7]||0],reb:B0.reb};const[,,,,W,H]=UV[k],[cx,cy,cw,ch]=c||[0,0,W,H],yb=cy+ch,P=(x,y,d=0)=>V(O.x+U.x*(x-cx)+N.x*d,O.y+(yb-y),O.z+U.z*(x-cx)+N.z*d);
+export function face(B0,k,O,U,N,F=[],c){const B={foto:[B0.foto,B0.foto2,B0.foto3,B0.foto4][UV[k][7]||0],reb:B0.reb};const[,,,,W,H]=UV[k],[cx,cy,cw,ch]=c||[0,0,W,H],yb=cy+ch,P=(x,y,d=0)=>V(O.x+U.x*(x-cx)+N.x*d,O.y+(yb-y),O.z+U.z*(x-cx)+N.z*d);
   B.foto.quad(P(cx,yb),P(cx+cw,yb),P(cx+cw,cy),P(cx,cy),N,SO(k,cx,cy,cw,ch));
   for(const[x,y,w,h,d]of F){B.foto.quad(P(x,y+h,d),P(x+w,y+h,d),P(x+w,y,d),P(x,y,d),N,SO(k,x,y,w,h));const b=.12,L=U.clone().negate();
     B.foto.quad(P(x,y+h,0),P(x,y+h,d),P(x,y,d),P(x,y,0),L,SO(k,x,y,b,h));B.foto.quad(P(x+w,y+h,d),P(x+w,y+h,0),P(x+w,y,0),P(x+w,y,d),U,SO(k,x+w-b,y,b,h));
@@ -114,7 +114,7 @@ export function montaReal(w0,B,I,at,a,b,r){for(const o of LOJAS)if(o.s>=a&&o.s<b
   plac('gnorte',172.2,9.3,5.4,1.3);plac('topb',212.5,10.7,4.3);plac('jc',244.45,10.87,.72,.01);plac('fabrica',248.6,10.87,.72,.01);
   for(const[s,fn,f]of GRUPOS)if(s>=a&&s<b){fn(w0,B,I,r);at.b=Math.max(at.b,f||s+20)}
   // bairro e morros atras dos predios
-  if(a<FIM_PAS)for(let i=0;i<(w0.det>1?16:8);i++){const s=a+r()*(b-a),l=-(66+r()*r()*110),q=w0.quadro(s),y=w0.p.relevo(s,l),w=8+r()*5,h=3.2+(r()<.35?3:0)+r(),c=[0xefe6d4,0xe0b89a,0xf4f2ec,0xb0583c,0xcfdcd4,0xe6cf9a,0xd8d6d0][r()*7|0];if(s>388&&s<474&&l>-82)continue;B.par.geo(new T.BoxGeometry(w,h+3,w*.85),q.m(l,y+h/2-1.4),c);if(r()<.65)B.telha.geo(new T.ConeGeometry(w*.8,1.7,4),q.m(l,y+h+.9,0,.785));else B.liso.geo(new T.CylinderGeometry(.7,.6,1,12),q.m(l,y+h+.6,1),0x2a66b8);for(const d of[-.26,.2])B.liso.quad(q.pt(l+w/2+.04,y+1,w*d-.6),q.pt(l+w/2+.04,y+1,w*d+.6),q.pt(l+w/2+.04,y+2.2,w*d+.6),q.pt(l+w/2+.04,y+2.2,w*d-.6),q.R.clone(),undefined,0x33414a);for(let k=0;k<3;k++)I.ar.push(q.m(l+w*.7,w0.p.relevo(s,l+w*.7)-.1,5+k*1.3,r()*6,1.6+r()*1.4))}
+  if(a<FIM_PAS)for(let i=0;i<(w0.det>1?16:8);i++){const s=a+r()*(b-a),l=-(66+r()*r()*110),q=w0.quadro(s),so=w0.solo?.(q.pt(l,0),36);if(so===null||s<-30)continue;const y=so==null?w0.p.relevo(s,l):so-q.P.y,w=8+r()*5,h=3.2+(r()<.35?3:0)+r(),c=[0xefe6d4,0xe0b89a,0xf4f2ec,0xb0583c,0xcfdcd4,0xe6cf9a,0xd8d6d0][r()*7|0];if(s>388&&s<474&&l>-82)continue;B.par.geo(new T.BoxGeometry(w,h+3,w*.85),q.m(l,y+h/2-1.4),c);if(r()<.65)B.telha.geo(new T.ConeGeometry(w*.8,1.7,4),q.m(l,y+h+.9,0,.785));else B.liso.geo(new T.CylinderGeometry(.7,.6,1,12),q.m(l,y+h+.6,1),0x2a66b8);for(const d of[-.26,.2])B.liso.quad(q.pt(l+w/2+.04,y+1,w*d-.6),q.pt(l+w/2+.04,y+1,w*d+.6),q.pt(l+w/2+.04,y+2.2,w*d+.6),q.pt(l+w/2+.04,y+2.2,w*d-.6),q.R.clone(),undefined,0x33414a);for(let k=0;k<3;k++)I.ar.push(q.m(l+w*.7,w0.p.relevo(s,l+w*.7)-.1,5+k*1.3,r()*6,1.6+r()*1.4))}
   for(const s of[97,102,245,248,416,420,562,568])if(s>=a&&s<b)for(const l of[78])I.c1.push(w0.quadro(s).m(l+r()*2,w0.p.relevo(s,l)-.3,r()*3,r()*6,1+r()*.35));
   // casas comuns entre os predios das fotos
   for(const[q,s0,s1]of[[-1,2,45.4],[1,15.6,45.6]])for(let s=s0;s<s1-4;){let w=Math.min(8+r()*2.5,s1-s);if(s1-s-w<5)w=s1-s;if(s>=a&&s<b)predio(w0,B,s+w/2,q,w,'cidade',r);s+=w+.05}

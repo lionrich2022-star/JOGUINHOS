@@ -6,19 +6,25 @@ const GIRO=[[-378,-54],[-338,-30],[-192,-30],[-107,25.5],[50,25.5],[74,13.5],[12
 const reta=v=>{if(v<=GIRO[0][0])return GIRO[0][1];for(let i=1;i<GIRO.length;i++)if(v<GIRO[i][0]){const[a,b]=GIRO[i-1],[c,d]=GIRO[i];return mix(b,d,(v-a)/(c-a))}return GIRO.at(-1)[1]};
 export const giro=v=>{let t=0;for(let d=-12;d<=12;d+=4)t+=reta(v+d);return t/7*Math.PI/180};
 // ---- Avenida Florips Crispim: duas pistas com canteiro no meio e a rotatoria ----
-export const ROT=330,FIM_FLO=590;
+export const ROT=330,FIM_FLO=722;
 const onda=(u,m)=>{const d=Math.abs(u-ROT);return d<m?Math.cos(Math.PI*d/(2*m))**2:0};
-export const larguraFlo=u=>u>553?mix(12.2,7.35,suave(553,FIM_FLO,u)):12.2+15.6*onda(u,48);
+export const larguraFlo=u=>u>692?mix(12.2,7.35,suave(692,FIM_FLO,u)):12.2+15.6*onda(u,48);
 // por onde passa a faixa de quem corre (na corrida) ou anda pela direita (no passeio)
-export const faixaFlo=u=>u>548?mix(6.5,0,suave(548,612,u)):6.5+15.1*onda(u,52);
-// caminho e altura da cidade inteira, medidos no mapa. Distancias a partir do comeco de cada trecho
-export const caminho=({flo,off,av})=>{const c=[],al=[];if(flo!=null){c.push([flo-400,50],[flo+568,50],[flo+634,-54]);al.push([flo-400,13.6],[flo-60,14.4],[flo+40,14.2],[flo+110,11.4],[flo+205,3.6],[flo+262,.7],[flo+288,.05],[flo+375,0],[flo+552,-3.8],[flo+660,-4.6])}
-  if(off!=null){for(const[v,g]of GIRO)if(v>-378)c.push([off+v,g]);al.push([off-300,-4.6],[off+900,-4.6])}
-  if(av!=null){if(off!=null)c.push([av-268,48],[av-222,16]);else c.push([av-600,24],[av-150,24]);c.push([av-90,16],[av+230,16],[av+520,11],[av+700,8],[av+1600,8]);al.push([av-120,-4.4],[av+300,-3.4],[av+1100,1.6],[av+1600,3])}return{c,al}};
+export const faixaFlo=u=>u>684?mix(6.5,0,suave(684,748,u)):6.5+15.1*onda(u,52);
+// caminho medido no mapa; altura medida no terreno (satelite SRTM, 30 m), com a rotatoria valendo zero. Distancias a partir do comeco de cada trecho
+export const caminho=({flo,mer,off,off2,av,sg})=>{const c=[],al=[];
+  // caminho certo em volta do Mercado, medido no mapa e conferido com Wesley: direita, esquerda, e esquerda na ponte (alturas do terreno, 30 em 30 m)
+  if(mer!=null){c.push([flo-400,95],[mer,95],[mer+47,198],[mer+112,198],[mer+165,83]);al.push([flo-400,14],[flo-80,17.4],[flo-4,20.4],[flo+40,20.2],[flo+72,18.6],[flo+110,15.4],[flo+148,12.2],[flo+186,9.2],[flo+224,6],[flo+262,2.6],[flo+292,.4],[flo+330,0],[flo+368,-.3],[flo+414,-2],[flo+452,-4],[flo+490,-6],[flo+528,-7.9],[flo+566,-8.8],[flo+640,-8.5],[mer,-7.6],[mer+112,-6.4],[mer+354,-6.6]);
+    if(sg!=null){c.push([mer+354,83],[sg+14,16],[sg+130,18]);al.push([sg+14,-6.9],[sg+30,-7.4],[sg+126,-10.4],[sg+174,-10.6],[sg+260,-9.9],[sg+288,-9],[sg+316,-6.8],[sg+344,-4.2],[sg+371,-2.7],[sg+399,-1.4],[sg+427,-.3],[sg+455,0],[sg+566,-.2],[sg+594,-1.4],[sg+650,-2.2],[sg+706,-4.3],[sg+790,-4.9],[sg+870,-4],[sg+956,-3.4])}
+    else{c.push([mer+341,83],[mer+375,-38]);for(const[v,g]of GIRO)if(v>-335)c.push([off+v,g]);al.push([off-330,-6.8],[off-240,-8],[off+1300,-8])}
+    if(av!=null){c.push([av-90,16],[av+230,16],[av+520,11],[av+700,8],[av+1600,8]);al.push([av-12,-2.1],[av+122,-1.6],[av+350,.5],[av+654,2.6],[av+882,5.4],[av+1034,7],[av+1262,10.4],[av+1600,12.5])}return{c,al}}
+  if(flo!=null){c.push([flo-400,50],[flo+568,50],[flo+634,-54]);al.push([flo-400,14],[flo-80,17.4],[flo-4,20.4],[flo+40,20.2],[flo+72,18.6],[flo+110,15.4],[flo+148,12.2],[flo+186,9.2],[flo+224,6],[flo+262,2.6],[flo+292,.4],[flo+330,0],[flo+368,-.3],[flo+414,-2],[flo+452,-4],[flo+490,-6],[flo+528,-7.9],[flo+566,-9.2],[flo+604,-10],[flo+660,-10.6])}
+  if(off!=null){for(const[v,g]of GIRO)if(v>-378)c.push([off+v,g]);al.push([off-300,-10.6],[off+900,-10.6])}
+  if(av!=null){if(off!=null)c.push([av-268,48],[av-222,16]);else c.push([av-600,24],[av-150,24]);c.push([av-90,16],[av+230,16],[av+520,11],[av+700,8],[av+1600,8]);al.push([av-410,-9.5],[av-258,-6],[av-106,-3.6],[av+122,-1.6],[av+350,.5],[av+654,2.6],[av+882,5.4],[av+1034,7],[av+1262,10.4],[av+1600,12.5])}return{c,al}};
 const linha=(L,v)=>{if(v<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(v<L[i][0]){const[a,b]=L[i-1],[c,d]=L[i];return mix(b,d,(v-a)/(c-a))}return L.at(-1)[1]};
 export class Pista{
   constructor(f){
-    this.real=f.real;this.off=f.off===null?-1e6:f.off||0;this.flo=f.flo;this.av=f.av;const cam=f.flo!=null||f.av!=null?caminho(f):null;this.comp=f.zonas.reduce((a,z)=>a+z[1],0);this.fim=this.comp+320;
+    this.real=f.real;this.off=f.off===null?-1e6:f.off||0;this.flo=f.flo;this.av=f.av;this.mer=f.mer;this.sg=f.sg;const cam=f.flo!=null||f.av!=null?caminho(f):null;this.comp=f.zonas.reduce((a,z)=>a+z[1],0);this.fim=this.comp+320;
     const n=this.n=Math.ceil((this.fim-INI)/PASSO)+1,r=sorteador(f.semente);
     for(const k of['x','y','z','h','k','i','amp','plano','cid','rio'])this[k]=new Float32Array(n);
     this.zonas=[];let a=0;for(const[t,c]of f.zonas){this.zonas.push({t,a,b:a+c});a+=c}
@@ -37,6 +43,7 @@ export class Pista{
       k+=(kt-k)*.075;inc+=(it-inc)*.06;h+=k*PASSO;x+=Math.sin(h)*PASSO;z-=Math.cos(h)*PASSO;y+=inc*PASSO}
       this.x[j]=x;this.y[j]=y;this.z[j]=z;this.h[j]=h;this.k[j]=k;this.i[j]=inc;
       this.amp[j]=zn=='serra'?26:zn=='cana'?5:4;this.plano[j]=/praca|feira|mercado|pracinha/.test(zn)?70:zn=='florips'?84:zn=='avenida'?62:zn=='onibus'?48:urb(zn)||zn=='ponte'?36:zn=='cana'?40:11;this.cid[j]=urb(zn)||zn=='ponte'?1:0;this.rio[j]=zn=='ponte'?1:0}
+    if(f.mer!=null)for(let j=0;j<n;j++){const s=INI+j*PASSO-f.mer;if(s>-80&&s<430)this.plano[j]=130;else if(s>=430&&!this.rio[j])this.plano[j]=Math.max(this.plano[j],70)}
     for(const k of['amp','plano','rio']){const o=this[k].slice();let ac=0;const J=k=='rio'?9:24;for(let j=0;j<n;j++){ac=0;for(let q=-J;q<=J;q++)ac+=o[lim(j+q,0,n-1)];this[k][j]=ac/(2*J+1)}}
   }
   zona(s){for(const z of this.zonas)if(s<z.b)return z.t;return this.zonas.at(-1).t}
@@ -45,12 +52,15 @@ export class Pista{
   em(s,lat=0,o={}){const h=this.val(this.h,s);o.h=h;o.k=this.val(this.k,s);o.i=this.val(this.i,s);const c=Math.cos(h),q=Math.sin(h);
     o.x=this.val(this.x,s)+c*lat;o.z=this.val(this.z,s)+q*lat;o.y=this.val(this.y,s);return o}
   // linha de quem corre: na Florips ela vai pela pista da direita e contorna a rotatoria
-  ec(s,lat=0,o={}){if(!this.desvia||this.flo==null||s-this.flo>614)return this.em(s,lat,o);const u=s-this.flo,q=mix(.58,1,suave(548,612,u)),d=faixaFlo(u),i=Math.atan((faixaFlo(u+1)-faixaFlo(u-1))/2);this.em(s,d+lat*q,o);o.h+=i;return o}
+  ec(s,lat=0,o={}){if(!this.desvia||this.flo==null||s-this.flo>750)return this.em(s,lat,o);const u=s-this.flo,q=mix(.58,1,suave(684,748,u)),d=faixaFlo(u),i=Math.atan((faixaFlo(u+1)-faixaFlo(u-1))/2);this.em(s,d+lat*q,o);o.h+=i;return o}
   relevo(s,lat){let a=Math.abs(lat);const mg=this.flo!=null&&s-this.flo<FIM_FLO?larguraFlo(s-this.flo)-7.35:0;const pl=this.val(this.plano,s),am=this.val(this.amp,s);
     if(a-mg<6.4)return-.3;let g=a-mg<8?-.3*(8-a+mg)/1.6:0;
     if(a>pl){const t=Math.min((a-pl)/60,3.2);g+=am*Math.pow(t,1.25)*(.25+1.1*ruido(s*.011+(lat>0?70:0),a*.016))+suave(0,14,a-pl)*(ruido(s*.09,lat*.09)-.4)*1.2}
     const v=s-this.off;if(this.real&&v>90&&v<715){const t=suave(92,130,v)*suave(700,662,v);if(lat>20)g=mix(g,lat<62?mix(.1,-4.9+1.1*ruido(s*.05,lat*.09),suave(20,30,lat)):mix(-4.9,-1.2,suave(62,78,lat)),t);else if(lat<-10)g=mix(g,-.25,suave(150,70,-lat))}const ri=this.val(this.rio,s);if(ri>.01)g=mix(g,-5.8+1.6*ruido(s*.06,lat*.05),suave(.25,1,ri)*suave(7.4,9.5,a));return g}
   chao(s,lat){return this.val(this.y,s)+this.relevo(s,lat)}
+  // ponto da pista mais perto de um lugar do mundo, para quando a rua da voltas
+  perto(x,z){const n=this.n;let D=1e18,b=0;for(let j=0;j<n;j+=6){const d=(this.x[j]-x)**2+(this.z[j]-z)**2;if(d<D){D=d;b=j}}D=1e18;let c=b;for(let j=Math.max(0,b-6);j<=Math.min(n-1,b+6);j++){const d=(this.x[j]-x)**2+(this.z[j]-z)**2;if(d<D){D=d;c=j}}
+    const h=this.h[c],X=x-this.x[c],Z=z-this.z[c],ds=lim(X*Math.sin(h)-Z*Math.cos(h),-PASSO,PASSO),d=Math.sqrt(D);return{s:INI+c*PASSO+ds,lat:Math.sign(X*Math.cos(h)+Z*Math.sin(h)||1)*(Math.abs(ds)<PASSO?Math.abs(X*Math.cos(h)+Z*Math.sin(h)):d),d}}
   // acha (s,lat) de um ponto do mundo
   porZ(z){let a=0,b=this.n-1;while(b-a>1){const m=a+b>>1;if(this.z[m]>z)a=m;else b=m}const t=lim((this.z[a]-z)/(this.z[a]-this.z[b]||1),0,1);return INI+(a+t)*PASSO}
 }

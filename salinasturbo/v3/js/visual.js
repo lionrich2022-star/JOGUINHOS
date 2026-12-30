@@ -14,6 +14,8 @@ vec3 CustomToneMapping( vec3 color ) { vec3 g=sqrt(ACESFilmicToneMapping(color*1
   g=clamp(g,0.,1.);return g*g; }`);
 
 // segura o clarao do sol nas superficies lisas (LAT_CARRO: carros, ainda mais suave)
+// ponto com conta quebrada vira preto em vez de estragar o reflexo dos carros
+T.ShaderChunk.opaque_fragment+='\ngl_FragColor.rgb=min(max(gl_FragColor.rgb,vec3(0.)),vec3(400.));\n';// max e min trocam a conta quebrada por zero em qualquer placa de video
 T.ShaderChunk.lights_fragment_end+=`
 #if defined( STANDARD )
 #ifdef LAT_CARRO
@@ -30,7 +32,7 @@ reflectedLight.directSpecular=min(reflectedLight.directSpecular,vec3(.35));
 const TX={},MED={asf:[.1112,.1095,.0968],tij:[.4142,.1948,.103],reb:[.4163,.373,.3583],hex:[.4151,.3389,.2444],telha:[.3158,.0847,.023],terra:[.2279,.0971,.0383],pav:[.4962,.4773,.3467]};
 const RUG={asf:.77,tij:.99,reb:.92,hex:.87,telha:.92,terra:.67,pav:.84};
 let pronto=null,leve=false;
-export function carregaTx(nivel){return pronto??=(()=>{leve=nivel<1;const s=nivel>1?'g':'p',L=new T.TextureLoader;return Promise.all(Object.keys(MED).flatMap(k=>[[k,`v2/img/tx/${k}-${s}.webp`],[k+'N',`v2/img/tx/${k}N-${s}.jpg`]].map(async([n,u])=>{if(leve&&n!=k)return;let t;try{t=await L.loadAsync(u)}catch{return}t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=nivel>1?12:nivel?6:2;if(n==k)t.colorSpace=T.SRGBColorSpace;TX[n]=t})))})()}
+export function carregaTx(nivel){return pronto??=(()=>{leve=nivel<1;const s=nivel>1?'g':'p',L=new T.TextureLoader;return Promise.all(Object.keys(MED).flatMap(k=>[[k,`v3/img/tx/${k}-${s}.webp`],[k+'N',`v3/img/tx/${k}N-${s}.jpg`]].map(async([n,u])=>{if(leve&&n!=k)return;let t;try{t=await L.loadAsync(u)}catch{return}t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=nivel>1?12:nivel?6:2;if(n==k)t.colorSpace=T.SRGBColorSpace;TX[n]=t})))})()}
 export const fotoTx=k=>TX[k]?.image;
 export const U={ssr:{value:0},molha:{value:0},t:{value:0}};
 const junta=(m,f,chave)=>{const a=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{a?.call(m,s,r);f(s)};m.customProgramCacheKey=()=>chave;m.needsUpdate=true};
@@ -41,15 +43,15 @@ float dR(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(dH(i)
 // modo: chao, parede ou uv | troca: a foto substitui o desenho | rua: brilho do asfalto | cor: tinta por cima
 export function detalha(m,{t,m:tam,f=1,n=1,r=.6,modo='parede',troca=0,rua=0,cor=null,duplo=1,borra=5}){if(!m||m.userData.det)return m;m.userData.det=1;if(!TX[t]||!leve&&!TX[t+'N'])return m;
   const D={};D['DET_'+modo.toUpperCase()]=1;if(troca)D.DET_TROCA=1;if(rua)D.DET_RUA=1;if(duplo&&!leve)D.DET_DUPLO=1;if(!leve)D.DET_NOR=1;m.defines={...m.defines,...D};
-  junta(m,s=>{Object.assign(s.uniforms,{dMap:{value:TX[t]},dNor:{value:TX[t+'N']||null},dMed:{value:new T.Vector3(...MED[t])},dE:{value:modo=='uv'?tam:1/tam},dF:{value:new T.Vector4(f,n,r,RUG[t])},dCor:{value:new T.Color(cor??0xffffff)},uSSR:U.ssr,uMolha:U.molha});
+  junta(m,s=>{Object.assign(s.uniforms,{dMap:{value:TX[t]},dNor:{value:TX[t+'N']||null},dMed:{value:new T.Vector3(...MED[t])},dE:{value:modo=='uv'?tam:1/tam},dF:{value:new T.Vector4(f,n,r,RUG[t])},dCor:{value:new T.Color(cor??0xffffff)},uMolha:U.molha});
     s.vertexShader='varying vec3 vDP;varying vec3 vDN;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
       vec4 dw=vec4(transformed,1.);vec3 dn=objectNormal;
       #ifdef USE_INSTANCING
       dw=instanceMatrix*dw;dn=mat3(instanceMatrix)*dn;
       #endif
       vDP=(modelMatrix*dw).xyz;vDN=mat3(modelMatrix)*dn;`);
-    s.fragmentShader=`varying vec3 vDP;varying vec3 vDN;uniform sampler2D dMap,dNor;uniform vec3 dMed,dCor;uniform vec4 dF;uniform float dE,uSSR,uMolha;float dAgua=0.,dPol=0.;\n`+RUIDO+s.fragmentShader.replace('#include <map_fragment>',`
-      vec3 dNn=normalize(vDN),dT=vec3(1.,0.,0.),dB=vec3(0.,0.,-1.);vec2 dU=vec2(vDP.x,-vDP.z)*dE;
+    s.fragmentShader=`varying vec3 vDP;varying vec3 vDN;uniform sampler2D dMap,dNor;uniform vec3 dMed,dCor;uniform vec4 dF;uniform float dE,uMolha;\n`+RUIDO+s.fragmentShader.replace('#include <map_fragment>',`
+      vec3 dNn=vDN/max(length(vDN),1e-4),dT=vec3(1.,0.,0.),dB=vec3(0.,0.,-1.);vec2 dU=vec2(vDP.x,-vDP.z)*dE;
       #ifdef DET_PAREDE
       if(abs(dNn.y)<.75){dT=normalize(vec3(dNn.z,0.,-dNn.x));dB=vec3(0.,1.,0.);dU=vec2(dot(vDP,dT),vDP.y)*dE;}
       #endif
@@ -74,37 +76,31 @@ export function detalha(m,{t,m:tam,f=1,n=1,r=.6,modo='parede',troca=0,rua=0,cor=
       #endif
       diffuseColor.rgb*=mix(vec3(1.),dd,dF.x)*dCor;
       #ifdef DET_RUA
-      {
-      #ifdef DET_NOR
-      float a=dR(vDP.xz*.16),b=dR(vDP.xz*.55+7.),c=dR(vDP.xz*2.3);
-      #else
-      float a=dR(vDP.xz*.2),b=a,c=.5;
-      #endif
-      dPol=smoothstep(.42,.8,a*.65+b*.35);
-       dAgua=uMolha*smoothstep(1.02-uMolha*.55,1.1-uMolha*.5,a*.62+b*.3+c*.08+(.5-dz.z)*.25);
-       diffuseColor.rgb*=mix(1.,.86,dPol)*mix(1.,.45,dAgua)*mix(1.,.72,uMolha);}
+      {float a=dR(vDP.xz*.16),b=dR(vDP.xz*.55+7.);diffuseColor.rgb*=mix(1.,.9,smoothstep(.42,.8,a*.65+b*.35))*mix(1.,.86,uMolha);}
       #endif
     `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
       roughnessFactor=clamp(roughnessFactor*(1.+(dz.z-dF.w)*dF.z*2.),.04,1.);
       #ifdef DET_RUA
-      roughnessFactor=mix(mix(roughnessFactor,roughnessFactor*.88,max(dPol,uMolha)),.05,dAgua);
-      #endif`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-      {vec2 q=(dz.xy*2.-1.)*dF.y*(1.-dAgua);normal=normalize(normal+(viewMatrix*vec4(dT*q.x+dB*q.y,0.)).xyz);}`)
-      .replace('#include <opaque_fragment>',`#include <opaque_fragment>
+      roughnessFactor=1.;
+      #endif`).replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
       #ifdef DET_RUA
-      gl_FragColor.a=1.-uSSR*mix(.05+.09*dPol+.16*uMolha,.75,dAgua);
-      #endif`)},'det'+[t,modo,troca,rua,duplo,borra,leve].join('_'));return m}
+      reflectedLight.directSpecular=vec3(0.);reflectedLight.indirectSpecular=vec3(0.);// asfalto, bloquete e terra sem brilho nenhum
+      #endif`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      {vec2 q=(dz.xy*2.-1.)*dF.y;normal=normalize(1e-5+normal+(viewMatrix*vec4(dT*q.x+dB*q.y,0.)).xyz);}`)
+      .replace('#include <opaque_fragment>',`#include <opaque_fragment>
+`)},'det'+[t,modo,troca,rua,duplo,borra,leve].join('_'));return m}
 
 export function realca(k){
-  detalha(k.rua,{t:'asf',m:3.1,f:1,n:1.1,r:.8,modo:'chao',rua:1,cor:0xb4b6bd});
-  detalha(k.asf,{t:'asf',m:3.1,f:1,n:1.1,r:.8,modo:'chao',rua:1,cor:0xb0b2ba});
+  for(const n of['rua','asf','hex','hexR','chao','terra','barro','trilha','pedrisco'])if(k[n]){k[n].roughness=1;k[n].metalness=0;k[n].envMapIntensity=0}
+  detalha(k.rua,{t:'asf',m:3.1,f:1,n:1.1,r:.8,modo:'chao',rua:1,cor:0xd2d1d0});
+  detalha(k.asf,{t:'asf',m:3.1,f:1,n:1.1,r:.8,modo:'chao',rua:1,cor:0xd2d1d0});
   detalha(k.tij,{t:'tij',m:1.5,f:1,n:1.2,modo:'parede',troca:1,duplo:0,cor:0xd6cbc4,borra:8});
   for(const q of['reb','par'])detalha(k[q],{t:'reb',m:2.6,f:.95,n:1,modo:'parede'});
   if(!leve)for(const q of['foto','foto2','foto3','fac2','fach','igr'])detalha(k[q],{t:'reb',m:2.2,f:.6,n:.6,modo:'parede',duplo:0});
   detalha(k.hex,{t:'hex',m:7,f:1,n:1.3,r:.8,modo:'uv',troca:1,rua:1,duplo:0,borra:6,cor:0xcfcfd2});detalha(k.hexR,{t:'hex',m:7.14,f:1,n:1.3,r:.8,modo:'uv',troca:1,rua:1,duplo:0,borra:6,cor:0xcfcfd2});
   detalha(k.calcada,{t:'pav',m:1.7,f:.8,n:.8,modo:'parede'});if(k.calc)detalha(k.calc,{t:'pav',m:1.7,f:.8,n:.8,modo:'chao'});
   detalha(k.telha,{t:'telha',m:1,f:1,n:1.2,modo:'uv',troca:1,duplo:0,borra:8});
-  detalha(k.chao,{t:'terra',m:2.8,f:.8,n:1,modo:'chao'});detalha(k.terra,{t:'terra',m:2.8,f:.85,n:1,modo:'chao'});
+  detalha(k.chao,{t:'terra',m:2.8,f:.8,n:1,modo:'chao',rua:1});detalha(k.terra,{t:'terra',m:2.8,f:.85,n:1,modo:'chao',rua:1});
   if(!leve)detalha(k.vc,{t:'pav',m:1.1,f:.32,n:.35,r:.3,duplo:0});
   detalha(k.pedraF,{t:'pav',m:1.4,f:.8,n:1,modo:'parede',duplo:0});
 }
@@ -156,7 +152,7 @@ export function vidraca(m){m.defines={...m.defines,LAT_CARRO:1};junta(m,s=>{s.fr
 
 // ---------- reflexo de verdade: o carro reflete a rua por onde passa ----------
 export class Reflexo{
-  constructor(cena,R,nivel){this.R=R;this.cena=cena;this.n=nivel;this.i=0;this.pos=new T.Vector3(1e9,0,0);this.rt=new T.WebGLCubeRenderTarget(nivel>1?256:96,{type:T.HalfFloatType});this.c=new T.CubeCamera(.4,nivel>1?420:260,this.rt);this.c.coordinateSystem=R.coordinateSystem;this.c.updateCoordinateSystem();this.ok=false;this.fila=0;this.q=0}
+  constructor(cena,R,nivel){this.R=R;this.cena=cena;this.n=nivel;this.i=0;this.pos=new T.Vector3(1e9,0,0);this.rt=new T.WebGLCubeRenderTarget(nivel>1?256:96,{type:T.UnsignedByteType});this.c=new T.CubeCamera(.4,nivel>1?420:260,this.rt);this.c.coordinateSystem=R.coordinateSystem;this.c.updateCoordinateSystem();this.ok=false;this.fila=0;this.q=0}
   get mapa(){return this.rt.texture}
   face(i,x,y,z,some){const R=this.R,a=R.shadowMap.autoUpdate,al=R.getRenderTarget(),v=some.map(o=>o.visible);some.forEach(o=>o.visible=false);R.shadowMap.autoUpdate=false;const s=U.ssr.value;U.ssr.value=0;
     this.c.position.set(x,y,z);this.c.updateMatrixWorld(true);R.setRenderTarget(this.rt,i);R.clear();R.render(this.cena,this.c.children[i]);R.setRenderTarget(al);R.shadowMap.autoUpdate=a;U.ssr.value=s;some.forEach((o,j)=>o.visible=v[j])}
@@ -173,7 +169,7 @@ const LUZ=(alto)=>({uniforms:{tDiffuse:{value:null},tDepth:{value:null},P:{value
   fragmentShader:(alto?'#define ALTO\n':'')+`varying vec2 u;uniform sampler2D tDiffuse,tDepth;uniform mat4 P,iP;uniform vec3 up,sol,solUV,cSol;uniform float ar;uniform vec2 q;
   vec3 pos(vec2 a,float d){vec4 c=iP*vec4(a*2.-1.,d*2.-1.,1.);return c.xyz/c.w;}
   float ig(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
-  void main(){vec4 t=texture2D(tDiffuse,u);vec3 o=t.rgb;float d=texture2D(tDepth,u).r;vec3 p=pos(u,d),dir=normalize(p);float ceu=step(.999995,d),jt=ig(gl_FragCoord.xy);
+  void main(){vec4 t=texture2D(tDiffuse,u);vec3 o=min(max(t.rgb,vec3(0.)),vec3(400.));float d=texture2D(tDepth,u).r;vec3 p=pos(u,d),dir=normalize(p);float ceu=step(.999995,d),jt=ig(gl_FragCoord.xy);
   #ifdef ALTO
   if(ceu<.5&&-p.z<90.){ // sombra de contato
     vec3 n=normalize(cross(dFdx(p),dFdy(p)));float oc=0.,R=.75,a=jt*6.283;for(int i=0;i<10;i++){float f=(float(i)+jt)/10.;a+=2.4;vec2 s=vec2(cos(a),sin(a))*f*R*P[1][1]*.5/-p.z;s.x*=q.y/q.x;s=clamp(s,-.12,.12);vec3 w=pos(u+s,texture2D(tDepth,u+s).r)-p;float l=length(w);oc+=max(dot(n,w)/(l+.01)-.12,0.)*smoothstep(R*2.2,R*.4,l);}

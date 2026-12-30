@@ -103,6 +103,7 @@ const GR=[[-28,verdes],[4,pracaMuseu,132],[3.5,hospital,128],[132,museu,352],[14
 const CR=RUAS.av;
 const RUA_L=[[-1,-52,-28.4,'cidade'],[-1,181.4,233,'cidade'],[-1,304,315.6,'cidade'],[-1,441,499.6,'bairro'],[-1,530,596.6,'bairro'],[-1,657,769,'bairro'],[-1,809,885.4,'bairro'],[-1,997.4,1051.6,'bairro'],[-1,1190,1236,'bairro'],[1,469,529.6,'bairro'],[1,546.6,605.4,'bairro'],[1,642.6,683.4,'bairro'],[1,739,764.6,'bairro'],[1,811.6,849.6,'bairro'],[1,1015,1039.6,'bairro']];
 export function montaAvenida(w0,B,I,at,a,b,r){if(a>AV1+60||b<AV0-60)return;
+  if(w0.f.sg!=null)a=Math.max(a,-13);
   for(const o of LOJAS)if(!o.pula&&o.s>=a&&o.s<b){lj(w0,B,o);at.b=Math.max(at.b,o.s+UVde(o.k)[4])}
   for(const[s,fn,f]of GR)if(s>=a&&s<b){fn(w0,B,I,r);at.b=Math.max(at.b,f||s+18)}
   const X=cheio(w0.f,w0.f.av);RUA_L.forEach(([q,s0,s1,z],i)=>livres(X,q,s0,s1).forEach(([x,y],j)=>casas(w0,B,a,b,q,x,y,z,sorteador(300+i*7+j*31))));
