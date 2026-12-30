@@ -1,6 +1,6 @@
 /* Service worker: guarda tudo no aparelho para funcionar offline. */
 const PREFIX = 'joguinhos-hub-';
-const CACHE = PREFIX + 'v40';
+const CACHE = PREFIX + 'v41';
 const FILES = [
   "./",
   "./index.html",
@@ -16,6 +16,17 @@ const FILES = [
   "./fonts/nunito-latin-600-normal.woff2",
   "./fonts/nunito-latin-700-normal.woff2",
   "./fonts/nunito-latin-800-normal.woff2",
+  "./kryonvelocity/",
+  "./kryonvelocity/icons/apple-touch-icon.png",
+  "./kryonvelocity/icons/icon-192.png",
+  "./kryonvelocity/icons/icon-512.png",
+  "./kryonvelocity/index.html",
+  "./kryonvelocity/lib/chakra-500-normal.woff2",
+  "./kryonvelocity/lib/chakra-600-italic.woff2",
+  "./kryonvelocity/lib/chakra-700-italic.woff2",
+  "./kryonvelocity/lib/chakra-700-normal.woff2",
+  "./kryonvelocity/lib/kv3d.js",
+  "./kryonvelocity/manifest.webmanifest",
   "./salinasturbo/",
   "./salinasturbo/dados/arvores.js",
   "./salinasturbo/dados/carro.js",
