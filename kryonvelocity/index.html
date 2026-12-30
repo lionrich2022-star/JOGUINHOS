@@ -562,13 +562,15 @@ let nT=0,tT=0;
 function autoteste(dt){tT-=dt;if(tT>0||nT>40)return;tT=nT<6?.15:2;nT++;diag.luz=lum();if(diag.luz<6&&diag.modo<3){setModo(diag.modo+1);tT=.15}
   const g=renderer.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');$('dg').textContent=`Imagem: ${MODOS[diag.modo]}, luz ${diag.luz}, qualidade ${lvl}, ${e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):''} ${diag.erro}`}
 /* Ajuste automático de qualidade */
+// Só baixa a qualidade se for a placa de vídeo que está demorando, e não o navegador em segundo plano
+function custo(){const t=performance.now();for(let i=0;i<3;i++){draw(.001);lum()}return(performance.now()-t)/3}
 let last=0,slow=0,fast=0,lvl=0;
 function loop(ts){requestAnimationFrame(loop);const real=(ts-last)/1000;last=ts;const dt=clamp(real,.001,.05);if(document.hidden)return;readInput();
   if(G0.state!='pause'){const n=Math.ceil(dt/.0125);for(let i=0;i<n;i++)step(dt/n);visuals(dt)}
   draw(dt);autoteste(dt);
-  if(real<.2&&!window.KV_TEST){if(real>.0245)slow++;else slow=Math.max(0,slow-1.5);if(slow>70&&lvl<4){slow=0;lvl++;if(lvl==2){comp.renderTarget1.samples=comp.renderTarget2.samples=0;comp.renderTarget1.dispose();comp.renderTarget2.dispose()}else if(lvl==4)bloom.enabled=false;scale=Math.max(.6,scale*.8);size()}}}
+  if(real<.2&&!window.KV_TEST){if(real>.0245)slow++;else slow=Math.max(0,slow-1.5);if(slow>70&&lvl<4){slow=0;if(custo()<13)return;lvl++;if(lvl==2){comp.renderTarget1.samples=comp.renderTarget2.samples=0;comp.renderTarget1.dispose();comp.renderTarget2.dispose()}else if(lvl==4)bloom.enabled=false;scale=Math.max(.6,scale*.8);size()}}}
 reset();visuals(.016);setTouch();
-window.kv={G0,R,me,step,visuals,inp,start,L,fr,comp,diag,setModo,lum,render:()=>draw(.016),at,mod};
+window.kv={G0,R,me,step,visuals,inp,start,L,fr,comp,diag,setModo,lum,custo,render:()=>draw(.016),at,mod};
 $('go').disabled=false;$('go').textContent='Correr';requestAnimationFrame(t=>{last=t;loop(t)});
 </script>
 <!-- Instalar como aplicativo -->
