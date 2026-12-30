@@ -4,7 +4,7 @@ JOGUINHOS (PWA) - Criado por Wesley de Jesus
 O QUE TEM NESTA PASTA
 - index.html ......... página inicial com todos os jogos
 - kryonvelocity/ ...... Kryon Velocity (corrida 3D de naves na cidade neon, 1 pista)
-- salinasturbo/ ....... Salinas Turbo (corrida 3D por Salinas, 5 fases, garagem e progresso salvo)
+- salinasturbo/ ....... Salinas Turbo (corrida e passeio 3D por Salinas, 10 fases, carros, motos e bicicletas; cada versão fica numa pasta própria, hoje v2)
 - mapa/ ............... Mapa do Brasil (estados, siglas e capitais)
 - mercadinho/ ......... Mercadinho (pagar a compra e dar o troco)
 - relogio/ ............ Que Horas São? (ler o relógio de ponteiros)

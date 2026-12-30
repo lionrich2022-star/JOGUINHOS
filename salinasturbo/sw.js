@@ -1,33 +1,61 @@
-/* Service worker: guarda tudo no aparelho para funcionar offline. */
+/* Service worker: guarda o jogo no aparelho para funcionar offline.
+   O basico e guardado ao instalar; texturas, fotos e veiculos entram conforme sao usados.
+   A pasta v2/ nunca muda de conteudo: cada versao nova do jogo ganha outra pasta (v3, v4...) e outro numero em CACHE. */
 const PREFIX = 'joguinho-salinasturbo-';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v2';
 const FILES = [
   "./",
-  "./dados/arvores.js",
-  "./dados/carro.js",
+  "./index.html",
+  "./manifest.webmanifest",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./img/canaviais.jpg",
-  "./img/centro.jpg",
-  "./img/final.jpg",
-  "./img/saojoao.jpg",
-  "./img/serra.jpg",
-  "./index.html",
-  "./js/carros.js",
-  "./js/cidade.js",
-  "./js/itens.js",
-  "./js/jogo.js",
-  "./js/mundo.js",
-  "./js/pista.js",
-  "./js/som.js",
-  "./js/texturas.js",
-  "./js/util.js",
-  "./lib/saira-500.woff2",
-  "./lib/saira-700.woff2",
-  "./lib/saira-800.woff2",
-  "./lib/three.js",
-  "./manifest.webmanifest"
+  "./v2/js/carros.js",
+  "./v2/js/cidade.js",
+  "./v2/js/frota.js",
+  "./v2/js/itens.js",
+  "./v2/js/jogo.js",
+  "./v2/js/mapa.js",
+  "./v2/js/mundo.js",
+  "./v2/js/passeio.js",
+  "./v2/js/pista.js",
+  "./v2/js/real.js",
+  "./v2/js/real2.js",
+  "./v2/js/real3.js",
+  "./v2/js/real4.js",
+  "./v2/js/ruas.js",
+  "./v2/js/som.js",
+  "./v2/js/texturas.js",
+  "./v2/js/util.js",
+  "./v2/js/veiculos.js",
+  "./v2/js/visual.js",
+  "./v2/lib/saira-500.woff2",
+  "./v2/lib/saira-700.woff2",
+  "./v2/lib/saira-800.woff2",
+  "./v2/lib/three.js",
+  "./v2/dados/arvores.js",
+  "./v2/dados/carro.js",
+  "./v2/dados/fachadas.js",
+  "./v2/dados/fachadas2.js",
+  "./v2/dados/fachadas3.js",
+  "./v2/dados/mapa.js",
+  "./v2/dados/v/hatch_baixo.js",
+  "./v2/dados/v/naked_parada.js",
+  "./v2/dados/v/picape_baixo.js",
+  "./v2/dados/v/r_hatch_baixo.js",
+  "./v2/dados/v/sedan_baixo.js",
+  "./v2/dados/v/suv_baixo.js",
+  "./v2/dados/v/trail_parada.js",
+  "./v2/img/canaviais.jpg",
+  "./v2/img/centro.jpg",
+  "./v2/img/comercio.jpg",
+  "./v2/img/final.jpg",
+  "./v2/img/florips.jpg",
+  "./v2/img/matriz.jpg",
+  "./v2/img/mercado.jpg",
+  "./v2/img/passarela.jpg",
+  "./v2/img/saojoao.jpg",
+  "./v2/img/serra.jpg"
 ];
 
 self.addEventListener('install', (e) => {
@@ -42,36 +70,24 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Responde na hora com o que está guardado e atualiza o cache em segundo plano.
+const guarda = (req, res) => {
+  if (res && res.ok && res.status === 200) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); }
+  return res;
+};
+// Procura so no cache deste jogo: o do site pode ter arquivos de versao antiga.
+const guardado = (req) => caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true }));
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   if (new URL(req.url).origin !== location.origin) return;
-  // A página do jogo vem da internet, para abrir sempre a versão nova. Sem internet, ou se demorar, usa a guardada.
+  // A pagina vem da internet, para abrir sempre a versao nova. Sem internet, ou se demorar, usa a guardada.
   if (req.mode === 'navigate') {
-    const rede = fetch(req, { cache: 'no-cache' }).then((res) => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
-      return res;
-    });
-    const guardada = () => caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true })).then((r) => r || caches.match(req, { ignoreSearch: true }));
-    const demora = new Promise((ok) => setTimeout(ok, 3000)).then(guardada).then((r) => r || rede);
-    e.respondWith(Promise.race([rede, demora]).catch(() => guardada().then((r) => r || caches.match('./index.html'))));
+    const rede = fetch(req, { cache: 'no-cache' }).then((res) => guarda(req, res));
+    const demora = new Promise((ok) => setTimeout(ok, 3000)).then(() => guardado(req)).then((r) => r || rede);
+    e.respondWith(Promise.race([rede, demora]).catch(() => guardado(req).then((r) => r || guardado('./index.html')).then((r) => r || Response.error())));
     e.waitUntil(rede.catch(() => {}));
     return;
   }
-  e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => {
-      const net = fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => hit || caches.match('./index.html'));
-      e.waitUntil(net.catch(() => {}));
-      return hit || net;
-    })
-  );
+  e.respondWith(guardado(req).then((hit) => hit || fetch(req).then((res) => guarda(req, res))));
 });

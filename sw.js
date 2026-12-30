@@ -1,6 +1,6 @@
 /* Service worker: guarda tudo no aparelho para funcionar offline. */
 const PREFIX = 'joguinhos-hub-';
-const CACHE = PREFIX + 'v41';
+const CACHE = PREFIX + 'v42';
 const FILES = [
   "./",
   "./index.html",
@@ -27,31 +27,10 @@ const FILES = [
   "./kryonvelocity/lib/chakra-700-normal.woff2",
   "./kryonvelocity/lib/kv3d.js",
   "./kryonvelocity/manifest.webmanifest",
+  "./icons/salinasturbo-destaque.webp",
   "./salinasturbo/",
-  "./salinasturbo/dados/arvores.js",
-  "./salinasturbo/dados/carro.js",
-  "./salinasturbo/icons/apple-touch-icon.png",
   "./salinasturbo/icons/icon-192.png",
-  "./salinasturbo/icons/icon-512.png",
-  "./salinasturbo/img/canaviais.jpg",
-  "./salinasturbo/img/centro.jpg",
-  "./salinasturbo/img/final.jpg",
-  "./salinasturbo/img/saojoao.jpg",
-  "./salinasturbo/img/serra.jpg",
   "./salinasturbo/index.html",
-  "./salinasturbo/js/carros.js",
-  "./salinasturbo/js/cidade.js",
-  "./salinasturbo/js/itens.js",
-  "./salinasturbo/js/jogo.js",
-  "./salinasturbo/js/mundo.js",
-  "./salinasturbo/js/pista.js",
-  "./salinasturbo/js/som.js",
-  "./salinasturbo/js/texturas.js",
-  "./salinasturbo/js/util.js",
-  "./salinasturbo/lib/saira-500.woff2",
-  "./salinasturbo/lib/saira-700.woff2",
-  "./salinasturbo/lib/saira-800.woff2",
-  "./salinasturbo/lib/three.js",
   "./salinasturbo/manifest.webmanifest",
   "./mapa/",
   "./mapa/index.html",
@@ -731,6 +710,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   if (new URL(req.url).origin !== location.origin) return;
+  // Os arquivos pesados do Salinas Turbo ficam so no cache do proprio jogo.
+  if (/\/salinasturbo\/v\d+\//.test(req.url)) return;
   // A página do jogo vem da internet, para abrir sempre a versão nova. Sem internet, ou se demorar, usa a guardada.
   if (req.mode === 'navigate') {
     const rede = fetch(req, { cache: 'no-cache' }).then((res) => {

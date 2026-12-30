@@ -59,6 +59,19 @@ h1{font-family:var(--font-display);font-size:clamp(1.7rem,6vw,2.3rem);
 .card .t{font-family:var(--font-display);font-weight:800;font-size:1.2rem}
 .card .lead{display:block;margin-top:4px;color:var(--accent);font-weight:800;font-size:.82rem}
 .card .d{color:var(--muted);font-weight:700;font-size:.85rem;text-wrap:balance}
+.dest{width:min(100%,720px);background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.dest>a.foto{display:block}.dest img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:42% 50%}
+.dest .baixo{display:flex;align-items:center;gap:16px;padding:16px 18px 18px}
+.dest .txt{flex:1;min-width:0;color:var(--text);text-decoration:none}
+.dest .t{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,5vw,1.9rem);line-height:1.15}
+.dest .d{display:block;margin-top:4px;color:var(--muted);font-weight:700;font-size:.95rem;text-wrap:pretty}
+.dest .lead{display:block;margin-top:4px;color:var(--accent);font-weight:800;font-size:.85rem}.dest .lead:empty{display:none}
+.dest .bts{display:flex;gap:10px;flex:none}
+.dest .bts a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:14px;padding:0 18px;font-weight:800;text-decoration:none;white-space:nowrap}
+.dest .jogar{background:#fbbf24;color:#1d1503;font-family:var(--font-display);font-size:1.15rem;padding:0 26px!important}
+.dest .bai{background:var(--accent-soft,rgba(139,92,246,.18));color:var(--text);font-size:.9rem}.instalado .dest .bai{display:none}
+.dest a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.dest a.foto:focus-visible{outline-offset:-3px}
+@media (max-width:620px){.dest img{aspect-ratio:16/11}.dest .baixo{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px 16px}.dest .bts .jogar{flex:1}}
 footer{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;font-weight:600;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -72,9 +85,13 @@ footer{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;font-
   </button>
 </header>
 <p class="sub">Escolha um jogo. Depois de aberto uma vez, ele funciona sem internet. Para ter o jogo no aparelho, toque em 📲 Instalar.</p>
+<section class="dest" aria-label="Jogo em destaque: Salinas Turbo">
+<a class="foto" href="salinasturbo/" tabindex="-1" aria-hidden="true"><img src="icons/salinasturbo-destaque.webp" alt="" width="1280" height="640"></a>
+<div class="baixo"><a class="txt" href="salinasturbo/"><span class="t">Salinas Turbo</span><span class="d">Passeio e corrida 3D pelas ruas de Salinas: 10 fases, carros, motos e bicicletas!</span><span class="lead" id="lead-salinasturbo"></span></a>
+<div class="bts"><a class="jogar" href="salinasturbo/">Jogar</a><a class="bai" href="salinasturbo/#instalar" aria-label="Instalar Salinas Turbo">📲 Instalar</a></div></div>
+</section>
 <main class="grid">
 <div class="cx"><a class="card" href="kryonvelocity/"><img src="kryonvelocity/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Kryon Velocity</span><br><span class="d">Corrida 3D de naves numa cidade neon: turbo, derrapagem, rampas e três rivais!</span><span class="lead" id="lead-kryonvelocity"></span></span></a><a class="inst" href="kryonvelocity/#instalar" aria-label="Instalar Kryon Velocity"><b>📲</b>Instalar</a></div>
-<div class="cx"><a class="card" href="salinasturbo/"><img src="salinasturbo/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Salinas Turbo</span><br><span class="d">Corrida 3D pelas ruas de Salinas: 5 fases, nitro, rampas e garagem de carros!</span><span class="lead" id="lead-salinasturbo"></span></span></a><a class="inst" href="salinasturbo/#instalar" aria-label="Instalar Salinas Turbo"><b>📲</b>Instalar</a></div>
 <div class="cx"><a class="card" href="regina/"><img src="regina/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Aprendendo com a Regina</span><br><span class="d">Cores, letras, números e inglês com a Regina. De 3 a 6 anos.</span></span></a><a class="inst" href="regina/#instalar" aria-label="Instalar Aprendendo com a Regina"><b>📲</b>Instalar</a></div>
 <div class="cx"><a class="card" href="stop/"><img src="stop/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Stop</span><br><span class="d">A adedonha ao vivo: pare a roleta e jogue com a turma pelo celular.</span></span></a><a class="inst" href="stop/#instalar" aria-label="Instalar Stop"><b>📲</b>Instalar</a></div>
 <div class="cx"><a class="card" href="turma/"><img src="turma/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Desafio da Turma</span><br><span class="d">Quiz ao vivo para escolas: cada aluno responde pelo celular.</span><span class="lead" id="lead-turma"></span></span></a><a class="inst" href="turma/#instalar" aria-label="Instalar Desafio da Turma"><b>📲</b>Instalar</a></div>
@@ -136,7 +153,7 @@ footer{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;font-
     if(el&&a.length) el.textContent="🥇 "+a[0].n+" · "+a[0].s+suf;
   }
   try{ var kr=[0,1,2].map(function(n){return +JSON.parse(localStorage.getItem("kv-rec-"+n)||"0")}).filter(Boolean).sort(function(a,b){return a-b})[0]; if(kr) document.getElementById("lead-kryonvelocity").textContent="🥇 "+Math.floor(kr/60)+":"+("0"+(kr%60).toFixed(1)).slice(-4); }catch(e){}
-  try{ var st=JSON.parse(localStorage.getItem("salinas_turbo_v1")||"{}"), sr=st.rank&&st.rank.centro&&st.rank.centro[0]; if(sr) document.getElementById("lead-salinasturbo").textContent="🥇 "+sr.n+" · "+Math.floor(sr.t/60)+":"+("0"+(sr.t%60).toFixed(1)).slice(-4); }catch(e){}
+  try{ var st=JSON.parse(localStorage.getItem("salinas_turbo_v1")||"{}"), rk=st.rank||{}, sr=(rk.passarela||rk.centro||[])[0]; if(sr) document.getElementById("lead-salinasturbo").textContent="🥇 "+sr.n+" · "+Math.floor(sr.t/60)+":"+("0"+(sr.t%60).toFixed(1)).slice(-4); }catch(e){}
   lead("mapa","mapa",false," pontos"); lead("mercadinho","mercadinho",false," pontos"); lead("relogio","relogio",false," pontos"); lead("lixo","lixo",false," pontos");
   lead("cacapalavras","cacapalavras",false," pontos"); lead("ingles2","ingles2",false," pontos");
   

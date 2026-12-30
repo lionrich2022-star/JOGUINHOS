@@ -2,7 +2,7 @@
   "id": "/salinasturbo/",
   "name": "Salinas Turbo",
   "short_name": "Salinas Turbo",
-  "description": "Corrida 3D pelas ruas de Salinas: 5 fases, nitro, rampas e garagem de carros!",
+  "description": "Corrida e passeio 3D pelas ruas de Salinas: 10 fases, carros, motos, bicicletas, nitro e garagem!",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

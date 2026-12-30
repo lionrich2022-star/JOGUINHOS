@@ -1,0 +1,40 @@
+// Mapa de Salinas: laranja = falta rodar, verde = ja rodou. O desenho das ruas vem do OpenStreetMap
+import {TAM,LINHAS,AGUA,VERDE,ROTA,NORTE,LUGARES} from '../dados/mapa.js';
+import {RUAS} from './ruas.js';
+const N=ROTA.length/2,PT=i=>[ROTA[2*i],ROTA[2*i+1]],LA='#ff9226',VE='#35d06a',FU='#23140d',lim=(v,a,b)=>Math.max(a,Math.min(b,v)),$=i=>document.getElementById(i),FT='"Saira Condensed","Arial Narrow",sans-serif';
+export const novo=()=>'0'.repeat(N+1);// o ultimo e a metade de cima da rotatoria
+// de cada fase para a posicao no passeio pela cidade inteira
+export function lugarNaCidade(f,s){if(!f||!f.real)return null;if(f.id=='cidade')return s;if(f.av!=null&&s>f.av-90)return s-f.av+2230;if(f.flo!=null&&s<f.flo+640)return s-f.flo;if(f.off2!=null&&s<f.off2+312)return s-f.off2+720;if(f.off!==null&&f.av==null)return s-(f.off||0)+1032;return null}
+export const ponto=S=>{const i=lim((S+80)/10,0,N-1.001),k=i|0,t=i-k,a=PT(k),b=PT(k+1);return{x:a[0]+(b[0]-a[0])*t,y:a[1]+(b[1]-a[1])*t,a:Math.atan2(b[1]-a[1],b[0]-a[0])}};
+// marca o trecho rodado; devolve o texto novo se mudou
+let ant=null;
+export function marca(rod,S,x){const i=lim(Math.round((S+80)/10),0,N-1);let j=ant==null||Math.abs(ant-i)>4?i:ant;ant=i;const r=rod.length==N+1?rod:novo();let o=r;for(;;){const s=j*10-80,k=x<0&&s>300&&s<360?N:j;if(o[k]!='1')o=o.slice(0,k)+'1'+o.slice(k+1);if(j==i)break;j+=Math.sign(i-j)}return o==rod?null:o}
+export const solta=()=>{ant=null};
+const seg=i=>i<N-1?Math.hypot(ROTA[2*i+2]-ROTA[2*i],ROTA[2*i+3]-ROTA[2*i+1]):0;let tot=0,aberto=0;
+const abre=(L,fn)=>{for(const q of L){let x=q[0],y=q[1];const p=[[x,y]];for(let i=2;i<q.length;i+=2)p.push([x+=q[i],y+=q[i+1]]);fn(p)}};
+let P;function prepara(){if(P)return;P={r:new Path2D,p:new Path2D,a:new Path2D,v:new Path2D};const x0=Math.min(...ROTA.filter((_,i)=>i%2==0)),x1=Math.max(...ROTA.filter((_,i)=>i%2==0)),y0=Math.min(...ROTA.filter((_,i)=>i%2)),y1=Math.max(...ROTA.filter((_,i)=>i%2)),li=(d,p)=>p.forEach((q,i)=>d[i?'lineTo':'moveTo'](...q));
+  abre(LINHAS,p=>{li(P.r,p);for(let i=1;i<p.length;i++)tot+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(p.some(([x,y])=>x>x0-450&&x<x1+450&&y>y0-450&&y<y1+450))li(P.p,p)});abre(AGUA,p=>{li(P.a,p);P.a.closePath()});abre(VERDE,p=>{li(P.v,p);P.v.closePath()});for(let i=0;i<N;i++)aberto+=seg(i)}
+function ruas(g,rod,z,perto){g.lineCap=g.lineJoin='round';g.fillStyle='#22381f';g.fill(P.v);g.fillStyle='#24506e';g.fill(P.a);g.strokeStyle='#24506e';g.lineWidth=5;g.stroke(P.a);g.strokeStyle=LA;g.lineWidth=Math.max(7,1.15/z);g.stroke(perto?P.p:P.r);
+  const gr=Math.max(17,4.6/z),faz=(v,cor,l)=>{g.strokeStyle=cor;g.lineWidth=l;g.beginPath();let on=0;for(let i=0;i<N-1;i++){const s=rod[i]=='1'&&(rod[i+1]=='1'||rod[i-1]=='1')?'1':'0',ok=v=='*'||s==v&&(rod[i+1]=='1'||v=='0');if(ok){if(!on)g.moveTo(...PT(i));g.lineTo(...PT(i+1));on=1}else on=0}if(v=='*'||(rod[N]=='1'?'1':'0')==v)for(let i=0;i<NORTE.length;i+=2)g[i?'lineTo':'moveTo'](NORTE[i],NORTE[i+1]);g.stroke()};
+  faz('*',FU,gr*1.7);faz('*',LA,gr);faz('1',VE,gr*1.12)}
+function seta(g,x,y,a,t){g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(t,0);g.lineTo(-t*.75,t*.72);g.lineTo(-t*.38,0);g.lineTo(-t*.75,-t*.72);g.closePath();g.lineJoin='round';g.lineWidth=t*.42;g.strokeStyle='#1b0d07';g.stroke();g.fillStyle='#fff';g.fill();g.restore()}
+// ---- mapinha no canto do passeio ----
+export function mini(c,rod,S,yaw){prepara();const D=Math.min(devicePixelRatio||1,2),t=c.clientWidth;if(!t)return;if(c.width!=Math.round(t*D))c.width=c.height=Math.round(t*D);const g=c.getContext('2d'),p=ponto(S),z=t/520;g.setTransform(D,0,0,D,0,0);g.fillStyle=FU;g.fillRect(0,0,t,t);g.save();g.translate(t/2,t/2);g.scale(z,z);g.translate(-p.x,-p.y);ruas(g,rod,z,1);g.restore();seta(g,t/2,t/2,p.a+yaw,t*.075)}
+// ---- mapa grande, que arrasta e aproxima ----
+let cx=TAM[0]/2,cy=TAM[1]/2,z=.2,zMin=.1,rodA='',eu=null,aberta=false;
+const tela=()=>$('mCv'),texto=(g,x,y,s,f,cor,cx_)=>{g.font=f;const w=g.measureText(s).width/2+3,h=parseInt(f.match(/(\d+)px/)[1])*.62;for(const b of cx_)if(x-w<b[2]&&x+w>b[0]&&y-h<b[3]&&y+h>b[1])return;cx_.push([x-w,y-h,x+w,y+h]);g.lineWidth=4;g.strokeStyle='rgba(27,13,7,.92)';g.lineJoin='round';g.strokeText(s,x,y);g.fillStyle=cor;g.fillText(s,x,y)};
+const AV=[[90,1,'Av. Florips Crispim'],[455,-1,'Av. João Pena Sobrinho'],[1260,1,'Av. Sebastião Moreira'],[1880,-1,'Rua Esmeralda'],[2560,1,'Av. Antônio Carlos'],[3080,1,'Av. Antônio Carlos']];
+let NR;function nomes(){if(NR)return NR;NR=[];const ad=(O,L)=>{for(const[a,b,q,n]of L){if(!n||n=='Rua Rio Pardo'||O==720&&n=='Avenida Antônio Carlos'||n=='Avenida João Pena Sobrinho')continue;const S=(a+b)/2+O,p=ponto(S),t=62;NR.push([n,p.x-Math.sin(p.a)*q*t,p.y+Math.cos(p.a)*q*t])}};ad(0,RUAS.flo);ad(720,RUAS.off2);ad(1032,RUAS.off);ad(2230,RUAS.pro);ad(2230,RUAS.av);return NR}
+export function desenha(){if(!aberta)return;prepara();const c=tela(),D=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!=Math.round(w*D)||c.height!=Math.round(h*D)){c.width=Math.round(w*D);c.height=Math.round(h*D)}
+  zMin=Math.min(w/TAM[0],h/TAM[1])*.95;z=lim(z,zMin,2.4);cx=lim(cx,0,TAM[0]);cy=lim(cy,0,TAM[1]);const g=c.getContext('2d'),T=(x,y)=>[(x-cx)*z+w/2,(y-cy)*z+h/2];g.setTransform(D,0,0,D,0,0);g.fillStyle=FU;g.fillRect(0,0,w,h);g.save();g.translate(w/2,h/2);g.scale(z,z);g.translate(-cx,-cy);ruas(g,rodA,z);g.restore();
+  g.textAlign='center';g.textBaseline='middle';const cx_=[],pe=w<520;if(eu){const p=ponto(eu.S),[x,y]=T(p.x,p.y);cx_.push([x-16,y-16,x+16,y+16])}
+  for(const[n,X,Y,t]of LUGARES){if(t==2&&z<.3||t==0&&z<(pe?.17:.13))continue;const[x,y]=T(X,Y);if(x<-60||y<-20||x>w+60||y>h+20)continue;if(t){const q=cx_.length;texto(g,x,y-13,n,`800 ${pe?15:17}px ${FT}`,'#fff',cx_);if(cx_.length>q){g.beginPath();g.arc(x,y,4.2,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=2;g.strokeStyle='#1b0d07';g.stroke()}}else texto(g,x,y,n,`500 ${pe?14:15}px ${FT}`,'#f3d9c4',cx_)}
+  if(z>.26)for(const[S,q,n]of AV){const p=ponto(S),[x,y]=T(p.x,p.y),a=pe?56:74;texto(g,x-Math.sin(p.a)*q*(Math.abs(Math.sin(p.a))>.6?a+18:19),y+Math.cos(p.a)*q*19,n,`800 ${pe?14:16}px ${FT}`,'#ffc91f',cx_)}
+  if(z>.62)for(const[n,X,Y]of nomes()){const[x,y]=T(X,Y);if(x>-80&&y>-20&&x<w+80&&y<h+20)texto(g,x,y,n,`700 14px ${FT}`,'#ffd9a8',cx_)}
+  if(eu){const p=ponto(eu.S);seta(g,...T(p.x,p.y),p.a+eu.yaw,13)}}
+export function mostraMapa(rod,onde){prepara();aberta=true;rodA=rod.length==N+1?rod:novo();eu=onde;let km=0;for(let i=0;i<N-1;i++)if(rodA[i]=='1'&&rodA[i+1]=='1')km+=seg(i);const f=v=>(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});$('mTxt').textContent=`Você já rodou ${f(km)} km dos ${f(aberto)} km abertos no jogo. A cidade toda tem ${Math.round(tot/1000)} km de ruas.`;
+  const c=tela();z=0;if(eu){const p=ponto(eu.S);cx=p.x;cy=p.y;z=Math.min(c.clientWidth,c.clientHeight)/1500}else{cx=TAM[0]*.475;cy=TAM[1]*.44;z=Math.max(c.clientWidth/TAM[0],Math.min(c.clientHeight/TAM[1],c.clientWidth/TAM[0]*2.2))}desenha()}
+export const fechaMapa=()=>{aberta=false};
+export function ligaMapa(){const c=tela(),D=new Map;let d0=0;const zoom=(k,x,y)=>{const r=c.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2,n=lim(z*k,zMin,2.4);cx+=dx/z-dx/n;cy+=dy/z-dy/n;z=n;desenha()};
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);D.set(e.pointerId,[e.clientX,e.clientY]);d0=0};c.onpointermove=e=>{const a=D.get(e.pointerId);if(!a)return;const n=[e.clientX,e.clientY];if(D.size==1){cx-=(n[0]-a[0])/z;cy-=(n[1]-a[1])/z;D.set(e.pointerId,n);desenha()}else{D.set(e.pointerId,n);const[p,q]=[...D.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d0)zoom(d/d0,(p[0]+q[0])/2,(p[1]+q[1])/2);d0=d}};c.onpointerup=c.onpointercancel=e=>{D.delete(e.pointerId);d0=0};
+  c.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0014),e.clientX,e.clientY)};const m=k=>{const r=c.getBoundingClientRect();zoom(k,r.left+r.width/2,r.top+r.height/2)};$('mMais').onclick=()=>m(1.5);$('mMenos').onclick=()=>m(1/1.5);$('mTudo').onclick=()=>{cx=TAM[0]/2;cy=TAM[1]/2;z=0;desenha()};addEventListener('resize',desenha)}
