@@ -11,6 +11,7 @@ import {esquinaRural} from './esquinas.js';
 import {fundoMercado} from './largo.js';
 import {esquinaDisparada} from './disparada.js';
 import {lojasMercado} from './lojasmer.js';
+import {quadraUnip} from './unip.js';
 import * as F3 from './real3.js';
 import {V,M4,UP,Qd,jan,frente,muro,telhado,casas,fundo,moitas,banco,base,preso,redonda} from './real3.js';
 const L0=10.95,LF=15.1,PI=Math.PI,G=v=>v*PI/180,F={...F3,caixa};
@@ -42,11 +43,11 @@ function sol(B,I,f,l,a,c,R=1.5){B.liso.geo(new T.CylinderGeometry(.03,.03,2.4,6)
 
 // ---------- Joao Pena Sobrinho depois do semaforo (posicoes contadas na avenida) ----------
 const FL=[
- {k:'sobrv',s:528,q:1,D:12},{k:'robe',s:567.2,q:1},{k:'botic',s:589.8,q:1,D:16},{k:'kele',s:600,q:1,D:14},{k:'obrag',s:620.2,q:1,D:12},{k:'ortho',s:635.4,q:1},{k:'madei',s:640.6,q:1},{k:'casa8',s:648.8,q:1,D:14},{k:'n69',s:665,q:1,D:14},{k:'unip',s:678.2,q:1,D:18},{k:'arcoi',s:688.4,q:1,D:18,up:[3,0xd99a45]},{k:'estre',s:703.6,q:1,D:18,up:[3,0xd99a45]}];
+ {k:'sobrv',s:528,q:1,D:12},{k:'robe',s:567.2,q:1},{k:'botic',s:589.8,q:1,D:16},{k:'kele',s:600,q:1,D:14},{k:'obrag',s:620.2,q:1,D:12},{k:'ortho',s:635.4,q:1},{k:'madei',s:640.6,q:1},{k:'casa8',s:648.8,q:1,D:14},];
 export function montaFlo2(w0,B,I,at,a,b,r){
   for(const o of FL)if(o.s>=a&&o.s<b){const w=(o.crop||UVde(o.k).slice(2))[2];lj(w0,B,{...o,L:LF});base(w0,B,o.s,w,o.q,LF,o.D||11);at.b=Math.max(at.b,o.s+w)}
   const ha=(s,fn,f)=>{if(s>=a&&s<b){fn();at.b=Math.max(at.b,f||s+20)}};
-  ha(521.6,()=>lojasFlo(w0,B,I),592);ha(592,()=>esquinaRural(w0,B,I),646.5);ha(646.6,()=>lojasFlo2(w0,B,I),686);
+  ha(521.6,()=>lojasFlo(w0,B,I),592);ha(592,()=>esquinaRural(w0,B,I),646.5);ha(646.6,()=>lojasFlo2(w0,B,I),686);ha(665,()=>{quadraUnip(w0,B,I,r,{LF});for(const[s,w,D]of[[665,13,14],[678.2,10,18],[688.4,15,18],[703.6,8,18]])base(w0,B,s,w,1,LF,D)},712);
   // muro comprido com a trelica de metal
   ha(498.8,()=>{muro(w0,B,498.8,527.8,1,LF,3.3,0xcfcdc6);const f0=w0.quadro(500),h=5.4;for(let s=501;s<527;s+=3.2){const f=w0.quadro(s+1.6);for(const y of[4.4,h+1.2])B.metal.geo(new T.BoxGeometry(.12,.12,3.2),f.m(LF+.4,y),0x39424c);B.metal.geo(new T.BoxGeometry(.1,2.2,.1),f.m(LF+.4,5.5,-1.6),0x39424c);for(const z of[-1,1])B.metal.geo(new T.BoxGeometry(.08,2.7,.08),f.m(LF+.4,5.5,z*.8).multiply(M4().makeRotationX(z*.62)),0x39424c)}const g=w0.quadro(514);B.par.geo(new T.BoxGeometry(.3,2.4,27),g.m(LF+2,4.4),0x8f9296)},528);
   ha(556.8,()=>{const f=placaLoja2(w0,B,'mvmo',556.8,10.2,1,LF,4.8,0x74808c);for(let i=0;i<9;i++)I.moto.push(f.m(11.3,.05,i*1.05-4.4,1.57+(r()-.5)*.4,1))},568);

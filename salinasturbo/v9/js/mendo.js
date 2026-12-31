@@ -15,11 +15,12 @@ function mats(){if(K)return K;const[c,g]=tela(1024),q=(x,y,w,h,k)=>{g.fillStyle=
   rg('cur',0,770,256,200);for(let x=0;x<256;x++){const v=150+34*Math.sin(x*.3)+14*Math.sin(x*.83);q(x,770,1,200,`rgb(${v*.62|0},${v*.8|0},${v|0})`)}
   return K={mt:new T.MeshStandardMaterial({map:tex(c,{rep:false}),vertexColors:true,roughness:.7,side:T.DoubleSide}),den:new T.MeshBasicMaterial({vertexColors:true}),vd:new T.MeshStandardMaterial({color:0x8fa6ae,transparent:true,opacity:.24,roughness:.06,metalness:.1,depthWrite:false})}}
 // caixa de ferramentas: x sempre da esquerda para a direita de quem olha a fachada, z para a rua
-function obra(w0,B){const mt=mats(),X=new Malha,N=new Malha,V=new Malha,cubo=new T.BoxGeometry(1,1,1),S=new T.Matrix4,al=w0.det>1;let o;
+export const vidroEsala=()=>({den:mats().den,vd:mats().vd});
+export function obra(w0,B,mt=mats(),AT=RG){const X=new Malha,N=new Malha,V=new Malha,cubo=new T.BoxGeometry(1,1,1),S=new T.Matrix4,al=w0.det>1;let o;
   const quadro=(O,xd,n)=>({n,xd,pt:(x,y,z)=>O.clone().addScaledVector(xd,x).addScaledVector(UP,y).addScaledVector(n,z)}),
-    frente=(s,w)=>{const f=w0.quadro(s+w/2);o=quadro(f.pt(-L,0,-w/2),f.F.clone(),f.R.clone())},ladoV=s=>{const f=w0.quadro(s);o=quadro(f.pt(-L,0,0),f.R.clone().negate(),f.F.clone())},ladoA=s=>{const f=w0.quadro(s);o=quadro(f.pt(-L,0,0),f.R.clone(),f.F.clone().negate())},
+    frente=(s,w)=>{const f=w0.quadro(s+w/2);o=quadro(f.pt(-L,0,-w/2),f.F.clone(),f.R.clone())},direita=(s,w,l)=>{const f=w0.quadro(s+w/2);o=quadro(f.pt(l,0,w/2),f.F.clone().negate(),f.R.clone().negate())},ladoV=s=>{const f=w0.quadro(s);o=quadro(f.pt(-L,0,0),f.R.clone().negate(),f.F.clone())},ladoA=s=>{const f=w0.quadro(s);o=quadro(f.pt(-L,0,0),f.R.clone(),f.F.clone().negate())},
     P=(...a)=>o.pt(...a),mat=(x,y,z)=>new T.Matrix4().makeBasis(o.xd,UP,o.n).setPosition(P(x,y,z)),bx=(m,a,b,y0,y1,z0,z1,c)=>(m.geo?m:B[m]).geo(cubo,mat((a+b)/2,(y0+y1)/2,(z0+z1)/2).multiply(S.makeScale(b-a,y1-y0,z1-z0)),c),dd=(...a)=>bx(N,...a),
-    pl=(k,a,b,y0,y1,z,c=0xffffff,M=X)=>M.quad(P(a,y0,z),P(b,y0,z),P(b,y1,z),P(a,y1,z),o.n,RG[k],c),
+    pl=(k,a,b,y0,y1,z,c=0xffffff,M=X)=>M.quad(P(a,y0,z),P(b,y0,z),P(b,y1,z),P(a,y1,z),o.n,AT[k],c),
     pa=(m,a,b,y0,y1,c,z=0)=>B[m].quad(P(a,y0,z),P(b,y0,z),P(b,y1,z),P(a,y1,z),o.n,[a*.15,y0*.15,b*.15,y1*.15],c),
     casca=(w,D,H,c,y0,e=1,d=1)=>{for(const[x,s,k]of[[0,-1,e],[w,1,d]])if(k)B.par.quad(P(x,-1,0),P(x,-1,-D),P(x,H,-D),P(x,H,0),o.xd.clone().multiplyScalar(s),[0,0,D*.12,H*.12],c);B.par.quad(P(0,-1,-D),P(w,-1,-D),P(w,H,-D),P(0,H,-D),o.n.clone().negate(),[0,0,w*.12,H*.12],c);B.reb.quad(P(0,H,0),P(w,H,0),P(w,H,-D),P(0,H,-D),UP,[0,0,1,1],0x9b958b);if(y0<H)pa('par',0,w,y0,H,c)},
     sala=(a,b,h,D=4,pi=0x9a968e,pf=0x7d766d)=>{dd(a,b,.1,.17,-D,-.1,pi);dd(a,b,.17,h,-D-.05,-D,pf);dd(a,a+.04,.17,h,-D,-.1,0x6a655e);dd(b-.04,b,.17,h,-D,-.1,0x6a655e);dd(a,b,h-.05,h,-D,-.1,0x7f7b74);dd(a+.4,b-.4,h-.12,h-.05,-D*.5-.1,-D*.5+.1,0xfaf7ea)},
@@ -31,7 +32,7 @@ function obra(w0,B){const mt=mats(),X=new Malha,N=new Malha,V=new Malha,cubo=new
     jan=(x,y,w,h,c=0xd9dcdd,g=0,ar=0)=>{const R=w/2;pl('cur',x-R,x+R,y,y+h-(ar?R*.7:0),.02);if(ar)B.liso.geo(new T.CircleGeometry(R,al?16:9,0,PI).scale(1,.7,1),mat(x,y+h-R*.7,.02),0x42607c);for(const d of[-R-.05,-.025,R])bx('liso',x+d,x+d+.05,y,y+h-(ar&&d!=-.025?R*.7:0),-.03,.07,c);bx('liso',x-R-.05,x+R+.05,y+h-(ar?R*.7:0)-.025,y+h-(ar?R*.7:0)+.03,-.03,.07,c);bx('reb',x-R-.12,x+R+.12,y-.1,y,-.03,.13,0xc9bfa9);if(g&&al){for(let i=1;i<6;i++)bx('liso',x-R+i*w/6-.01,x-R+i*w/6+.01,y,y+h,.07,.085,0x3c4246);for(let i=1;i<5;i++)bx('liso',x-R,x+R,y+i*h/5-.01,y+i*h/5+.01,.07,.085,0x3c4246)}},
     clima=(x,y)=>{bx('liso',x-.42,x+.42,y,y+.58,0,.34,0xdcdcd6);B.liso.geo(new T.CircleGeometry(.22,14),mat(x-.1,y+.29,.345),0x6a6e70)},
     fim=()=>{for(const[M,k,z]of[[X,mt.mt,true],[N,mt.den,false],[V,mt.vd,false]]){const h=M.p.length&&M.pronta(k,z);if(h){if(M==V){h.renderOrder=3;h.receiveShadow=false}w0.at.add(h)}}};
-  return{frente,ladoV,ladoA,P,mat,bx,dd,pl,pa,casca,sala,vidro,man,arara,porta,jan,clima,fim,al,lv:w0.det<1,o:()=>o}}
+  return{frente,direita,X,ladoV,ladoA,P,mat,bx,dd,pl,pa,casca,sala,vidro,man,arara,porta,jan,clima,fim,al,lv:w0.det<1,o:()=>o}}
 // lado de baixo da esquina (contagem da Sebastiao Moreira): 214 a 256
 export function esquinaVisao(w0,B,I,r){const O=obra(w0,B),{frente,ladoV,P,bx,dd,pl,pa,casca,sala,vidro,man,arara,porta,jan,clima,al,lv}=O;
   // Make Tons, rosa
