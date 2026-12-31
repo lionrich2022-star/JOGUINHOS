@@ -10,6 +10,7 @@ import {lojasFlo} from './lojasflo.js';
 import {esquinaRural} from './esquinas.js';
 import {fundoMercado} from './largo.js';
 import {esquinaDisparada} from './disparada.js';
+import {lojasMercado} from './lojasmer.js';
 import * as F3 from './real3.js';
 import {V,M4,UP,Qd,jan,frente,muro,telhado,casas,fundo,moitas,banco,base,preso,redonda} from './real3.js';
 const L0=10.95,LF=15.1,PI=Math.PI,G=v=>v*PI/180,F={...F3,caixa};
@@ -80,9 +81,9 @@ function largo(w0,B,I,r){const w=reto(w0,0),det=w0.det>1;
   oitis(w0,I,-1,90,106,14,9.2,.9,r);{const g=w0.quadro(74);B.metal.geo(new T.CylinderGeometry(.04,.05,2.9,8),g.m(-8.2,1.5));redonda(B,g,-8.2,.4,2.5,0,-1)}
   for(const s of[56,66,81,92])I['gente'+(1+(r()*4|0))].push(w0.quadro(s).m(-9.6,.24,0,r()*6,1))}
 const dobraLisa=(w0,B,s0,s1,q,L,H,c)=>{anel(w0,B,s0,s1,q,L,-.6,H,c);for(let s=s0;s<s1-.05;s+=3){const e=Math.min(s+3,s1),A=w0.quadro(s),D=w0.quadro(e);B.reb.quad(A.pt(q*L,H),D.pt(q*L,H),D.pt(q*(L+7),H),A.pt(q*(L+7),H),UP,[0,0,.4,.8],0x9b958b);B.reb.geo(new T.BoxGeometry(.3,.3,3),w0.quadro((s+e)/2).m(q*(L+.05),H+.1),0xe6dcc8)}for(const[s,z]of[[s0,-1],[s1,1]]){const f=w0.quadro(s);B.par.quad(f.pt(q*L,-.6),f.pt(q*(L+12),-.6),f.pt(q*(L+12),H),f.pt(q*L,H),f.F.clone().multiplyScalar(z),[0,0,1,1],c)}};
-const MR=[{k:'salin',s:50.4,D:14},{k:'neia',s:75.3},{k:'casab',s:84.6,D:13},{k:'acoug',s:98.8,D:13}],MB=[{k:'atrat',s:209.2,up:[1,0x5b7fa8]},{k:'ciam',s:218.4,D:14},{k:'odon',s:226.6,D:14},{k:'vinho',s:235.8,D:14},{k:'univ',s:255.6},{k:'kpric',s:265.8},{k:'cois',s:288.8,D:13},{k:'missg',s:297},{k:'ultra',s:304.2},{k:'britf',s:323.6,D:16,up:[3,0xeeeeec]}];
+const MR=[],MB=[{k:'atrat',s:209.2,up:[1,0x5b7fa8]},{k:'ciam',s:218.4,D:14},{k:'odon',s:226.6,D:14},{k:'vinho',s:235.8,D:14},{k:'univ',s:255.6},{k:'kpric',s:265.8},{k:'cois',s:288.8,D:13},{k:'missg',s:297},{k:'ultra',s:304.2},{k:'britf',s:323.6,D:16,up:[3,0xeeeeec]}];
 function curva2(w0,B,I,r){const w=reto(w0,103),f=w.quadro(130);// Rua Rio Pardo segue em frente
-  lote(w0,B,w,'asf',-3,8.2,104,182,.035);lj(w,B,{k:'gourm',s:108,D:12});lj(w,B,{k:'human',s:116.2,D:12});casas(w,B,0,400,1,124.6,176,'casario',sorteador(611));casas(desvio(w,4.6),B,0,400,-1,156,178,'casario',sorteador(612));
+  lote(w0,B,w,'asf',-3,8.2,104,182,.035);lj(w,B,{k:'human',s:116.2,D:12});casas(w,B,0,400,1,124.6,176,'casario',sorteador(611));casas(desvio(w,4.6),B,0,400,-1,156,178,'casario',sorteador(612));
   for(let d=104;d<176;d+=6){const A=w.quadro(d),D=w.quadro(d+6);if(w0.p1.perto(A.pt(9.5,0).x,A.pt(9.5,0).z).d>10.6)B.calc.quad(A.pt(8.2,.24),D.pt(8.2,.24),D.pt(L0,.24),A.pt(L0,.24),UP,[0,d/3,.9,d/3+2]);if(d>132)B.calc.quad(A.pt(-6,.24),D.pt(-6,.24),D.pt(-3,.24),A.pt(-3,.24),UP,[0,d/3,1,d/3+2])}
   bloqueio(B,Qd(w.quadro(128).pt(2.6,0),w.quadro(128).e.h),0,11);B.par.geo(new T.BoxGeometry(24,7,8),w.quadro(186).m(2,3),0xe0b89a);
   // casa rosa com grade e telhado colonial
@@ -155,7 +156,7 @@ export function montaMer(w0,B,I,at,a,b,r){if(b<-20||a>470)return;const ha=(s,fn,
   for(const o of[...MR,...MB])if(o.s>=a&&o.s<b){lj(w0,B,o);at.b=Math.max(at.b,o.s+UVde(o.k)[4])}
   // Seu Pedal: loja de bicicletas embaixo do predio verde-oliva
   ha(189.81,()=>{andares(w0,B,189.8,13.6,1,L0,14,4.5,4,0x8f9070);for(let i=0;i<7;i++)I.bici.push(w0.quadro(191+i*1.5).m(10.1+(i%2)*.25,.24,0,1.35+(i%3)*.12,1))},205);
-  ha(60.6,()=>muro(w0,B,60.6,64.8,1,L0,4,0xb0a898),66);ha(65,()=>placaLoja(w0,B,'mundo',65,10.2,1,6.3,0x2a5f9a,3),76);
+  ha(60.6,()=>muro(w0,B,60.6,64.8,1,L0,4,0xb0a898),66);ha(50.4,(a,b,c,d)=>{lojasMercado(a,b,c,d,{L0,reta:reto(w0,103)});const W=UVde('mundo')[4],f=w0.quadro(70.1);B.liso.geo(new T.BoxGeometry(.24,3.2,10.2),f.m(L0-.01,4.65),0x1f4f96);face(B,'mundo',f.pt(L0-.14,3.05,W/2),f.F.clone().negate(),f.R.clone().negate(),[])},118);
   ha(203.6,()=>casas(w0,B,0,900,1,203.6,209,'casario',sorteador(631)),210);
   ha(280.2,()=>{muro(w0,B,280.2,288.6,1,L0,2.6,0x8f8d88);const f=w0.quadro(284.4);for(const y of[3,6])B.reb.geo(new T.BoxGeometry(11,.3,8.4),f.m(L0+6.4,y),0x9a948a);B.tij.geo(new T.BoxGeometry(.3,5.8,8.2),f.m(L0+6,3),0xffffff);frente(B,f,1,L0-.04,3.4,.1,2.5,0x6f8f4a,1.4,B.liso)},289);
   ha(323.61,()=>{const f=w0.quadro(323.6);B.par.quad(f.pt(L0,0,-.03),f.pt(L0+16,0,-.03),f.pt(L0+16,14.8,-.03),f.pt(L0,14.8,-.03),f.F.clone().negate(),[0,0,1.6,1.5],0xeeeeec);B.liso.quad(f.pt(L0,3.7,-.05),f.pt(L0+16,3.7,-.05),f.pt(L0+16,5.7,-.05),f.pt(L0,5.7,-.05),f.F.clone().negate(),undefined,0x2540a8);for(const y of[7,10,13])for(const l of[3,8,13])B.liso.geo(new T.BoxGeometry(2.4,1.3,.08),f.m(L0+l,y,-.06),0x3a4c58);for(const l of[4,11])B.liso.geo(new T.BoxGeometry(5.4,2.7,.08),f.m(L0+l,1.7,-.06),0x222c34)},326);
