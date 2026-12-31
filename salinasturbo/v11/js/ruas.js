@@ -22,7 +22,7 @@ export const RUAS={
 const COM={
  flo:[[-64,11,1,'Hortifruti Fernandes','verde'],[-46,12,-1,'Churrascaria e Pizzaria Avenida','fogo'],[-3,11,-1,'Vandão Bar e Churrascaria','fogo'],[14,92,1,'Escola Estadual Prof. Elídio Duque','escola'],[466.6,20.8,-1,'Carvel Veículos','feito'],
   [498.5,21,-1,'Posto Cecília','feito'],[521.6,11.2,-1,'Du Norte','feito'],[533,9.4,-1,'Maxxi Pisos','feito'],[542.6,15.6,-1,'Max Shop','feito'],[558.4,7.8,-1,'Mais Útil','feito'],[566.4,6.4,-1,'Central','feito'],[573,11.6,-1,'Eletropam','feito'],[584.8,7,-1,'Loja Super Útil','feito'],[592,11.6,-1,'Casa das Rações','feito'],[614.4,11.8,-1,'Farmácia Rural','feito'],[626.4,5,-1,'La Vita','feito'],[631.6,14.8,-1,'Drogaria Minas-Brasil','feito'],[646.6,39.2,-1,'Lojas da Florips','feito'],
-  [538.4,10.4,1,'Auto Giro Centro Automotivo','preto'],[549,7.6,1,'Bazar do Campo','verde'],[609.4,10.6,1,'Lojas Ramos','vermelho',2]],
+  [538.4,10.4,1,'Auto Giro Centro Automotivo','preto'],[549,7.6,1,'Bazar do Campo','verde'],[609.4,10.6,1,'Lojas Ramos','feito']],
  mer:[[80.4,4,1,'Registro Civil','marrom'],[189.8,13.6,1,'Seu Pedal','preto'],[245.4,9.8,1,'Casa do Shampoo','azul']],
  sg:[[136.2,5.8,1,'W.com Celulares','azul'],[293.4,8.4,1,'Buteco da Avenida','fogo'],[719.2,6,1,'RA Motos','vermelho'],[815,4.4,-1,'Barbearia Márcio','preto'],[841.2,7.6,-1,'Fribas Hortifruti','verde'],[869.2,6,-1,'Arleide Reis','marrom'],[823,6.2,1,'Moni Nails','rosa'],[858.4,14,1,'Espetinho do Gordinho','amarelo'],[976.2,9.4,-1,'Jequitisal Bar','marrom'],[994.4,6,1,'Barber Studio','preto'],[1034.6,10.6,1,'Restaurante da Lourdinha','branco',2]],
  esm:[[802,11,-1,'Cassão Team Salinas','preto'],[802,13,1,'Serralheria e Vidraçaria Beira Rio','azul'],[899,11,1,'Bar e Espetinho Paquinha','fogo']],
