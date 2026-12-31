@@ -1,5 +1,6 @@
 // Trechos de Salinas feitos com as fotos tiradas por Wesley: Rua Sebastiao Moreira Oliveira e Passarela da Alegria
 import * as T from '../lib/three.js';
+import {esquinaAnny} from './mendo.js';
 import {UVG,UVP} from '../dados/fachadas.js';
 import {tela,tex} from './texturas.js';
 import {mix,sorteador} from './util.js';
@@ -37,7 +38,7 @@ export function caixa(w0,B,s0,w,q,L,D,y0,y1,cor,semS){const f=w0.quadro(s0+w/2),
   for(const z of[-1,1])B.par.geo(new T.BoxGeometry(D,.5,.16),f.m(q*(L+D/2),y1+.2,z*(h-.08)),cor);return{f,h,g}}
 export function loja(w0,B,o){const{k,s,q=-1,L=10.75,D=11,y=.22,F}=o,[,,,,W,H,cor]=UV[k],w=o.w||W,{f}=caixa(w0,B,s,w,q,L,D,y-.3,y+H,o.cor||cor),n=f.R.clone().multiplyScalar(-q);face(B,k,f.pt(q*L,y,-w/2*-q),f.F.clone().multiplyScalar(-q),n,F)}
 const LOJAS=[
- {k:'otica',s:-40,F:[[0,7,17,1.1,.35]]},{k:'arte',s:-22.9,F:[[3.9,6.5,6.3,1.4,.5],[0,7.95,10.2,.4,1],[0,3.15,11,.5,1]]},{k:'boi',s:-11.8,F:[[0,3.45,13.5,.8,1],[0,0,13.5,1.35,.9]]},
+ {k:'boi',s:-11.8,F:[[0,3.45,13.5,.8,1],[0,0,13.5,1.35,.9]]},
  {k:'trab',s:46,D:13,F:[[0,0,14,2.32,.3]],cor:'#b3202c'},{k:'ama',s:71,F:[[0,0,3.35,1.3,.5],[3.35,.35,5.65,1.25,.6]]},{k:'arine',s:80.05,F:[[0,6.15,9.5,1.6,.7]]},{k:'gtf',s:89.6,F:[[.95,1.95,5.85,1.85,.15],[0,5.15,8,.95,.4],[2.4,6.1,5.6,1.3,.6]]},{k:'rosa',s:97.65,F:[[0,5.05,6.2,2.45,.4]]},{k:'amarelo',s:103.9,F:[[0,5.62,6.6,.3,.9]]},
  {k:'ditalia',s:111,D:20,F:[[0,0,24,4.75,1.2]]},{k:'hotel',s:178.1,D:22,F:[[0,8.3,21,1.85,1.2]],cor:'#dad6cf'},{k:'top',s:211,D:14,F:[[0,0,22,.3,.15]]},
  {k:'bazar',s:536,D:16,F:[[0,0,20,1.98,.6]]},{k:'igreja',s:557,D:16,F:[[3,.4,10.1,1.5,.2]]},
@@ -109,7 +110,7 @@ function caminhaoFruta(w0,B,I){const f=w0.quadro(256),l=8.9;for(const a of[-1.5,
 export function muretaPonte(w0,B,s,e){for(let a=s;a<e-.01;a+=1){const A=w0.quadro(a),D=w0.quadro(Math.min(a+1,e)),c=Math.round(a)%2?0xdedcd4:0x6d7172;for(const q of[-1,1]){const n=A.R.clone().multiplyScalar(-q),Z=(l0,y0,l1,y1,m)=>B.reb.quad(A.pt(q*l0,y0),D.pt(q*l0,y0),D.pt(q*l1,y1),A.pt(q*l1,y1),m,[a/4,0,(a+1)/4,.15],c);Z(7.15,.05,7.45,.4,n);Z(7.45,.4,7.6,1.02,n);Z(7.6,1.02,7.85,1.02,UP);Z(7.85,1.02,7.95,-1.3,n.clone().negate())}}
   if(Math.round(s)%24==0)for(const q of[-1]){const f=w0.quadro(s);B.metal.geo(new T.CylinderGeometry(.07,.11,8,8),f.m(8.1,4));B.metal.geo(new T.CylinderGeometry(.04,.04,2.4,6),f.m(7.2,8.2).multiply(M4().makeRotationZ(1.25)))}}
 const GRUPOS=[[46,(w,B)=>torreTrab(w,B)],[112,quiosque],[148,(w,B)=>redeN(w,B)],[233,muroAnuncio,300],[256,caminhaoFruta],[308,shopping,360],[361,(w,B,I,r)=>obra(w,B,r),392],[392,largo,472],[438,casinha],[471,muroPalmeiras,505],[516.5,vermelho]];
-export function montaReal(w0,B,I,at,a,b,r){for(const o of LOJAS)if(o.s>=a&&o.s<b){loja(w0,B,o);at.b=Math.max(at.b,o.s+UV[o.k][4])}
+export function montaReal(w0,B,I,at,a,b,r){if(-40>=a&&-40<b){esquinaAnny(w0,B,I,r);at.b=Math.max(at.b,-11.8)}for(const o of LOJAS)if(o.s>=a&&o.s<b){loja(w0,B,o);at.b=Math.max(at.b,o.s+UV[o.k][4])}
   const plac=(k,s,l,y,d=.14)=>{if(s<a||s>=b)return;const[,,,,W,H]=UV[k],f=w0.quadro(s+W/2),P=(x,h,e=0)=>f.pt(-l+e,y+h,x-W/2);B.foto.quad(P(0,0),P(W,0),P(W,H),P(0,H),f.R.clone(),SO(k,0,0,W,H));B.liso.geo(new T.BoxGeometry(d,H+.1,W+.1),f.m(-l-d/2-.02,y+H/2,0),0x3a3f46)};
   plac('gnorte',172.2,9.3,5.4,1.3);plac('topb',212.5,10.7,4.3);plac('jc',244.45,10.87,.72,.01);plac('fabrica',248.6,10.87,.72,.01);
   for(const[s,fn,f]of GRUPOS)if(s>=a&&s<b){fn(w0,B,I,r);at.b=Math.max(at.b,f||s+20)}

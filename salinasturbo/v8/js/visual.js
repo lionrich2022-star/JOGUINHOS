@@ -32,7 +32,7 @@ reflectedLight.directSpecular=min(reflectedLight.directSpecular,vec3(.35));
 const TX={},MED={asf:[.1112,.1095,.0968],tij:[.4142,.1948,.103],reb:[.4163,.373,.3583],hex:[.4151,.3389,.2444],telha:[.3158,.0847,.023],terra:[.2279,.0971,.0383],pav:[.4962,.4773,.3467]};
 const RUG={asf:.77,tij:.99,reb:.92,hex:.87,telha:.92,terra:.67,pav:.84};
 let pronto=null,leve=false;
-export function carregaTx(nivel){return pronto??=(()=>{leve=nivel<1;const s=nivel>1?'g':'p',L=new T.TextureLoader;return Promise.all(Object.keys(MED).flatMap(k=>[[k,`v7/img/tx/${k}-${s}.webp`],[k+'N',`v7/img/tx/${k}N-${s}.jpg`]].map(async([n,u])=>{if(leve&&n!=k)return;let t;try{t=await L.loadAsync(u)}catch{return}t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=nivel>1?12:nivel?6:2;if(n==k)t.colorSpace=T.SRGBColorSpace;TX[n]=t})))})()}
+export function carregaTx(nivel){return pronto??=(()=>{leve=nivel<1;const s=nivel>1?'g':'p',L=new T.TextureLoader;return Promise.all(Object.keys(MED).flatMap(k=>[[k,`v8/img/tx/${k}-${s}.webp`],[k+'N',`v8/img/tx/${k}N-${s}.jpg`]].map(async([n,u])=>{if(leve&&n!=k)return;let t;try{t=await L.loadAsync(u)}catch{return}t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=nivel>1?12:nivel?6:2;if(n==k)t.colorSpace=T.SRGBColorSpace;TX[n]=t})))})()}
 export const fotoTx=k=>TX[k]?.image;
 export const U={ssr:{value:0},molha:{value:0},t:{value:0}};
 const junta=(m,f,chave)=>{const a=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{a?.call(m,s,r);f(s)};m.customProgramCacheKey=()=>chave;m.needsUpdate=true};
