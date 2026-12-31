@@ -9,6 +9,7 @@ import {lojasFlo2} from './lojasflo2.js';
 import {lojasFlo} from './lojasflo.js';
 import {esquinaRural} from './esquinas.js';
 import {fundoMercado} from './largo.js';
+import {esquinaDisparada} from './disparada.js';
 import * as F3 from './real3.js';
 import {V,M4,UP,Qd,jan,frente,muro,telhado,casas,fundo,moitas,banco,base,preso,redonda} from './real3.js';
 const L0=10.95,LF=15.1,PI=Math.PI,G=v=>v*PI/180,F={...F3,caixa};
@@ -76,15 +77,10 @@ function largo(w0,B,I,r){const w=reto(w0,0),det=w0.det>1;
   lote(w0,B,w,'asf',31.7,122,4,62,.035);
   for(const l of[6,12,18.4,29])for(let x=-66;x<-44;x+=2.75){const P=m.pt(-l,0,x),g=w0.p1.perto(P.x,P.z);if(g.d<13.6||g.lat>0||r()<.14)continue;P.y=chaoEm(w0,P.x,P.z);const k=r();I[k<.72?'hatch':k<.93?'picape':'van'].push(Qd(P,m.e.h).m(0,.05,x,PI/2+(l>25?PI:0)+(r()-.5)*.05,1.05))}
   // calcada, arvores e placas na beira do estacionamento
-  oitis(w0,I,-1,74,106,8,9.2,1.05,r);{const g=w0.quadro(74);B.metal.geo(new T.CylinderGeometry(.04,.05,2.9,8),g.m(-8.2,1.5));redonda(B,g,-8.2,.4,2.5,0,-1)}
+  oitis(w0,I,-1,90,106,14,9.2,.9,r);{const g=w0.quadro(74);B.metal.geo(new T.CylinderGeometry(.04,.05,2.9,8),g.m(-8.2,1.5));redonda(B,g,-8.2,.4,2.5,0,-1)}
   for(const s of[56,66,81,92])I['gente'+(1+(r()*4|0))].push(w0.quadro(s).m(-9.6,.24,0,r()*6,1))}
-function esquinaDisparada(w0,B,I,r){const q=1,OR=0xd99a45,s0=-10.4,s1=43;
-  dobraLisa(w0,B,s0,s1,q,L0,15.6,OR);dobra(w0,B,'dispb',-10.2,3,q,L0-.05,.22);dobra(w0,B,'dispa',4,42.8,q,L0-.05,.22);
-  for(let s=s0+2;s<s1;s+=3.6)for(const y of[7.8,10.6,13.2]){const f=w0.quadro(s);jan(B,f,q,L0-.03,0,y,s<3?1.5:1,1.3,0x43525c)}
-  for(let s=s0;s<s1-1;s+=3){const A=w0.quadro(s),D=w0.quadro(s+3);B.metal.quad(A.pt(L0-1.5,3.35),D.pt(L0-1.5,3.35),D.pt(L0-.05,3.95),A.pt(L0-.05,3.95),UP,undefined,0xc9c7c2);B.liso.quad(A.pt(L0-1.5,3.05),D.pt(L0-1.5,3.05),D.pt(L0-1.5,3.36),A.pt(L0-1.5,3.36),A.R.clone().negate(),undefined,0x8f8d89)}
-  for(let i=0;i<7;i++)I.moto.push(w0.quadro(30+i*2.4).m(6.2,.05,0,1.57+(r()-.5)*.3,1))}
 const dobraLisa=(w0,B,s0,s1,q,L,H,c)=>{anel(w0,B,s0,s1,q,L,-.6,H,c);for(let s=s0;s<s1-.05;s+=3){const e=Math.min(s+3,s1),A=w0.quadro(s),D=w0.quadro(e);B.reb.quad(A.pt(q*L,H),D.pt(q*L,H),D.pt(q*(L+7),H),A.pt(q*(L+7),H),UP,[0,0,.4,.8],0x9b958b);B.reb.geo(new T.BoxGeometry(.3,.3,3),w0.quadro((s+e)/2).m(q*(L+.05),H+.1),0xe6dcc8)}for(const[s,z]of[[s0,-1],[s1,1]]){const f=w0.quadro(s);B.par.quad(f.pt(q*L,-.6),f.pt(q*(L+12),-.6),f.pt(q*(L+12),H),f.pt(q*L,H),f.F.clone().multiplyScalar(z),[0,0,1,1],c)}};
-const MR=[{k:'ciak',s:43.1,D:12,up:[3,0xd99a45]},{k:'salin',s:50.4,D:14},{k:'neia',s:75.3},{k:'casab',s:84.6,D:13},{k:'acoug',s:98.8,D:13}],MB=[{k:'atrat',s:209.2,up:[1,0x5b7fa8]},{k:'ciam',s:218.4,D:14},{k:'odon',s:226.6,D:14},{k:'vinho',s:235.8,D:14},{k:'univ',s:255.6},{k:'kpric',s:265.8},{k:'cois',s:288.8,D:13},{k:'missg',s:297},{k:'ultra',s:304.2},{k:'britf',s:323.6,D:16,up:[3,0xeeeeec]}];
+const MR=[{k:'salin',s:50.4,D:14},{k:'neia',s:75.3},{k:'casab',s:84.6,D:13},{k:'acoug',s:98.8,D:13}],MB=[{k:'atrat',s:209.2,up:[1,0x5b7fa8]},{k:'ciam',s:218.4,D:14},{k:'odon',s:226.6,D:14},{k:'vinho',s:235.8,D:14},{k:'univ',s:255.6},{k:'kpric',s:265.8},{k:'cois',s:288.8,D:13},{k:'missg',s:297},{k:'ultra',s:304.2},{k:'britf',s:323.6,D:16,up:[3,0xeeeeec]}];
 function curva2(w0,B,I,r){const w=reto(w0,103),f=w.quadro(130);// Rua Rio Pardo segue em frente
   lote(w0,B,w,'asf',-3,8.2,104,182,.035);lj(w,B,{k:'gourm',s:108,D:12});lj(w,B,{k:'human',s:116.2,D:12});casas(w,B,0,400,1,124.6,176,'casario',sorteador(611));casas(desvio(w,4.6),B,0,400,-1,156,178,'casario',sorteador(612));
   for(let d=104;d<176;d+=6){const A=w.quadro(d),D=w.quadro(d+6);if(w0.p1.perto(A.pt(9.5,0).x,A.pt(9.5,0).z).d>10.6)B.calc.quad(A.pt(8.2,.24),D.pt(8.2,.24),D.pt(L0,.24),A.pt(L0,.24),UP,[0,d/3,.9,d/3+2]);if(d>132)B.calc.quad(A.pt(-6,.24),D.pt(-6,.24),D.pt(-3,.24),A.pt(-3,.24),UP,[0,d/3,1,d/3+2])}
@@ -155,7 +151,7 @@ function margens(w0,B,I,r){const alto=w0.det>1,n=alto?330:110;for(let i=0;i<n;i+
   {const f=w0.quadro(132);B.par.geo(new T.BoxGeometry(16,15,11),f.m(-34,1.5,5),0x9ba0a2);B.tij.geo(new T.BoxGeometry(16,2,5),f.m(-34,9.8,7.8),0xffffff)}}
 const desvio=(w0,d)=>{const w=Object.create(w0);w.quadro=s=>{const f=w0.quadro(s);return Qd(f.pt(d,0),f.e.h)};return w};
 export function montaMer(w0,B,I,at,a,b,r){if(b<-20||a>470)return;const ha=(s,fn,f)=>{if(s>=a&&s<b){fn(w0,B,I,r);at.b=Math.max(at.b,f||s+20)}};
-  ha(-10.4,esquinaDisparada,48);ha(0,largo,96);ha(104,curva2,182);ha(320,pracinha,352);ha(344,cruzamento,436);
+  ha(-10.4,(a,b,c,d)=>esquinaDisparada(a,b,c,d,{L0,anel}),48);ha(0,largo,96);ha(104,curva2,182);ha(320,pracinha,352);ha(344,cruzamento,436);
   for(const o of[...MR,...MB])if(o.s>=a&&o.s<b){lj(w0,B,o);at.b=Math.max(at.b,o.s+UVde(o.k)[4])}
   // Seu Pedal: loja de bicicletas embaixo do predio verde-oliva
   ha(189.81,()=>{andares(w0,B,189.8,13.6,1,L0,14,4.5,4,0x8f9070);for(let i=0;i<7;i++)I.bici.push(w0.quadro(191+i*1.5).m(10.1+(i%2)*.25,.24,0,1.35+(i%3)*.12,1))},205);
@@ -274,7 +270,7 @@ export function montaSG(w0,B,I,at,a,b,r){const fim=w0.f.av==null?1e9:1046.5;if(a
   for(const[s,fn,e]of GS)if(s>=a&&s<b){fn(w0,B,I,r);at.b=Math.max(at.b,e||s+15)}
   const X=[...cheio(w0.f,w0.f.sg),...FEITO,...SG.map(o=>[o.s,o.s+UVde(o.k)[4],o.q])];for(const q of[-1,1])livres(X,q,126.4,Math.min(1046,w0.p1.fim-w0.f.sg-10)).forEach(([x,y])=>casas(w0,B,a,b,q,x,y,'casario',sorteador(Math.round(x*3)+q)));
   // arvores
-  const R=X.filter(x=>x[2]>0&&cheio(w0.f,w0.f.sg).some(c=>c[0]==x[0]&&c[1]==x[1])&&x[1]-x[0]<13);if(a<720&&b>420){const o=[[405,418],[506,518]];oitis(w0,I,1,Math.max(a,424),Math.min(b,560),8.6,9.1,1.5,r,o);oitis(w0,I,1,Math.max(a,561),Math.min(b,632),10.5,9.2,1.15,r)}if(a<800&&b>756)oitis(w0,I,1,Math.max(a,756),Math.min(b,788),9.5,9.1,1.6,r,[[768,776]]);for(const[s,e]of[[838,1.25],[844,1],[900,1.3],[978,.9]])if(s>=a&&s<b)I.oi.push(w0.quadro(s).m(9.3,.2,0,s,e));
+  const R=X.filter(x=>x[2]>0&&cheio(w0.f,w0.f.sg).some(c=>c[0]==x[0]&&c[1]==x[1])&&x[1]-x[0]<13);if(a<720&&b>420){const o=[[405,418],[506,518]];}for(const[s,e]of[])if(s>=a&&s<b)I.oi.push(w0.quadro(s).m(9.3,.2,0,s,e));
   for(const[s,k,l,p]of[[132,'plpol',4.4,8.4],[474,'plmus',4.6,8.5],[704,'plgin',4.6,8.5],[1002,'plbah',4.6,8.5]])if(s>=a&&s<b)placaAlta(w0,B,s,k,l,p,5.4);for(const s of[157,453,1041])if(s>=a&&s<b)sinal(w0,B,s,1);if(446>=a&&446<b)sinal(w0,B,446,-1);
   for(const[s,l]of[[177,0],[449.5,2],[764,0],[1043,2]])if(s>=a&&s<b)faixaPed(w0,B,s,l);for(const s of[379,985])if(s>=a&&s<b)redonda(B,w0.quadro(s),8.6,0,2.5,0,1);
   // tachoes laranja na faixa do meio
