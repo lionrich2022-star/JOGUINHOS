@@ -4,7 +4,8 @@ import {Pista,larguraDir,DIRE,OFF3} from './pista.js';
 import {tela,tex} from './texturas.js';
 import {sorteador,mix} from './util.js';
 import {casas,Qd} from './real3.js';
-import {lojasCurta,lojasDescida} from './real2.js';
+import {lojasZema} from './zema.js';
+import {lojasDescida} from './real2.js';
 import {bloqueio} from './ruas.js';
 import {obra,vidroEsala} from './mendo.js';
 const PI=Math.PI,V=(x,y,z)=>new T.Vector3(x,y,z),UP=V(0,1,0),SS='Arial,Helvetica,sans-serif',FT='"Saira Condensed",sans-serif',CU='"Segoe Script","Brush Script MT",Georgia,serif';
@@ -68,13 +69,15 @@ export function ruaDoMercado(w0,B,I,r,ponta,nossa=false){const w=porEla(w0),v=po
     // bico: fecha com a parede do lado da ponte
     if(ponta){const f=w0.quadro(136),a=Q.at(-1),b=f.pt(-14.4,0);placa(a,b,6)}else{const a=Q.at(-1),f=w.quadro(OFF3+136);placa(a,f.pt(26,0,-3),6)}}
   // lado das lojas: casas ate a Zema, e dai as lojas das fotos
-  const foto=w0.f.off2!=null&&(ponta||nossa);casas(w,B,0,2e3,-1,800,OFF3+(foto?133.4:202),'casario',sorteador(733));if(foto)lojasCurta(v,B);
+  // o resto do predio ocre da DP Store, encostado na Zema
+  {const M=marco(w0),p=M.pt(-30.5,0,45),y=altura(w0,p.x,p.z)-M.P.y,bx=(m,l0,l1,y0,y1,d0,d1,c)=>B[m].geo(new T.BoxGeometry(l1-l0,y1-y0,d1-d0),M.m((l0+l1)/2,y+(y0+y1)/2,(d0+d1)/2),c);bx('par',-36,-26,-1,12,36,51.6,0xdfae5e);bx('reb',-36.1,-25.9,12,12.2,35.9,51.8,0xc9c0a8);bx('par',-36.02,-26,-1,3.4,51.5,51.7,0x43246f);bx('liso',-33.6,-31.4,.2,2.5,51.7,51.74,0x1b1420);bx('liso',-30.4,-27.6,.7,2.4,51.7,51.74,0x2a3340);for(const h of[3.5,6.6,9.4]){bx('par',-35,-27,h,h+.2,51.6,52.8,0xe9e0cf);if(al)for(let l=-34.9;l<-27;l+=.24)bx('liso',l,l+.04,h+.2,h+1.15,52.7,52.76,0xe2d8bb);bx('liso',-35,-27,h+1.15,h+1.22,52.68,52.78,0xe2d8bb);for(const l of[-33.8,-30])bx('liso',l,l+1.5,h+.3,h+2.4,51.6,51.66,0x4a5a66)}}
+  casas(w,B,0,2e3,-1,lojasZema(w,B,I,r,799.4)+.1,OFF3+202.5,'casario',sorteador(733));
   // fim da vista, para nao abrir o vazio la no fundo
   if(ponta){const f=w.quadro(770);B.par.geo(new T.BoxGeometry(46,15.6,10),f.m(6,7.4,-22),0xe0a052);for(let i=0;i<8;i++)for(const y of[8.6,11.8])B.liso.geo(new T.BoxGeometry(1.5,1.6,.1),f.m(-13+i*5.2,y,-16.95),0x3f6f9a);B.liso.geo(new T.BoxGeometry(44,1.6,.2),f.m(6,4.6,-16.9),0xc9252c)}
   else if(!nossa){cicloDias(v,B,I,r,false);const f=v.quadro(262);B.par.geo(new T.BoxGeometry(40,9,8),f.m(0,3.4),0xe6d3b0);casas(v,B,0,900,-1,204,236,'casario',sorteador(91))}
   // pastilhas, sobras e gente
   {const f=w.quadro(OFF3+175);for(const[s,l]of[[806,9.5],[838,-9.4],[858,9.6],[OFF3+152,-9.2],[OFF3+186,-9.3]])I['gente'+(1+(r()*4|0))].push(w.quadro(s).m(l,.24,0,r()*6,1))}
-  for(let s=812;s<OFF3+132;s+=al?5.6:9)if(r()<.75)I[r()<.7?'hatch':'picape'].push(w.quadro(s).m(8.45,.24,0,PI+(r()-.5)*.05,1.05));for(const s of[828,OFF3+158,OFF3+190])for(let i=0;i<4;i++)I.moto.push(w.quadro(s+i).m(-8.5,.24,0,-1.57+(r()-.5)*.4,1));
+  for(let s=812;s<OFF3+132;s+=al?5.6:9)if(r()<.75)I[r()<.7?'hatch':'picape'].push(w.quadro(s).m(8.45,.24,0,PI+(r()-.5)*.05,1.05));for(const s of[OFF3+190])for(let i=0;i<4;i++)I.moto.push(w.quadro(s+i).m(-8.5,.24,0,-1.57+(r()-.5)*.4,1));
   {const f=w.quadro(OFF3+140);B.metal.geo(new T.CylinderGeometry(.05,.06,3,8),f.m(9.4,1.7))}
   // na rota direta, a rua que desce para a pracinha aparece do lado, com as lojas dela
   if(nossa){const u=Object.create(w0);u.quadro=s=>quadroDe(pP,1157+s);for(let s=62;s<205;s+=3){const A=u.quadro(s),D=u.quadro(s+3);B.asf.quad(A.pt(-7.35,.05),A.pt(7.35,.05),D.pt(7.35,.05),D.pt(-7.35,.05),UP,[0,s/15,1,(s+3)/15]);B.calc.quad(A.pt(7.15,.24),A.pt(10.8,.24),D.pt(10.8,.24),D.pt(7.15,.24),UP,[0,s/3,1.2,s/3+1]);B.calc.quad(A.pt(7.15,.03),A.pt(7.15,.24),D.pt(7.15,.24),D.pt(7.15,.03),A.R.clone().negate(),[0,s/3,.08,s/3+1]);if(s>=136){const a=v.quadro(s),d=v.quadro(s+3);B.asf.quad(a.pt(5,.045),A.pt(-6.9,.045),D.pt(-6.9,.045),d.pt(5,.045),UP,[0,s/15,1,(s+3)/15])}}

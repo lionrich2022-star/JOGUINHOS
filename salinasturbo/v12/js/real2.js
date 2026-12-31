@@ -70,7 +70,6 @@ const placaLado=(w0,B,k,s,l,y)=>{const[,,,,W,H]=UVde(k),f=w0.quadro(s);B.liso.ge
 const G=[[-79,santaRita,-58],[-44,praca,32],[2,posto,34],[93,sobreWr],[105,predioObra,124],[133.5,amarelo],[204.2,terreno],[211.5,altoNova],[102,placaDirecao],[197,(w,B)=>{placaLado(w,B,'mural',196.9,11.6,9.6)}],[88,(w,B,I)=>caminhao(w,B,I,88)]];
 // lojas da rua que desce para o Mercado
 const curta=o=>o.q!=1&&o.s>130&&o.s<203;
-export function lojasCurta(w,B){for(const o of LOJAS)if(curta(o))loja(w,B,o);amarelo(w,B)}
 export function lojasDescida(w,B,r){for(const o of LOJAS)if(o.q==1&&o.s>90&&o.s<203)loja(w,B,o);sobreWr(w,B);predioObra(w,B);for(let s=123.9;s<171;){let q=Math.min(8+r()*2.5,175-s);if(175-s-q<5)q=175-s;predio(w,B,s+q/2,1,q,'cidade',r);s+=q+.05}}
 export function montaMercado(w0,B,I,at,a,b,r){const dir=w0.f.dir!=null,novo=w0.f.mer!=null||dir;if(novo){a=Math.max(a,dir?200:-29);if(b<a)return}
   if(208>=a&&208<b){cicloDias(w0,B,I,r);at.b=Math.max(at.b,271)}

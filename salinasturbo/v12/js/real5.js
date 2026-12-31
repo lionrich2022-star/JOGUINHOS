@@ -11,6 +11,7 @@ import {esquinaRural} from './esquinas.js';
 import {fundoMercado} from './largo.js';
 import {esquinaDisparada} from './disparada.js';
 import {lojasMercado} from './lojasmer.js';
+import {mvMotos} from './zema.js';
 import {quadraUnip} from './unip.js';
 import {madeireira,quadraBoticario} from './boticario.js';
 import {ruaDoMercado} from './juncao.js';
@@ -52,7 +53,7 @@ export function montaFlo2(w0,B,I,at,a,b,r){
   ha(521.6,()=>lojasFlo(w0,B,I),592);ha(592,()=>esquinaRural(w0,B,I),646.5);ha(646.6,()=>lojasFlo2(w0,B,I),686);ha(567.2,()=>{madeireira(w0,B,I,LF);base(w0,B,567.2,8,1,LF,11)},576);ha(589.8,()=>{quadraBoticario(w0,B,I,r,LF);for(const[s,w,D]of[[589.8,10.1,16],[600,9.3,14],[609.4,10.7,13],[620.2,15.1,12],[635.4,5.1,13],[640.6,8.1,14],[648.8,16.1,12]])base(w0,B,s,w,1,LF,D)},666);ha(665,()=>{quadraUnip(w0,B,I,r,{LF});for(const[s,w,D]of[[665,13,14],[678.2,10,18],[688.4,15,18],[703.6,8,18]])base(w0,B,s,w,1,LF,D)},712);
   // muro comprido com a trelica de metal
   ha(498.8,()=>{muro(w0,B,498.8,527.8,1,LF,3.3,0xcfcdc6);const f0=w0.quadro(500),h=5.4;for(let s=501;s<527;s+=3.2){const f=w0.quadro(s+1.6);for(const y of[4.4,h+1.2])B.metal.geo(new T.BoxGeometry(.12,.12,3.2),f.m(LF+.4,y),0x39424c);B.metal.geo(new T.BoxGeometry(.1,2.2,.1),f.m(LF+.4,5.5,-1.6),0x39424c);for(const z of[-1,1])B.metal.geo(new T.BoxGeometry(.08,2.7,.08),f.m(LF+.4,5.5,z*.8).multiply(M4().makeRotationX(z*.62)),0x39424c)}const g=w0.quadro(514);B.par.geo(new T.BoxGeometry(.3,2.4,27),g.m(LF+2,4.4),0x8f9296)},528);
-  ha(556.8,()=>{const f=placaLoja2(w0,B,'mvmo',556.8,10.2,1,LF,4.8,0x74808c);for(let i=0;i<9;i++)I.moto.push(f.m(11.3,.05,i*1.05-4.4,1.57+(r()-.5)*.4,1))},568);
+  ha(556.8,()=>{mvMotos(w0,B,I,LF);const f=w0.quadro(561.9);for(let i=0;i<9;i++)I.moto.push(f.m(11.3,.05,i*1.05-4.4,1.57+(r()-.5)*.4,1))},568);
   ha(575.41,()=>{const f=w0.quadro(589.7);B.par.geo(new T.BoxGeometry(14,8.5,.2),f.m(LF+7.2,4.2,0),0x8b929a)},592);
   // Casa & Cor, com o telhado de duas aguas de frente para a rua
   ha(686.2,()=>casaCor(w0,B,I),699);ha(698.4,()=>ruaAilton(w0,B,I),708);
