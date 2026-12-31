@@ -31,7 +31,7 @@ export function fundoMercado(w0,w,B,I,r,{lote,Qd,chaoEm}){
   const BG=[0xe0c0a8,0xdcbaa1,0xe4c6b0,0xd8b69d],D0=62,H=5.35;
   const paredao=(l0,l1)=>{b('reb',l0,l1,-1,.92,D0-.05,D0+.4,0xa39d96);b('tij',l0,l1,.9,H-.5,D0+.3,D0+.5,0x8a5a4a);b('par',l0,l1,H-.55,H-.04,D0+.02,D0+.5,0xd9b9a1);b('liso',l0,l1,H-.05,H+.04,D0-.02,D0+.6,0xc9cdd0);
     let l=l0,i=0;while(l<l1-.2){const s=Math.min(1.25+r()*1.75,l1-l),y=1.02+(r()<.3?r()*.16:0);b('par',l,l+s,y,H-.1,D0-.12,D0+.32,BG[i++%4]);l+=s;const e=.3+r()*.12;if(l<l1-.5){if(r()<.4)b('liso',l,l+e,3.4,4.6,D0+.22,D0+.29,0x2a333a);b('liso',l,l+e,1.0,1.14,D0+.05,D0+.3,0x3a2a26)}l+=e}};
-  Z(14,60);paredao(-46,35.6);Z(94,60);paredao(88.2,107);
+  Z(14,60);paredao(-9,35.6);Z(94,60);paredao(88.2,107);
   // ---- portao do Mercado ----
   Z(41,60);{const MA=0xb6835c,a=35.6,z=46.4;b('par',a,a+1.7,-.3,H+.05,D0-.35,D0+.6,MA);b('par',z-1.7,z,-.3,H+.05,D0-.35,D0+.6,MA);b('par',a,z,4.35,H+.05,D0-.35,D0+.6,MA);b('liso',a,z,H+.05,H+.14,D0-.4,D0+.7,0xd9d6cf);
     for(let l=a+1.8;l<z-1.7;l+=al?.2:.4)b('liso',l,l+.045,3.25,4.35,D0,D0+.05,0xc4775f);b('liso',a+1.7,z-1.7,3.2,3.32,D0-.03,D0+.08,0xb5654e);
@@ -61,7 +61,7 @@ export function fundoMercado(w0,w,B,I,r,{lote,Qd,chaoEm}){
   Z(S1+3,52);{const l0=S1+.4,l1=S1+6.6;B.metal.geo(new T.BoxGeometry(l1-l0,.1,D0-FR-1),f.m((l0+l1)/2,3.75,(FR+D0)/2,0),0x7d848a);b('liso',l1-.05,l1+.05,3.45,3.85,FR+.5,D0-.5,0x5a6065);for(let d=FR+1;d<D0;d+=(D0-FR-2)/4){b('liso',l0+.9,l0+1.2,0,3.4,d-.15,d+.15,0x4a3128);tubo([l0+1,2.1,d],[l1-1.8,3.5,d],.05,0x4a3128);for(const y of[3.35,3.68])tubo([l0,y,d],[l1,y,d],.035,0x5b4638);if(al)for(let k=0;k<8;k++)tubo([l0+k*.77,k%2?3.68:3.35,d],[l0+(k+1)*.77,k%2?3.35:3.68,d],.022,0x5b4638)}
     for(let d=FR+1.4;d<D0-1;d+=1.02)if(r()<.85)I.moto.push(f.m(l0+2.9,.06,d,(r()-.5)*.3+1.57,1))}
   // ---- calcadas: junto ao paredao e a do shopping ----
-  for(let l=-12;l<35.5;l+=2.8){Z(l+1.4,61);b('reb',l,Math.min(l+2.8,35.6),-.3,.2,60.4,D0,0xbab3a8)}for(let d=46;d<59;d+=2){Z(S0-3,d+1);b('reb',S0-6,S0,-.3,.19,d,d+2,0xb3aca1)}
+  for(let l=-9;l<35.5;l+=2.8){Z(l+1.4,61);b('reb',l,Math.min(l+2.8,35.6),-.3,.2,60.4,D0,0xbab3a8)}for(let d=46;d<59;d+=2){Z(S0-3,d+1);b('reb',S0-6,S0,-.3,.19,d,d+2,0xb3aca1)}
   for(let l=S0-6;l<S1+.1;l+=3)for(let d=33;d<FR+1;d+=2)if(livre(l+1.5,d+1,12.4)&&livre(l+3,d,11.9)&&livre(l,d,11.9)){const c=(l+d)%2?0xb8b0a4:0xb1aa9f;B.reb.quad(PA(l,.21,d),PA(l+3,.21,d),PA(l+3,.21,d+2),PA(l,.21,d+2),UP,[l/6,d/6,l/6+.5,d/6+.33],c)}
   // ---- canteiros: contorno em [l,d], guia caiada em volta ----
   const ilha=(V,m,h=.24)=>{const n=V.length,cx=V.reduce((s,v)=>s+v[0],0)/n,cz=V.reduce((s,v)=>s+v[1],0)/n;for(let i=0;i<n;i++){const[a,c]=V[i],[e,g]=V[(i+1)%n],L=Math.hypot(e-a,g-c),dx=(e-a)/L,dz=(g-c)/L,ry=0;
@@ -69,8 +69,8 @@ export function fundoMercado(w0,w,B,I,r,{lote,Qd,chaoEm}){
       const k=Math.ceil(L/1.1);for(let j=0;j<k;j++){const t0=j/k,t1=(j+1)/k-.012,o=.17,p=(t,s,y)=>PA(a+dx*L*t+dz*s,y,c+dz*L*t-dx*s),cc=(j*7+i*3)%5?0xe6e3da:0xc3bdb1,N=R.clone().multiplyScalar(dz).addScaledVector(F,-dx);
         for(const[u,v,y0,y1]of[[1,1,-.05,h+.05]]){B.reb.quad(p(t0,o,y0),p(t1,o,y0),p(t1,o,y1),p(t0,o,y1),N,[0,0,.2,.05],cc);B.reb.quad(p(t1,-o,y0),p(t0,-o,y0),p(t0,-o,y1),p(t1,-o,y1),N.clone().negate(),[0,0,.2,.05],cc);B.reb.quad(p(t0,o,y1),p(t1,o,y1),p(t1,-o,y1),p(t0,-o,y1),UP,[0,0,.2,.05],cc)}}}};
   const arv=(l,d,e,g=.24)=>{Z(l,d);I.oi.push(f.m(l,g,d,r()*6,e));cy('reb',.15*e+.03,.19*e+.03,1.05,l,g+.5,d,0xece9e1,10);b('reb',l-.6,l+.6,g,g+.1,d-.6,d+.6,0xd8d3c8)};
-  const C1=[[-4,38.6],[4.6,38.2],[11,42.6],[17,48.4],[16.6,50.6],[14,51],[4,46]],C2=[[-5.2,22.4],[1,25.6],[7.6,30.4],[14,33],[21,34.4],[20,36.2],[-5,35.6]].map(([l,d])=>{while(!livre(l,d,11.4)&&d<36)d+=.3;return[l,d]});
-  ilha(C1,'pedraF');ilha(C2,'hexR');arv(1.6,41.4,.95);arv(9,45,.8);
+  const C1=[[2.6,39],[6.4,38.4],[11,42.6],[17,48.4],[16.6,50.6],[14,51],[6.4,46.4]],C2=[[2.2,26.4],[7.6,30.4],[14,33],[21,34.4],[20,36.2],[2.2,35.4]].map(([l,d])=>{while(!livre(l,d,11.4)&&d<36)d+=.3;return[l,d]});
+  ilha(C1,'pedraF');ilha(C2,'hexR');arv(5.6,41.6,.85);arv(9,45,.8);
   // placa de direcao na ponta do canteiro
   Z(15,49);{const l=15.2,d=49.4;cy('metal',.09,.11,4.7,l,2.5,d,0xa9aeb2);tubo([l,4.8,d],[l-.5,5.5,d],.075,0xa9aeb2,'metal');tubo([l-.5,5.5,d],[l-1.6,5.75,d],.07,0xa9aeb2,'metal');b('metal',l-4.5,l-1.5,4.45,6.5,d-.03,d+.03,0x8f9599);pl('dir',l-4.5,l-1.5,4.45,6.5,d+.05,1);b('mad',l-.2,l+.5,.24,.7,d-.9,d-.4,0xb98a58);b('liso',l-.9,l-.4,.24,.66,d-.7,d-.2,0x2a4a7c)}
   // ---- barraca AQUI TEM, com mesas e cadeiras de plastico ----
@@ -81,7 +81,7 @@ export function fundoMercado(w0,w,B,I,r,{lote,Qd,chaoEm}){
   arv(7.6,33.6,1.15,.22);
   const BR=0xf1f2f0,mesa=(l,d)=>{if(!livre(l,d,12.4))return;Z(l,d);b('liso',l-.4,l+.4,.92,.96,d-.4,d+.4,BR);for(const s of[-1,1])for(const k of[-1,1])b('liso',l+s*.33-.03,l+s*.33+.03,.24,.92,d+k*.33-.03,d+k*.33+.03,BR);
     for(let i=0;i<4;i++){if(r()<.15)continue;const a=i*PI/2+(r()-.5)*.5,q=Qd(P(l+Math.sin(a)*.82,0,d-Math.cos(a)*.82),f.e.h+a),bx=(x,y0,y1,z,sx,sz)=>B.liso.geo(new T.BoxGeometry(sx,y1-y0,sz),q.m(x,(y0+y1)/2,z),BR);bx(0,.64,.68,0,.44,.44);for(const s of[-.2,.2]){bx(s,.24,.88,.2,.035,.035);bx(s,.24,.64,-.2,.035,.035);bx(s,.86,.9,0,.05,.44);bx(s,.88,1.06,-.2,.035,.035)}bx(0,1,1.06,.2,.44,.03);for(let k=0;k<(al?5:2);k++)bx(al?-.16+k*.08:-.1+k*.2,.68,1.02,.2,.035,.02)}};
-  if(!lv)for(const[l,d]of[[-2.6,28.4],[-.2,30.6],[-3,32.4],[.4,34],[11.2,34.4]])mesa(l,d);
+  if(!lv)for(const[l,d]of[[10.4,32.6],[12.6,34.8],[16,35],[18.6,35.2]])mesa(l,d);
   // ---- barracas de feira: pretas no paredao e so a armacao no shopping ----
   for(const[l,d,c]of[[-1.6,59,0x2b2d33],[1.9,59.2,0x54242a]]){Z(l,d);barraca(l,d,1.45,2.3,[c,c],.3);b('mad',l-1.2,l+1.2,.22,.95,d-1.1,d-.4,0x9a7a52);if(!lv)for(let i=0;i<10;i++)b('liso',l-1.1+i*.22,l-.94+i*.22,1,1.12+r()*.22,d-1,d-.5,[0xd9d9d6,0xc2475a,0x3b5b8c,0xe0b23c,0x222428][r()*5|0])}
   if(!lv)for(const[l,d]of[[S1-6.4,41.6],[S1-10.6,41.8],[S0+9,42]])if(livre(l,d-1.6,12.6)){Z(l,d);const t=1.5,k=0x5a3022;for(const s of[-1,1])for(const q of[-1,1]){tubo([l+s*t,.2,d+q*t],[l+s*t,2.25,d+q*t],.025,k);tubo([l+s*t,2.25,d+q*t],[l,2.75,d],.02,k)}for(const s of[-1,1]){tubo([l-t,2.25,d+s*t],[l+t,2.25,d+s*t],.02,k);tubo([l+s*t,2.25,d-t],[l+s*t,2.25,d+t],.02,k)}}

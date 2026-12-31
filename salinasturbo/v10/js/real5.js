@@ -12,6 +12,7 @@ import {fundoMercado} from './largo.js';
 import {esquinaDisparada} from './disparada.js';
 import {lojasMercado} from './lojasmer.js';
 import {quadraUnip} from './unip.js';
+import {ruaDoMercado} from './juncao.js';
 import * as F3 from './real3.js';
 import {V,M4,UP,Qd,jan,frente,muro,telhado,casas,fundo,moitas,banco,base,preso,redonda} from './real3.js';
 const L0=10.95,LF=15.1,PI=Math.PI,G=v=>v*PI/180,F={...F3,caixa};
@@ -69,7 +70,7 @@ function largo(w0,B,I,r){const w=reto(w0,0),det=w0.det>1;
   lote(w0,B,w,'hexR',-12.3,31.7,0,51,.035);lote(w0,B,w,'asf',-12.3,31.7,51,62,.035);
   for(let d=0;d<78;d+=6){const A=w.quadro(d),D=w.quadro(d+6);B.calc.quad(A.pt(-LF,.24),D.pt(-LF,.24),D.pt(-12.2,.24),A.pt(-12.2,.24),UP,[0,d/3,.95,d/3+2]);B.reb.quad(A.pt(-12.2,.03),D.pt(-12.2,.03),D.pt(-12.2,.24),A.pt(-12.2,.24),A.R.clone(),[0,0,.5,.03],0xd9d4c8)}
   quadraMercado(w,B,I,false);
-  fecha(w0,B,[[3.6,6.4],[8.6,6.4],[13.6,6.4],[18.4,6]],-1);
+  if(!w0.f.deDir)ruaDoMercado(w0,B,I,r,0);
   fundoMercado(w0,w,B,I,r,{lote,Qd,chaoEm});
   // paredao do Mercado visto do largo, com o painel marrom na ponta
   const m=Qd(w.quadro(62).pt(52,0),w.quadro(62).e.h-PI/2);// corre para a esquerda de quem chega

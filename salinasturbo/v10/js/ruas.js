@@ -35,7 +35,7 @@ const ORI=f=>[['flo',f.flo],['mer',f.mer],['sg',f.sg],['esm',f.mer!=null&&f.off?
 export const cheio=(f,O=0)=>[...ruasDe(f).map(r=>[r.a-O,r.b-O,r.q]),...comDe(f).map(c=>[c[0]-O,c[0]+c[1]-O,c[2]])];
 export const ocupado=(f,s0,s1,q)=>!!f.real&&cheio(f).some(([a,b,k])=>k==q&&s1>a&&s0<b);
 const SEMFIM=new WeakMap();
-export function ruasDe(f){let R=SEMFIM.get(f);if(R)return R;R=[];const ad=(O,L)=>{if(O!=null)for(const[a,b,q,n,so]of L)R.push({a:a+O,b:b+O,q,n,so})};if(f.real){ad(f.flo,RUAS.flo);ad(f.mer,RUAS.mer);ad(f.mer,f.sg!=null?RUAS.merA:RUAS.merB);ad(f.sg,RUAS.sg);ad(f.off2,f.mer!=null?RUAS.off2.filter(r=>r[0]>0):RUAS.off2);ad(f.off===null||f.sg!=null?null:f.off||0,RUAS.off);if(f.mer!=null&&f.sg==null)ad(f.off,RUAS.esm);ad(f.av,RUAS.av)}R.sort((x,y)=>x.a-y.a);SEMFIM.set(f,R);return R}
+export function ruasDe(f){let R=SEMFIM.get(f);if(R)return R;R=[];const ad=(O,L)=>{if(O!=null)for(const[a,b,q,n,so]of L)R.push({a:a+O,b:b+O,q,n,so})};if(f.real){ad(f.flo,RUAS.flo);ad(f.mer,RUAS.mer);ad(f.mer,f.sg!=null?RUAS.merA:RUAS.merB);ad(f.sg,RUAS.sg);ad(f.off2,f.mer!=null||f.dir!=null?[...RUAS.off2.filter(r=>r[0]>200),...f.dir==null?[[137,204,-1,'',1]]:[]]:RUAS.off2);ad(f.off===null||f.sg!=null?null:f.off||0,RUAS.off);if(f.mer!=null&&f.sg==null)ad(f.off,RUAS.esm);ad(f.av,RUAS.av)}R.sort((x,y)=>x.a-y.a);SEMFIM.set(f,R);return R}
 export const naRua=(f,s,q,g=0)=>ruasDe(f).find(r=>r.q==q&&s>r.a-g&&s<r.b+g);
 // divide um trecho em pedacos: [comeco, fim, e boca de rua]
 export function partes(f,s,e,q,O=0){const o=[];let x=s;for(const r of ruasDe(f)){const a=r.a-O,b=r.b-O;if(r.q!=q||b<=x||a>=e)continue;if(a>x+.01)o.push([x,a,0]);const k=Math.min(b,e);o.push([Math.max(a,x),k,1]);x=k}if(e>x+.01)o.push([x,e,0]);return o}

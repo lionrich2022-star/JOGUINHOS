@@ -2,24 +2,26 @@
 import {TAM,LINHAS,AGUA,VERDE,ROTA,ROTA2,NORTE,LUGARES} from '../dados/mapa.js';
 import {RUAS} from './ruas.js';
 // duas rotas com o mesmo comeco: 0 = ponte e Sao Geraldo, 1 = Passarela da Alegria (a segunda so conta depois do cruzamento)
-const RT=[ROTA,ROTA2],NN=RT.map(r=>r.length/2),CR=116,PR=(r,i)=>[RT[r][2*i],RT[r][2*i+1]],LA='#ff9226',VE='#35d06a',FU='#23140d',lim=(v,a,b)=>Math.max(a,Math.min(b,v)),$=i=>document.getElementById(i),FT='"Saira Condensed","Arial Narrow",sans-serif';
+// a terceira (indice 2) e a rua que passa ao lado do Mercado: sai da avenida e chega na Ciclo Dias
+const ROTA3=(()=>{const o=ROTA.slice(0,162),a=o.slice(-2),k=(1362+80)/10,i=k|0,t=k-i,P=j=>ROTA2[2*i+j]+(ROTA2[2*i+2+j]-ROTA2[2*i+j])*t,n=22;for(let q=1;q<=n;q++)o.push(a[0]+(P(0)-a[0])*q/n,a[1]+(P(1)-a[1])*q/n);return o})();
+const RT=[ROTA,ROTA2,ROTA3],NN=RT.map(r=>r.length/2),INR=[0,116,80],PR=(r,i)=>[RT[r][2*i],RT[r][2*i+1]],LA='#ff9226',VE='#35d06a',FU='#23140d',lim=(v,a,b)=>Math.max(a,Math.min(b,v)),$=i=>document.getElementById(i),FT='"Saira Condensed","Arial Narrow",sans-serif';
 export const novo=()=>NN.map(n=>'0'.repeat(n+1));// o ultimo e a metade de cima da rotatoria
 const certo=R=>NN.map((n,r)=>R?.[r]?.length==n+1?R[r]:'0'.repeat(n+1));
 // quem ja tinha rodado no caminho antigo nao perde o que pintou de verde
 export function herda(v){const o=novo();if(!v||v.length<300)return o;const p=(r,s)=>{const i=Math.round((s+80)/10);if(i>=0&&i<NN[r])o[r]=o[r].slice(0,i)+'1'+o[r].slice(i+1)};for(let i=0;i<v.length-1;i++)if(v[i]=='1'){const s=i*10-80;if(s<=560){p(0,s);p(1,s)}else if(s>=740&&s<1950)p(1,s+437);else if(s>=2230)p(0,s-82)}if(v.at(-1)=='1')o[0]=o[0].slice(0,-1)+'1';return o}
 // de cada fase para a rota e a posicao no passeio pela cidade
-export function lugarNaCidade(f,s){if(!f||!f.real)return null;if(f.id=='cidade')return[0,s];if(f.id=='cidade2')return[s<1080?0:1,s];if(f.mer!=null)return[0,s-f.flo];if(f.av!=null)return s>f.av-90?[0,s-f.av+2148]:null;if(f.off2!=null&&s<f.off2+312)return s-f.off2<-29?null:[1,s-f.off2+1157];if(f.off!==null)return[1,s-(f.off||0)+1469];return null}
+export function lugarNaCidade(f,s){if(!f||!f.real)return null;if(f.id=='cidade')return[0,s];if(f.id=='cidade2')return[s<1080?0:1,s];if(f.id=='cidade3')return s<720?[0,s]:s<939?[2,s]:[1,s+421];if(f.mer!=null)return[0,s-f.flo];if(f.av!=null)return s>f.av-90?[0,s-f.av+2148]:null;if(f.off2!=null&&s<f.off2+312)return s-f.off2<-29?null:[1,s-f.off2+1157];if(f.off!==null)return[1,s-(f.off||0)+1469];return null}
 export const ponto=([r,S])=>{const i=lim((S+80)/10,0,NN[r]-1.001),k=i|0,t=i-k,a=PR(r,k),b=PR(r,k+1);return{x:a[0]+(b[0]-a[0])*t,y:a[1]+(b[1]-a[1])*t,a:Math.atan2(b[1]-a[1],b[0]-a[0])}};
 // marca o trecho rodado; devolve os textos novos se mudou
 let ant=null;
 export function marca(rod,[q,S],x){const R=certo(rod),N=NN[q],i=lim(Math.round((S+80)/10),0,N-1);let j=ant==null||ant[0]!=q||Math.abs(ant[1]-i)>4?i:ant[1];ant=[q,i];const r=R[q];let o=r;for(;;){const s=j*10-80,k=x<0&&s>300&&s<360?N:j;if(o[k]!='1')o=o.slice(0,k)+'1'+o.slice(k+1);if(j==i)break;j+=Math.sign(i-j)}if(o==r&&rod?.[q]==r)return null;R[q]=o;return R}
 export const solta=()=>{ant=null};
-const seg=(r,i)=>i<NN[r]-1&&(r==0||i>=CR)?Math.hypot(RT[r][2*i+2]-RT[r][2*i],RT[r][2*i+3]-RT[r][2*i+1]):0;let tot=0,aberto=0;
+const seg=(r,i)=>i<NN[r]-1&&i>=INR[r]?Math.hypot(RT[r][2*i+2]-RT[r][2*i],RT[r][2*i+3]-RT[r][2*i+1]):0;let tot=0,aberto=0;
 const abre=(L,fn)=>{for(const q of L){let x=q[0],y=q[1];const p=[[x,y]];for(let i=2;i<q.length;i+=2)p.push([x+=q[i],y+=q[i+1]]);fn(p)}};
 let P;function prepara(){if(P)return;P={r:new Path2D,p:new Path2D,a:new Path2D,v:new Path2D};const x0=Math.min(...ROTA.filter((_,i)=>i%2==0)),x1=Math.max(...ROTA.filter((_,i)=>i%2==0)),y0=Math.min(...ROTA.filter((_,i)=>i%2)),y1=Math.max(...ROTA.filter((_,i)=>i%2)),li=(d,p)=>p.forEach((q,i)=>d[i?'lineTo':'moveTo'](...q));
-  abre(LINHAS,p=>{li(P.r,p);for(let i=1;i<p.length;i++)tot+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(p.some(([x,y])=>x>x0-450&&x<x1+450&&y>y0-450&&y<y1+450))li(P.p,p)});abre(AGUA,p=>{li(P.a,p);P.a.closePath()});abre(VERDE,p=>{li(P.v,p);P.v.closePath()});for(const r of[0,1])for(let i=0;i<NN[r];i++)aberto+=seg(r,i)}
+  abre(LINHAS,p=>{li(P.r,p);for(let i=1;i<p.length;i++)tot+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(p.some(([x,y])=>x>x0-450&&x<x1+450&&y>y0-450&&y<y1+450))li(P.p,p)});abre(AGUA,p=>{li(P.a,p);P.a.closePath()});abre(VERDE,p=>{li(P.v,p);P.v.closePath()});for(const r of[0,1,2])for(let i=0;i<NN[r];i++)aberto+=seg(r,i)}
 function ruas(g,rod,z,perto){g.lineCap=g.lineJoin='round';g.fillStyle='#22381f';g.fill(P.v);g.fillStyle='#24506e';g.fill(P.a);g.strokeStyle='#24506e';g.lineWidth=5;g.stroke(P.a);g.strokeStyle=LA;g.lineWidth=Math.max(7,1.15/z);g.stroke(perto?P.p:P.r);
-  const gr=Math.max(17,4.6/z),faz=(v,cor,l)=>{g.strokeStyle=cor;g.lineWidth=l;g.beginPath();for(const r of[1,0]){const d=rod[r];let on=0;for(let i=r?CR:0;i<NN[r]-1;i++){const s=d[i]=='1'&&(d[i+1]=='1'||d[i-1]=='1')?'1':'0',ok=v=='*'||s==v&&(d[i+1]=='1'||v=='0');if(ok){if(!on)g.moveTo(...PR(r,i));g.lineTo(...PR(r,i+1));on=1}else on=0}}if(v=='*'||(rod[0].at(-1)=='1'?'1':'0')==v)for(let i=0;i<NORTE.length;i+=2)g[i?'lineTo':'moveTo'](NORTE[i],NORTE[i+1]);g.stroke()};
+  const gr=Math.max(17,4.6/z),faz=(v,cor,l)=>{g.strokeStyle=cor;g.lineWidth=l;g.beginPath();for(const r of[2,1,0]){const d=rod[r];let on=0;for(let i=INR[r];i<NN[r]-1;i++){const s=d[i]=='1'&&(d[i+1]=='1'||d[i-1]=='1')?'1':'0',ok=v=='*'||s==v&&(d[i+1]=='1'||v=='0');if(ok){if(!on)g.moveTo(...PR(r,i));g.lineTo(...PR(r,i+1));on=1}else on=0}}if(v=='*'||(rod[0].at(-1)=='1'?'1':'0')==v)for(let i=0;i<NORTE.length;i+=2)g[i?'lineTo':'moveTo'](NORTE[i],NORTE[i+1]);g.stroke()};
   faz('*',FU,gr*1.7);faz('*',LA,gr);faz('1',VE,gr*1.12)}
 function seta(g,x,y,a,t){g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(t,0);g.lineTo(-t*.75,t*.72);g.lineTo(-t*.38,0);g.lineTo(-t*.75,-t*.72);g.closePath();g.lineJoin='round';g.lineWidth=t*.42;g.strokeStyle='#1b0d07';g.stroke();g.fillStyle='#fff';g.fill();g.restore()}
 // ---- mapinha no canto do passeio ----
@@ -36,7 +38,7 @@ export function desenha(){if(!aberta)return;prepara();const c=tela(),D=Math.min(
   if(z>.26)for(const[r,S,q,n]of AV){const p=ponto([r,S]),[x,y]=T(p.x,p.y),a=pe?56:74;texto(g,x-Math.sin(p.a)*q*(Math.abs(Math.sin(p.a))>.6?a+18:19),y+Math.cos(p.a)*q*19,n,`800 ${pe?14:16}px ${FT}`,'#ffc91f',cx_)}
   if(z>.62)for(const[n,X,Y]of nomes()){const[x,y]=T(X,Y);if(x>-80&&y>-20&&x<w+80&&y<h+20)texto(g,x,y,n,`700 14px ${FT}`,'#ffd9a8',cx_)}
   if(eu){const p=ponto(eu.S);seta(g,...T(p.x,p.y),p.a+eu.yaw,13)}}
-export function mostraMapa(rod,onde){prepara();aberta=true;rodA=certo(rod);eu=onde;let km=0;for(const r of[0,1])for(let i=0;i<NN[r]-1;i++)if(rodA[r][i]=='1'&&rodA[r][i+1]=='1')km+=seg(r,i);const f=v=>(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});$('mTxt').textContent=`Você já rodou ${f(km)} km dos ${f(aberto)} km abertos no jogo. A cidade toda tem ${Math.round(tot/1000)} km de ruas.`;
+export function mostraMapa(rod,onde){prepara();aberta=true;rodA=certo(rod);eu=onde;let km=0;for(const r of[0,1,2])for(let i=0;i<NN[r]-1;i++)if(rodA[r][i]=='1'&&rodA[r][i+1]=='1')km+=seg(r,i);const f=v=>(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});$('mTxt').textContent=`Você já rodou ${f(km)} km dos ${f(aberto)} km abertos no jogo. A cidade toda tem ${Math.round(tot/1000)} km de ruas.`;
   const c=tela();z=0;if(eu){const p=ponto(eu.S);cx=p.x;cy=p.y;z=Math.min(c.clientWidth,c.clientHeight)/1500}else{cx=TAM[0]*.475;cy=TAM[1]*.44;z=Math.max(c.clientWidth/TAM[0],Math.min(c.clientHeight/TAM[1],c.clientWidth/TAM[0]*2.2))}desenha()}
 export const fechaMapa=()=>{aberta=false};
 export function ligaMapa(){const c=tela(),D=new Map;let d0=0;const zoom=(k,x,y)=>{const r=c.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2,n=lim(z*k,zMin,2.4);cx+=dx/z-dx/n;cy+=dy/z-dy/n;z=n;desenha()};

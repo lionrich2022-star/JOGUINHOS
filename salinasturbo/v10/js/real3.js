@@ -218,4 +218,4 @@ export function montaFlorips(w0,B,I,at,a,b,r){if(a>=FIM_FLO||b<-175)return;chao(
   for(const u of[60,240,420])if(u>=a&&u<b)redonda(B,w0.quadro(u),12.9,0,2.6);for(const u of[120,440])if(u>=a&&u<b)redonda(B,w0.quadro(u),-12.9,0,2.6,0,-1);
   // carros, motos e gente
   for(let u=Math.ceil(a/6.2)*6.2;u<b;u+=6.2){if(u>704||SEM(u))continue;for(const q of[-1,1]){if(q<0&&u>680)continue;const mv=u>375||u>220&&u<300;if(r()<(mv?.62:.36)&&!(q<0&&u>495&&u<519)){const f=w0.quadro(u+2),t=r(),cv=q<0&&(u>471&&u<478||u>643&&u<685);if(t<.3&&mv)for(let i=0;i<4;i++)(cv?[]:I.moto).push(f.m(q*11.3,.05,i*.95-1.4,1.571*q+(r()-.5)*.4,1));else(cv?[]:I[t<.74?'hatch':t<.92?'picape':'van']).push(f.m(q*11.1,.05,0,(q>0?Math.PI:0)+(r()-.5)*.04,1.05))}if(r()<(mv?.4:.18))I['gente'+(1+(r()*4|0))].push(w0.quadro(u+r()*5).m(q*(13.3+r()),.24,0,r()<.5?0:Math.PI,1))}}
-  if(w0.p.relevo)fundo(w0,B,I,a,b,r,46,6,s=>Math.abs(s-ROT)<92||s>470);if(w0.f.mer!=null)montaMerc0(w0,B,I,at,a,b,r)}
+  if(w0.p.relevo)fundo(w0,B,I,a,b,r,46,6,s=>Math.abs(s-ROT)<92||s>470);if(w0.f.mer!=null||w0.f.dir!=null)montaMerc0(w0,B,I,at,a,b,r)}

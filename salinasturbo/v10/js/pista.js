@@ -8,11 +8,16 @@ export const giro=v=>{let t=0;for(let d=-12;d<=12;d+=4)t+=reta(v+d);return t/7*M
 // ---- Avenida Florips Crispim: duas pistas com canteiro no meio e a rotatoria ----
 export const ROT=330,FIM_FLO=722;
 const onda=(u,m)=>{const d=Math.abs(u-ROT);return d<m?Math.cos(Math.PI*d/(2*m))**2:0};
+// a rota direta segue do fim da avenida para a Sebastiao Moreira: onde comeca e onde fica o zero de la
+export const DIRE=722,OFF3=736;
+// meia largura da rua entre a DP Store e o Mercado
+export const larguraDir=v=>v<40||v>104?7.15:v<54?mix(7.15,4.7,suave(40,54,v)):v<76?4.7:mix(4.7,7.15,suave(76,104,v));
 export const larguraFlo=u=>u>692?mix(12.2,7.35,suave(692,FIM_FLO,u)):12.2+15.6*onda(u,48);
 // por onde passa a faixa de quem corre (na corrida) ou anda pela direita (no passeio)
 export const faixaFlo=u=>u>684?mix(6.5,0,suave(684,748,u)):6.5+15.1*onda(u,52);
 // caminho medido no mapa; altura medida no terreno (satelite SRTM, 30 m), com a rotatoria valendo zero. Distancias a partir do comeco de cada trecho
-export const caminho=({flo,mer,off,off2,av,sg})=>{const c=[],al=[];
+export const caminho=({flo,mer,off,off2,av,sg,dir})=>{const c=[],al=[];
+  if(dir!=null){const F=[[-400,14],[-80,17.4],[-4,20.4],[40,20.2],[72,18.6],[110,15.4],[148,12.2],[186,9.2],[224,6],[262,2.6],[292,.4],[330,0],[368,-.3],[414,-2],[452,-4],[490,-6],[528,-7.9],[566,-8.8],[640,-8.5]];c.push([flo-400,95],[dir+44,95],[dir+78,16.75],[dir+180,16.75],[dir+200,25.5]);for(const[v,g]of GIRO)if(v>-104)c.push([off+v,g]);for(const[s,y]of F)al.push([flo+s,y]);al.push([dir,-7.6],[dir+50,-7.4],[dir+120,-7.75],[off2+150,-8],[off+1300,-8]);return{c,al}}
   // caminho certo em volta do Mercado, medido no mapa e conferido com Wesley: direita, esquerda, e esquerda na ponte (alturas do terreno, 30 em 30 m)
   if(mer!=null){c.push([flo-400,95],[mer,95],[mer+47,198],[mer+112,198],[mer+165,83]);al.push([flo-400,14],[flo-80,17.4],[flo-4,20.4],[flo+40,20.2],[flo+72,18.6],[flo+110,15.4],[flo+148,12.2],[flo+186,9.2],[flo+224,6],[flo+262,2.6],[flo+292,.4],[flo+330,0],[flo+368,-.3],[flo+414,-2],[flo+452,-4],[flo+490,-6],[flo+528,-7.9],[flo+566,-8.8],[flo+640,-8.5],[mer,-7.6],[mer+112,-6.4],[mer+354,-6.6]);
     if(sg!=null){c.push([mer+354,83],[sg+14,16],[sg+130,18]);al.push([sg+14,-6.9],[sg+30,-7.4],[sg+126,-10.4],[sg+174,-10.6],[sg+260,-9.9],[sg+288,-9],[sg+316,-6.8],[sg+344,-4.2],[sg+371,-2.7],[sg+399,-1.4],[sg+427,-.3],[sg+455,0],[sg+566,-.2],[sg+594,-1.4],[sg+650,-2.2],[sg+706,-4.3],[sg+790,-4.9],[sg+870,-4],[sg+956,-3.4])}
@@ -24,7 +29,7 @@ export const caminho=({flo,mer,off,off2,av,sg})=>{const c=[],al=[];
 const linha=(L,v)=>{if(v<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(v<L[i][0]){const[a,b]=L[i-1],[c,d]=L[i];return mix(b,d,(v-a)/(c-a))}return L.at(-1)[1]};
 export class Pista{
   constructor(f){
-    this.real=f.real;this.off=f.off===null?-1e6:f.off||0;this.flo=f.flo;this.av=f.av;this.mer=f.mer;this.sg=f.sg;const cam=f.flo!=null||f.av!=null?caminho(f):null;this.comp=f.zonas.reduce((a,z)=>a+z[1],0);this.fim=this.comp+320;
+    this.real=f.real;this.off=f.off===null?-1e6:f.off||0;this.flo=f.flo;this.av=f.av;this.mer=f.mer;this.dir=f.dir;this.sg=f.sg;const cam=f.flo!=null||f.av!=null?caminho(f):null;this.comp=f.zonas.reduce((a,z)=>a+z[1],0);this.fim=this.comp+320;
     const n=this.n=Math.ceil((this.fim-INI)/PASSO)+1,r=sorteador(f.semente);
     for(const k of['x','y','z','h','k','i','amp','plano','cid','rio'])this[k]=new Float32Array(n);
     this.zonas=[];let a=0;for(const[t,c]of f.zonas){this.zonas.push({t,a,b:a+c});a+=c}
@@ -44,6 +49,7 @@ export class Pista{
       this.x[j]=x;this.y[j]=y;this.z[j]=z;this.h[j]=h;this.k[j]=k;this.i[j]=inc;
       this.amp[j]=zn=='serra'?26:zn=='cana'?5:4;this.plano[j]=/praca|feira|mercado|pracinha/.test(zn)?70:zn=='florips'?84:zn=='avenida'?62:zn=='onibus'?48:urb(zn)||zn=='ponte'?36:zn=='cana'?40:11;this.cid[j]=urb(zn)||zn=='ponte'?1:0;this.rio[j]=zn=='ponte'?1:0}
     if(f.mer!=null)for(let j=0;j<n;j++){const s=INI+j*PASSO-f.mer;if(s>-80&&s<430)this.plano[j]=130;else if(s>=430&&!this.rio[j])this.plano[j]=Math.max(this.plano[j],70)}
+    if(f.dir!=null)for(let j=0;j<n;j++){const s=INI+j*PASSO-f.dir;if(s>-80&&s<330)this.plano[j]=130}
     for(const k of['amp','plano','rio']){const o=this[k].slice();let ac=0;const J=k=='rio'?9:24;for(let j=0;j<n;j++){ac=0;for(let q=-J;q<=J;q++)ac+=o[lim(j+q,0,n-1)];this[k][j]=ac/(2*J+1)}}
   }
   zona(s){for(const z of this.zonas)if(s<z.b)return z.t;return this.zonas.at(-1).t}

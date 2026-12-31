@@ -1,6 +1,7 @@
 // Da praca do Mercado Municipal ate a Rua Sebastiao Moreira Oliveira, com as fotos tiradas por Wesley
 import * as T from '../lib/three.js';
 import {esquinaVisao} from './mendo.js';
+import {cicloDias,ruaDoMercado} from './juncao.js';
 import {UVG2,UVP2} from '../dados/fachadas2.js';
 import {tela,tex} from './texturas.js';
 import {mix} from './util.js';
@@ -18,7 +19,7 @@ const LOJAS=[
  {k:'touchic',s:-78,q:1,F:[[0,6.45,8.7,1.1,.4],[8.75,6.05,5.25,1.55,.5],[0,3.1,14,.35,.7]]},{k:'simone',s:-64,q:1,F:[[0,2.1,9.3,1.52,.5]]},{k:'brito',s:-54,q:1,F:[[0,10.75,8,1.7,.7],[8,10.75,3,1.4,.5]]},
  {k:'pink',s:-8,q:1,F:[[0,0,7,1.3,.4],[0,1.3,7,.9,1.2]]},{k:'posto',s:6,q:1,L:19,D:8,F:[[0,0,16,1.65,.5]]},
  {k:'loja30',s:35,q:1,D:18,F:[[0,1.2,12,1.8,1.1]]},{k:'inova',s:47,q:1,D:18,F:[[0,2.6,19,2.3,1.1]]},{k:'quadra',s:66,q:1,D:15,cor:'#d9c3a4',F:[[1.8,5.1,3.1,2.4,.7],[4.8,4.9,8,1.7,.6],[13,3.7,5.5,1.9,1],[18.5,2.9,4.6,3.2,.9]]},{k:'wrcell',s:93,q:1,D:14},
- {k:'divina',s:175,q:1,F:[[0,0,11,2.1,.5],[0,2.1,11,1.35,1.4]]},{k:'frangos',s:186,q:1,F:[[0,0,6.4,1.25,.4],[0,1.25,11,.85,1.4]]},{k:'armar',s:197,q:1,D:15,cor:'#c9c2b8',F:[[0,10.7,11,1.75,1],[0,.3,11,1.5,1.2],[0,2.7,11,2.4,1.2],[0,6,11,2.4,1.2]]},{k:'verdao',s:208,q:1,D:16,cor:'#c5cf8c',F:[[7,2,8.6,2.2,1.1],[7,5.4,9,2.2,1.1],[7,8.7,9,1.9,1.1],[0,13,24,.7,1.3]]},
+ {k:'divina',s:175,q:1,F:[[0,0,11,2.1,.5],[0,2.1,11,1.35,1.4]]},{k:'frangos',s:186,q:1,F:[[0,0,6.4,1.25,.4],[0,1.25,11,.85,1.4]]},{k:'armar',s:197,q:1,D:15,cor:'#c9c2b8',F:[[0,10.7,11,1.75,1],[0,.3,11,1.5,1.2],[0,2.7,11,2.4,1.2],[0,6,11,2.4,1.2]]},
  {k:'zema',s:134,F:[[0,1.5,10,1.55,.5]]},{k:'cia',s:144.1,F:[[0,0,11,1.75,.7]]},{k:'dada',s:155.2,D:24,cor:'#a5b5c6',F:[[0,7.2,5,1.35,.6]]},{k:'coffee',s:160.3,F:[[0,0,8.5,3.1,.5]]},{k:'loja7',s:168.9,F:[[0,0,15.5,2.3,.7]]},{k:'ciclo',s:184.5,F:[[.4,.85,7.1,1.15,.3]]},{k:'escuro',s:192.1},
  {k:'novag',s:211.5,F:[[0,0,17,3.1,1.1],[1.4,3.1,9.6,1.75,.7]]},];
 const barraca=(B,I,f,l,c,r)=>{I.obs.push([f.pt(l,0,-.7),.75],[f.pt(l,0,.7),.75]);B.liso.geo(new T.CylinderGeometry(.03,.03,2.5,6),f.m(l,1.45),0xcccccc);for(let i=0;i<8;i++){const a=i*.785,b=a+.785,R=1.55,P=t=>f.pt(l+Math.cos(t)*R,2.45,Math.sin(t)*R);B.liso.quad(P(a),P(b),f.pt(l,2.95),f.pt(l,2.95),V(Math.cos(a+.39)*.3,1,Math.sin(a+.39)*.3).normalize(),undefined,c[i%2])}B.liso.geo(new T.BoxGeometry(1,.08,2.2),f.m(l,.98),0x9a7146);B.liso.geo(new T.BoxGeometry(.9,.7,2),f.m(l,.6),0x5d6a72);for(let i=0;i<14;i++)B.liso.geo(new T.IcosahedronGeometry(.11),f.m(l-.3+(i%2)*.55,1.12,-.9+(i>>1)*.3),[0xe8452c,0xffb52a,0x5fa83a,0xd9d24a][(i>>2)%4]);I['gente'+(1+(r()*4|0))].push(f.m(l-1,.24,.6,r()*6,1))};
@@ -42,11 +43,11 @@ function santaRita(w0,B){const f=w0.quadro(-69),L=10.75,n=f.R.clone(),P=(a,y,d=0
   B.reb.geo(new T.BoxGeometry(1.1,2.3,20),f.m(-L+.5,4.5,0),0xe4e2e4);for(const a of[-9,1])face(B,'srita',f.pt(-L+1.07,3.3,a),f.F.clone(),n,[]);face(B,'srita',f.pt(-L-6.4,3.3,-10.03),f.R.clone(),f.F.clone().negate(),[])}
 // paredao de placas verticais com frestas escuras e teto em arco
 function telhadoArco(B,f,g,l0,l1,H,h,d0,d1){const n=8,P=t=>[mix(l0,l1,(1-Math.cos(t*Math.PI))/2),H+Math.sin(t*Math.PI)*h];for(let i=0;i<n;i++){const[a,b]=P(i/n),[c,e]=P((i+1)/n),nx=f.R.clone().multiplyScalar(e-b).add(V(0,Math.abs(c-a),0)).normalize();B.metal.quad(g(a,b,d0),g(a,b,d1),g(c,e,d1),g(c,e,d0),nx,undefined,i<2?0x5c646b:0xd9dcdc)}}
-function mercadoTodo(w0,B,a,b){const A=32,Z=120,H=6.6,co=0xdcbcab;for(let s=A;s<Z;s+=4){if(s<a||s>=b)continue;const f=w0.quadro(s+2),g=(l,y,d)=>f.pt(-l,y,d),f0=w0.quadro(s),f2=w0.quadro(s+4);B.calc.quad(f0.pt(-10.8,.24),f2.pt(-10.8,.24),f2.pt(-14.8,.24),f0.pt(-14.8,.24),UP,[0,s/3,1.3,(s+4)/3]);
+function mercadoTodo(w0,B,a,b){const A=32,Z=w0.f.mer!=null?136:120,H=6.6,fun=s=>w0.f.mer==null||s<84?48:Math.max(15.6,57-(s-80)*.72),co=0xdcbcab;for(let s=A;s<Z;s+=4){if(s<a||s>=b)continue;const f=w0.quadro(s+2),g=(l,y,d)=>f.pt(-l,y,d),f0=w0.quadro(s),f2=w0.quadro(s+4);B.calc.quad(f0.pt(-10.8,.24),f2.pt(-10.8,.24),f2.pt(-14.8,.24),f0.pt(-14.8,.24),UP,[0,s/3,1.3,(s+4)/3]);
     B.liso.quad(g(14.7,.2,-2.05),g(14.7,.2,2.05),g(14.7,H,2.05),g(14.7,H,-2.05),f.R.clone(),undefined,0x33211c);
     for(const d of[-1,1]){const y=s-A<4&&d<0;B.par.geo(new T.BoxGeometry(.55,H-.9,1.62),f.m(-14.35,H/2+.45,d),y?0xa5613a:co);B.par.geo(new T.BoxGeometry(.3,.5,.36),f.m(-14.45,H-.7,d-.99),co)}
-    B.par.geo(new T.BoxGeometry(.7,.55,4.06),f.m(-14.4,H-.1),co);B.par.geo(new T.BoxGeometry(.6,.75,4.06),f.m(-14.4,.5),0xc2a392);telhadoArco(B,f,g,15.5,48,H-.2,4.2,-2.03,2.03);
-    for(const[c,d]of[[s==A,-2],[s==Z-4,2]])if(c)for(let l=14.2;l<48;l+=2.1)B.par.geo(new T.BoxGeometry(1.75,H,.5),f.m(-l-.9,H/2+.2,d),co)}
+    B.par.geo(new T.BoxGeometry(.7,.55,4.06),f.m(-14.4,H-.1),co);B.par.geo(new T.BoxGeometry(.6,.75,4.06),f.m(-14.4,.5),0xc2a392);if(fun(s)>24)telhadoArco(B,f,g,15.5,fun(s),H-.2,4.2,-2.03,2.03);
+    for(const[c,d]of[[s==A,-2],[s==Z-4,2]])if(c)for(let l=14.2;l<fun(s);l+=2.1)B.par.geo(new T.BoxGeometry(1.75,H,.5),f.m(-l-.9,H/2+.2,d),co)}
   if(A>=a&&A<b)torreMercado(w0,B,{a:A})}
 function posto(w0,B,I){const f=w0.quadro(18);for(let l=10.8;l<19;l+=4.2)B.calc.quad(f.pt(l,.25,-16),f.pt(l,.25,16),f.pt(l+4.2,.25,16),f.pt(l+4.2,.25,-16),UP,[0,l/4,8,l/4+1]);B.reb.geo(new T.BoxGeometry(8.6,.35,25),f.m(15.6,5.7),0xeeece6);B.liso.geo(new T.BoxGeometry(8.8,.9,25.2),f.m(15.6,6.2),0xf4f3ef);B.liso.geo(new T.BoxGeometry(8.86,.22,25.26),f.m(15.6,6),0x9a1f5c);for(const a of[-8.5,0,8.5])B.reb.geo(new T.BoxGeometry(.5,5.6,.5),f.m(15,2.9,a),0xe9e6df);
   for(const a of[-6,2.5]){B.liso.geo(new T.BoxGeometry(1.2,.2,3.4),f.m(15,.36,a+1.6),0xd9d5ca);for(const d of[.6,2.4]){B.liso.geo(new T.BoxGeometry(.6,1.7,.9),f.m(15,1.3,a+d),0xe9e9e6);B.liso.geo(new T.BoxGeometry(.64,.5,.7),f.m(15,1.7,a+d),0x23262a)}}I.hatch.push(f.m(13,.26,-4,0,1.05));I.picape.push(f.m(17.2,.26,5,3.14,1.05));for(const a of[-13,13.6])for(let i=0;i<2;i++)B.liso.geo(new T.ConeGeometry(.22,.7,10),f.m(11.4,.6,a+i*.8),0xffb52a)}
@@ -66,16 +67,23 @@ function bege(w0,B){const{f}=caixa(w0,B,238,14,-1,13,12,6.6,13,'#d9c8a2');face(B
 function placaDirecao(w0,B){const f=w0.quadro(102),n=f.F.clone().negate();B.reb.geo(new T.CylinderGeometry(.14,.2,9.5,10),f.m(-9.6,4.8),0xb3aea4);B.metal.geo(new T.CylinderGeometry(.06,.08,4.4,8),f.m(-7.6,7.6).multiply(M4().makeRotationZ(1.571)));B.metal.geo(new T.BoxGeometry(4.5,2.3,.08),f.m(-5.9,6.5,.06),0xffffff);B.placas.quad(f.pt(-8.1,5.4,0),f.pt(-3.7,5.4,0),f.pt(-3.7,7.6,0),f.pt(-8.1,7.6,0),n,[0,.5,1,1])}
 function caminhao(w0,B,I,s){const f=w0.quadro(s);for(const a of[-3,-1,1,3])I.obs.push([f.pt(-8.5,0,a),1.3]);B.metal.geo(new T.BoxGeometry(2.4,2.7,6.2),f.m(-8.5,2.5,-.8),0xffffff);B.liso.geo(new T.BoxGeometry(2.3,2.1,1.9),f.m(-8.5,1.75,3.4),0xeef0f1);B.liso.geo(new T.BoxGeometry(2.32,.8,1.3),f.m(-8.5,2.2,3.75),0x141a20);B.liso.geo(new T.BoxGeometry(1.6,.5,8),f.m(-8.5,.95,0),0x24282e);for(const a of[-2.6,3.2])for(const x of[-1,1])B.liso.geo(new T.CylinderGeometry(.46,.46,.32,14).rotateZ(1.571),f.m(-8.5+x,.7,a),0x141517)}
 const placaLado=(w0,B,k,s,l,y)=>{const[,,,,W,H]=UVde(k),f=w0.quadro(s);B.liso.geo(new T.BoxGeometry(W+.15,H+.15,.2),f.m(l+W/2,y+H/2,.12),0x2a3038);face(B,k,f.pt(l,y,0),f.R.clone(),f.F.clone().negate(),[])};
-const G=[[-79,santaRita,-58],[-44,praca,32],[2,posto,34],[93,sobreWr],[105,predioObra,124],[133.5,amarelo],[204.2,terreno],[211.5,altoNova],[102,placaDirecao],[197,(w,B)=>{placaLado(w,B,'mural',196.9,11.6,9.6)}],[212,(w,B)=>placaLado(w,B,'ciclod',207.8,8.7,5.6)],[88,(w,B,I)=>caminhao(w,B,I,88)]];
-export function montaMercado(w0,B,I,at,a,b,r){const novo=w0.f.mer!=null;if(novo){a=Math.max(a,-29);if(b<a)return}if(215>=a&&215<b){esquinaVisao(w0,B,I,r);at.b=Math.max(at.b,257)}for(const o of LOJAS)if(o.s>=a&&o.s<b){loja(w0,B,o);at.b=Math.max(at.b,o.s+UVde(o.k)[4])}
-  for(const[s,fn,f]of G)if(s>=a&&s<b&&!(novo&&fn==praca)){fn(w0,B,I,r);at.b=Math.max(at.b,f||s+18)}mercadoTodo(w0,B,a,b);
+const G=[[-79,santaRita,-58],[-44,praca,32],[2,posto,34],[93,sobreWr],[105,predioObra,124],[133.5,amarelo],[204.2,terreno],[211.5,altoNova],[102,placaDirecao],[197,(w,B)=>{placaLado(w,B,'mural',196.9,11.6,9.6)}],[88,(w,B,I)=>caminhao(w,B,I,88)]];
+// lojas da rua que desce para o Mercado
+const curta=o=>o.q!=1&&o.s>130&&o.s<203;
+export function lojasCurta(w,B){for(const o of LOJAS)if(curta(o))loja(w,B,o);amarelo(w,B)}
+export function lojasDescida(w,B,r){for(const o of LOJAS)if(o.q==1&&o.s>90&&o.s<203)loja(w,B,o);sobreWr(w,B);predioObra(w,B);for(let s=123.9;s<171;){let q=Math.min(8+r()*2.5,175-s);if(175-s-q<5)q=175-s;predio(w,B,s+q/2,1,q,'cidade',r);s+=q+.05}}
+export function montaMercado(w0,B,I,at,a,b,r){const dir=w0.f.dir!=null,novo=w0.f.mer!=null||dir;if(novo){a=Math.max(a,dir?200:-29);if(b<a)return}
+  if(208>=a&&208<b){cicloDias(w0,B,I,r);at.b=Math.max(at.b,271)}
+  if(novo&&!dir&&138>=a&&138<b){ruaDoMercado(w0,B,I,r,1);at.b=Math.max(at.b,206)}
+  if(215>=a&&215<b){esquinaVisao(w0,B,I,r);at.b=Math.max(at.b,257)}for(const o of LOJAS)if(o.s>=a&&o.s<b&&!(novo&&curta(o))){loja(w0,B,o);at.b=Math.max(at.b,o.s+UVde(o.k)[4])}
+  for(const[s,fn,f]of G)if(s>=a&&s<b&&!(novo&&(fn==praca||fn==amarelo))){fn(w0,B,I,r);at.b=Math.max(at.b,f||s+18)}mercadoTodo(w0,B,a,b);
   // muro branco comprido antes da loja rosa
   for(let s=-31;s<-8;s+=4.6)if(s>=a&&s<b){const f=w0.quadro(s+2.3),P=(d,y)=>f.pt(10.9,.2+y,d);B.par.quad(P(2.3,0),P(-2.3,0),P(-2.3,4),P(2.3,4),f.R.clone().negate(),[s/9,0,s/9+.5,1],0xf0ede6);B.liso.geo(new T.BoxGeometry(.3,.14,4.6),f.m(10.95,4.25),0xd8d2c6);B.liso.geo(new T.BoxGeometry(.2,1,4.6),f.m(10.85,.7),0xb9a48c)}
-  for(const[q,s0,s1]of[[1,123.9,175],[1,232.2,271]])for(let s=s0;s<s1-4;){let w=Math.min(8+r()*2.5,s1-s);if(s1-s-w<5)w=s1-s;if(s>=a&&s<b)predio(w0,B,s+w/2,q,w,'cidade',r);s+=w+.05}
+  for(const[q,s0,s1]of[[1,123.9,175]])for(let s=s0;s<s1-4;){let w=Math.min(8+r()*2.5,s1-s);if(s1-s-w<5)w=s1-s;if(s>=a&&s<b)predio(w0,B,s+w/2,q,w,'cidade',r);s+=w+.05}
   // parede de fundo no lado de fora da curva, para nao abrir fresta entre as lojas
-  for(let s=Math.max(a,132);s<Math.min(b,210);s+=3){const e=Math.min(s+3,210),A=w0.quadro(s),D=w0.quadro(e);B.par.quad(A.pt(-11.5,0),D.pt(-11.5,0),D.pt(-11.5,5.4),A.pt(-11.5,5.4),A.R.clone(),[s/9,0,e/9,1],0xc9bfb2)}
+  for(let s=Math.max(a,novo?204:132);s<Math.min(b,210);s+=3){const e=Math.min(s+3,210),A=w0.quadro(s),D=w0.quadro(e);B.par.quad(A.pt(-11.5,0),D.pt(-11.5,0),D.pt(-11.5,5.4),A.pt(-11.5,5.4),A.R.clone(),[s/9,0,e/9,1],0xc9bfb2)}
   // ruas que cruzam
-  for(const[s0,s1,q]of[...novo?[]:[[-58,-44.4,-1],[-43,-31,1]],[120.4,133.4,-1],[256,270,-1]])if(s0>=a&&s0<b){for(let s=s0;s<s1-.1;s+=7){const e=Math.min(s+7,s1),A=w0.quadro(s),D=w0.quadro(e);for(let l=7.1;l<60;l+=9)B.liso.quad(A.pt(q*l,.25),D.pt(q*l,.25),D.pt(q*(l+9),.25),A.pt(q*(l+9),.25),UP,undefined,0x7a7672)}at.b=Math.max(at.b,s1)}
+  for(const[s0,s1,q]of[...novo?[]:[[-58,-44.4,-1],[-43,-31,1],[120.4,133.4,-1]],[256,270,-1]])if(s0>=a&&s0<b){for(let s=s0;s<s1-.1;s+=7){const e=Math.min(s+7,s1),A=w0.quadro(s),D=w0.quadro(e);for(let l=7.1;l<60;l+=9)B.liso.quad(A.pt(q*l,.25),D.pt(q*l,.25),D.pt(q*(l+9),.25),A.pt(q*(l+9),.25),UP,undefined,0x7a7672)}at.b=Math.max(at.b,s1)}
   for(const[s,l]of[[-51,1],[-24,0],[126,1],[210,0]])if(s>=a&&s<b)faixaPed(w0,B,s,l);
   for(const[s,c]of[[38,0],[50,1],[62,3],[80,0],[93,2],[112,1]])if(s>=a&&s<b)barraca(B,I,w0.quadro(s),-12.4,CS[c],r);for(const[s,c]of[[116,1],[119.5,0]])if(s>=a&&s<b)barraca(B,I,w0.quadro(s),9.6,CS[c],r);
   const C=[[-74,1,'hatch'],[-60,1,'m'],[-20,1,'hatch'],[-14,1,'picape'],[-6,1,'m'],[38,1,'hatch'],[45,1,'m'],[53,1,'hatch'],[64,1,'m'],[70,1,'hatch'],[76,1,'m'],[81,1,'m'],[86,1,'m'],[96,1,'m'],[101,1,'m'],[110,1,'hatch'],[128,1,'m'],[137,1,'hatch'],[146,1,'picape'],[155,1,'m'],[166,1,'hatch'],[178,1,'picape'],[190,1,'m'],[201,1,'m'],[213,1,'hatch'],[220,1,'hatch'],[227,1,'m'],[240,1,'hatch'],[250,1,'m'],[260,1,'hatch'],[-73,-1,'hatch'],[-66,-1,'m'],[44,-1,'m'],[56,-1,'hatch'],[72,-1,'hatch'],[79,-1,'van'],[138,-1,'m'],[150,-1,'hatch'],[163,-1,'m'],[173,-1,'hatch'],[180,-1,'m'],[188,-1,'hatch'],[199,-1,'m'],[214,-1,'m'],[219,-1,'m'],[224,-1,'m'],[230,-1,'m'],[242,-1,'hatch'],[251,-1,'hatch']];
