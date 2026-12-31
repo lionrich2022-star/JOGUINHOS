@@ -19,7 +19,7 @@ T.ShaderChunk.opaque_fragment+='\ngl_FragColor.rgb=min(max(gl_FragColor.rgb,vec3
 T.ShaderChunk.lights_fragment_end+=`
 #if defined( STANDARD )
 #ifdef LAT_CARRO
-reflectedLight.directSpecular=min(reflectedLight.directSpecular*.3,vec3(.16));reflectedLight.indirectSpecular=min(reflectedLight.indirectSpecular,vec3(.75));
+reflectedLight.directSpecular=min(reflectedLight.directSpecular*.3,vec3(.16));reflectedLight.indirectSpecular=min(reflectedLight.indirectSpecular,vec3(metalnessFactor>.95?2.4:.75));
 #ifdef USE_CLEARCOAT
 clearcoatSpecularDirect=min(clearcoatSpecularDirect*.25,vec3(.9));clearcoatSpecularIndirect=min(clearcoatSpecularIndirect,vec3(1.6));
 #endif
@@ -32,7 +32,7 @@ reflectedLight.directSpecular=min(reflectedLight.directSpecular,vec3(.35));
 const TX={},MED={asf:[.1112,.1095,.0968],tij:[.4142,.1948,.103],reb:[.4163,.373,.3583],hex:[.4151,.3389,.2444],telha:[.3158,.0847,.023],terra:[.2279,.0971,.0383],pav:[.4962,.4773,.3467]};
 const RUG={asf:.77,tij:.99,reb:.92,hex:.87,telha:.92,terra:.67,pav:.84};
 let pronto=null,leve=false;
-export function carregaTx(nivel){return pronto??=(()=>{leve=nivel<1;const s=nivel>1?'g':'p',L=new T.TextureLoader;return Promise.all(Object.keys(MED).flatMap(k=>[[k,`v3/img/tx/${k}-${s}.webp`],[k+'N',`v3/img/tx/${k}N-${s}.jpg`]].map(async([n,u])=>{if(leve&&n!=k)return;let t;try{t=await L.loadAsync(u)}catch{return}t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=nivel>1?12:nivel?6:2;if(n==k)t.colorSpace=T.SRGBColorSpace;TX[n]=t})))})()}
+export function carregaTx(nivel){return pronto??=(()=>{leve=nivel<1;const s=nivel>1?'g':'p',L=new T.TextureLoader;return Promise.all(Object.keys(MED).flatMap(k=>[[k,`v4/img/tx/${k}-${s}.webp`],[k+'N',`v4/img/tx/${k}N-${s}.jpg`]].map(async([n,u])=>{if(leve&&n!=k)return;let t;try{t=await L.loadAsync(u)}catch{return}t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=nivel>1?12:nivel?6:2;if(n==k)t.colorSpace=T.SRGBColorSpace;TX[n]=t})))})()}
 export const fotoTx=k=>TX[k]?.image;
 export const U={ssr:{value:0},molha:{value:0},t:{value:0}};
 const junta=(m,f,chave)=>{const a=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{a?.call(m,s,r);f(s)};m.customProgramCacheKey=()=>chave;m.needsUpdate=true};
@@ -76,7 +76,7 @@ export function detalha(m,{t,m:tam,f=1,n=1,r=.6,modo='parede',troca=0,rua=0,cor=
       #endif
       diffuseColor.rgb*=mix(vec3(1.),dd,dF.x)*dCor;
       #ifdef DET_RUA
-      {float a=dR(vDP.xz*.16),b=dR(vDP.xz*.55+7.);diffuseColor.rgb*=mix(1.,.9,smoothstep(.42,.8,a*.65+b*.35))*mix(1.,.86,uMolha);}
+      {float a=dR(vDP.xz*.16),b=dR(vDP.xz*.55+7.);diffuseColor.rgb*=mix(1.,.9,smoothstep(.42,.8,a*.65+b*.35))*mix(1.,.74,uMolha);}
       #endif
     `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
       roughnessFactor=clamp(roughnessFactor*(1.+(dz.z-dF.w)*dF.z*2.),.04,1.);
@@ -114,14 +114,29 @@ function riscos(){if(RISCO)return RISCO;const r=sorteador(41),S=1024,[c,g]=tela(
   // riscos fundos: cada um com sua "ordem", os de valor alto aparecem primeiro e os outros surgem com as batidas
   for(let i=0;i<90;i++){const x=r()*S,y=r()*S,a=(r()-.5)*.55,n=1+(r()*4|0),v=70+185*(i/90);for(let j=0;j<n;j++){const l=60+r()*230,dy=(j-n/2)*(5+r()*3),dx=r()*40,cu=(r()-.5)*16,w=1.4+r()*3.2;volta(()=>{g.strokeStyle=`rgba(0,${v|0},0,1)`;g.lineWidth=w;g.setLineDash(j%2?[l*.4,6,l*.2,4]:[]);g.beginPath();g.moveTo(x+dx,y+dy);g.quadraticCurveTo(x+dx+l/2,y+dy+Math.sin(a)*l/2+cu,x+dx+Math.cos(a)*l,y+dy+Math.sin(a)*l);g.stroke()})}}
   RISCO=tex(c,{cor:false,an:8});return RISCO}
-export function lataria(m,{inst=false,poeira=.55}={}){const u=m.userData.u={dano:{value:.22}};m.defines={...m.defines,LAT_CARRO:1,...(leve?{}:{LAT_FINO:1}),...(inst?{LAT_INST:1}:{})};
-  junta(m,s=>{Object.assign(s.uniforms,{uRis:{value:riscos()},uDano:u.dano,uPo:{value:poeira}});
+export function lataria(m,{inst=false,poeira=.55}={}){const u=m.userData.u={dano:{value:.22},pe:{value:new T.Vector4(0,0,0,0)},gl:{value:0},fa:{value:new T.Vector4(0,0,0,0)},fc:{value:new T.Color(1,1,1)}};m.defines={...m.defines,LAT_CARRO:1,...(leve?{}:{LAT_FINO:1}),...(inst?{LAT_INST:1}:{})};
+  junta(m,s=>{Object.assign(s.uniforms,{uRis:{value:riscos()},uDano:u.dano,uPo:{value:poeira},uPe:u.pe,uGl:u.gl,uFa:u.fa,uFc:u.fc});
     s.vertexShader='varying vec3 vLP;varying vec3 vLN;varying float vLS;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
       vLP=position;vLN=normal;vLS=0.;
       #ifdef USE_INSTANCING
       vLS=fract(instanceMatrix[3].x*.37+instanceMatrix[3].z*.71);
       #endif`);
-    s.fragmentShader='varying vec3 vLP;varying vec3 vLN;varying float vLS;uniform sampler2D uRis;uniform float uDano,uPo;vec3 lR;float lF=0.,lG=0.,lP=0.,lV=0.;\n'+RUIDO+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    s.fragmentShader='varying vec3 vLP;varying vec3 vLN;varying float vLS;uniform sampler2D uRis;uniform float uDano,uPo,uGl;uniform vec4 uPe,uFa;uniform vec3 uFc;vec3 lR;float lK=0.,lF=0.,lG=0.,lP=0.,lV=0.;\n'+RUIDO+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      #ifndef LAT_INST
+      if(uPe.a+uGl+uFa.x>.01){vec3 nn=vNormal/max(length(vNormal),1e-4),vv=vViewPosition/max(length(vViewPosition),1e-4),aa=abs(vLN);float fr=1.-clamp(abs(dot(nn,vv)),0.,1.),px=max(length(fwidth(vLP)),1e-5);
+        // perolada e camaleao: a cor muda conforme o angulo
+        diffuseColor.rgb=mix(diffuseColor.rgb,uPe.rgb,clamp(smoothstep(.22,.86,fr)*uPe.a,0.,1.));
+        // flocos de brilho
+        if(uGl>.01){float e=.0034*exp2(floor(log2(max(px*.8/.0034,1.))));vec3 c=floor(vLP/e);float h=dH(c.xy+c.z*7.3),g=dH(c.yz*1.7+c.x*3.1);lK=step(.74,h)*g*.8*pow(abs(sin(g*50.+dot(vv,vec3(9.,7.,11.))*5.)),4.)*uGl*mix(1.,.45,clamp(log2(e/.0034)*.4,0.,1.));}
+        // faixas
+        if(uFa.x>.5){float f=0.,x=abs(vLP.x),y=vLP.y-uFa.y,z=vLP.z,w=px*.8+.001,cima=1.-smoothstep(.55,.7,aa.x),lado=smoothstep(.55,.7,aa.x);
+          if(uFa.x<1.5)f=smoothstep(.07-w,.07+w,x)*(1.-smoothstep(.25-w,.25+w,x))*cima;
+          else if(uFa.x<2.5)f=max(1.-smoothstep(.2-w,.2+w,x),smoothstep(.235-w,.235+w,x)*(1.-smoothstep(.26-w,.26+w,x)))*cima;
+          else if(uFa.x<3.5){float k=.045+.02*clamp((uFa.w-z)*.4,0.,1.);f=max(1.-smoothstep(k-w,k+w,abs(y)),smoothstep(k+.02-w,k+.02+w,-y)*(1.-smoothstep(k+.035-w,k+.035+w,-y)))*lado;}
+          else if(uFa.x<4.5){vec2 c=floor(vec2(z,vLP.y)/.105);float q=mod(c.x+c.y,2.);f=q*lado*smoothstep(-.1,-.7,z-dH(c)*.35);}
+          else{float t=abs(fract(z*.95)-.5)*2.,b=(t-.5)*.2,k=.03+.05*clamp((uFa.w-z)*.3,0.,1.);f=(1.-smoothstep(k-w,k+w,abs(y-b)))*lado;}
+          diffuseColor.rgb=mix(diffuseColor.rgb,uFc,f*.97);}}
+      #endif
       {vec3 a=abs(vLN);vec2 q=a.x>.62?vec2(vLP.z,vLP.y):a.y>.62?vec2(vLP.z,vLP.x):vec2(vLP.x,vLP.y*.8);q+=vLS*vec2(3.7,1.9);
       lR=texture2D(uRis,q*.62).rgb;float lado=a.y>.62?.35:1.;
       #ifdef LAT_INST
@@ -132,6 +147,8 @@ export function lataria(m,{inst=false,poeira=.55}={}){const u=m.userData.u={dano
       diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.6,.1))),diffuseColor.rgb,1.16)*.88;diffuseColor.rgb=max(diffuseColor.rgb,vec3(0.));diffuseColor.rgb=mix(diffuseColor.rgb,min(diffuseColor.rgb*1.5+.1,vec3(1.)),lF*.4);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.43,.45),lG*.85);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.3,.2,.13),lP*.55);}`)
+      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+      totalEmissiveRadiance+=lK*(diffuseColor.rgb*1.6+.12)*1.7*(1.-lP);`)
       .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
       roughnessFactor=mix(clamp(roughnessFactor+lF*.12+lG*.35+lP*.5,.04,1.),.05,lV);`)
       .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>

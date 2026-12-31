@@ -4,6 +4,10 @@ import {mix,sorteador} from './util.js';
 import {faixaPed,predio} from './cidade.js';
 import {face,caixa,UVde,SO} from './real.js';
 import {cheio,livres,bloqueio,ruaFechada} from './ruas.js';
+import {casaCor,pratoCheio,quadraMercado,ruaAilton} from './casacor.js';
+import {lojasFlo2} from './lojasflo2.js';
+import {lojasFlo} from './lojasflo.js';
+import {esquinaRural} from './esquinas.js';
 import * as F3 from './real3.js';
 import {V,M4,UP,Qd,jan,frente,muro,telhado,casas,fundo,moitas,banco,base,preso,redonda} from './real3.js';
 const L0=10.95,LF=15.1,PI=Math.PI,G=v=>v*PI/180,F={...F3,caixa};
@@ -34,25 +38,20 @@ const oitis=(w0,I,q,s0,s1,p,l,e,r,o=[])=>{for(let s=s0;s<=s1;s+=p){const x=s+(r(
 function sol(B,I,f,l,a,c,R=1.5){B.liso.geo(new T.CylinderGeometry(.03,.03,2.4,6),f.m(l,1.4,a),0xcccccc);B.liso.geo(new T.ConeGeometry(R,.6,8),f.m(l,2.75,a),c);B.liso.geo(new T.BoxGeometry(.9,.8,1.6),f.m(l,.66,a),0xe9e4d8);for(let i=0;i<6;i++)B.liso.geo(new T.IcosahedronGeometry(.12),f.m(l-.2+(i%2)*.4,1.15,a-.5+(i>>1)*.45),[0xe8452c,0xffb52a,0x5fa83a][i%3]);I.obs.push([f.pt(l,0,a),.9])}
 
 // ---------- Joao Pena Sobrinho depois do semaforo (posicoes contadas na avenida) ----------
-const FL=[{k:'maxs',s:542.6,q:-1,D:22},{k:'mais',s:558.4,q:-1,crop:[0,0,7.8,5]},{k:'frur',s:616.2,q:-1,D:14},{k:'ameri',s:646.6,q:-1,D:16},{k:'stylo',s:657.8,q:-1,D:12,crop:[0,0,12,7],up:[1,0xd9d6d0]},{k:'ivan',s:677,q:-1},
+const FL=[
  {k:'sobrv',s:528,q:1,D:12},{k:'robe',s:567.2,q:1},{k:'botic',s:589.8,q:1,D:16},{k:'kele',s:600,q:1,D:14},{k:'obrag',s:620.2,q:1,D:12},{k:'ortho',s:635.4,q:1},{k:'madei',s:640.6,q:1},{k:'casa8',s:648.8,q:1,D:14},{k:'n69',s:665,q:1,D:14},{k:'unip',s:678.2,q:1,D:18},{k:'arcoi',s:688.4,q:1,D:18,up:[3,0xd99a45]},{k:'estre',s:703.6,q:1,D:18,up:[3,0xd99a45]}];
 export function montaFlo2(w0,B,I,at,a,b,r){
   for(const o of FL)if(o.s>=a&&o.s<b){const w=(o.crop||UVde(o.k).slice(2))[2];lj(w0,B,{...o,L:LF});base(w0,B,o.s,w,o.q,LF,o.D||11);at.b=Math.max(at.b,o.s+w)}
   const ha=(s,fn,f)=>{if(s>=a&&s<b){fn();at.b=Math.max(at.b,f||s+20)}};
-  ha(616.21,()=>{const f=w0.quadro(616.2),q=-1;face(B,'frul',f.pt(-LF-12.4,3.2,-.12),f.R.clone(),f.F.clone().negate(),[]);for(const l of[4,9])B.liso.geo(new T.BoxGeometry(3.6,2.5,.1),f.m(-LF-l,1.5,-.05),0x1d262c)});
+  ha(521.6,()=>lojasFlo(w0,B,I),592);ha(592,()=>esquinaRural(w0,B,I),646.5);ha(646.6,()=>lojasFlo2(w0,B,I),686);
   // muro comprido com a trelica de metal
   ha(498.8,()=>{muro(w0,B,498.8,527.8,1,LF,3.3,0xcfcdc6);const f0=w0.quadro(500),h=5.4;for(let s=501;s<527;s+=3.2){const f=w0.quadro(s+1.6);for(const y of[4.4,h+1.2])B.metal.geo(new T.BoxGeometry(.12,.12,3.2),f.m(LF+.4,y),0x39424c);B.metal.geo(new T.BoxGeometry(.1,2.2,.1),f.m(LF+.4,5.5,-1.6),0x39424c);for(const z of[-1,1])B.metal.geo(new T.BoxGeometry(.08,2.7,.08),f.m(LF+.4,5.5,z*.8).multiply(M4().makeRotationX(z*.62)),0x39424c)}const g=w0.quadro(514);B.par.geo(new T.BoxGeometry(.3,2.4,27),g.m(LF+2,4.4),0x8f9296)},528);
   ha(556.8,()=>{const f=placaLoja2(w0,B,'mvmo',556.8,10.2,1,LF,4.8,0x74808c);for(let i=0;i<9;i++)I.moto.push(f.m(11.3,.05,i*1.05-4.4,1.57+(r()-.5)*.4,1))},568);
   ha(575.41,()=>{const f=w0.quadro(589.7);B.par.geo(new T.BoxGeometry(14,8.5,.2),f.m(LF+7.2,4.2,0),0x8b929a)},592);
   // Casa & Cor, com o telhado de duas aguas de frente para a rua
-  ha(686.2,()=>{const s=686.2,w=11.8,q=-1,{f}=caixa(w0,B,s,w,q,LF,16,-1,5.6,'#e6a21e');frente(B,f,q,LF-.01,w,-1,5.6,0xe6a21e);vitrine(B,f,q,LF,w,2.8);const n=f.R.clone();B.par.quad(f.pt(-LF+.02,5.6,-w/2),f.pt(-LF+.02,5.6,w/2),f.pt(-LF+.02,8.4,.01),f.pt(-LF+.02,8.4,-.01),n,[0,0,1,.4],0xe6a21e);for(const z of[-1,1])B.telha.quad(f.pt(-LF+.5,8.6,0),f.pt(-LF-16,8.6,0),f.pt(-LF-16,5.4,z*(w/2+.5)),f.pt(-LF+.5,5.4,z*(w/2+.5)),V(0,1,0).addScaledVector(f.F,z*.4).normalize(),[0,0,4,2]);B.liso.geo(new T.BoxGeometry(.16,1.5,w-.4),f.m(-LF+.1,3.7),0xc2202a);F3.letreiroRua(B,f,q,LF-.2,0,3.05,9.4,1.25,'Casa & Cor - Suvinil')},699);
+  ha(686.2,()=>casaCor(w0,B,I),699);ha(698.4,()=>ruaAilton(w0,B,I),708);
   // Prato Cheio, na esquina de baixo da Rua Ailton Brito: embaixo laranja, em cima o predio claro com sacadas viradas para a rua de lado
-  ha(707.6,()=>{const s=707.6,w=15.6,q=-1,D=17,{f}=caixa(w0,B,s,w,q,LF,D,-1,17.6,'#cfd0dd'),LA=0xe2742a,z0=-w/2,k=Qd(f.pt(-LF,0,z0),f.e.h+PI/2);// k olha para a rua de lado
-    frente(B,f,q,LF-.01,w,-1,3.6,0xc9622a);frente(B,f,q,LF-.005,w,3.6,17.6,0xd5d6e4);vitrine(B,f,q,LF,w,2.9);for(const[y,h,c]of[[3.55,1.15,0xee9a52],[3.5,.12,0xf4c79a]]){B.liso.geo(new T.BoxGeometry(1,h,w+1),f.m(-LF+.45,y+h/2,-.45),c);B.liso.geo(new T.BoxGeometry(D,h,1),f.m(-LF-D/2+.5,y+h/2,z0-.45),c)}
-    B.liso.quad(f.pt(-LF,-1,z0-.02),f.pt(-LF-D,-1,z0-.02),f.pt(-LF-D,3.6,z0-.02),f.pt(-LF,3.6,z0-.02),f.F.clone().negate(),undefined,LA);for(let d=1.4;d<D-2;d+=3.7)B.liso.geo(new T.BoxGeometry(2.7,2.7,.06),f.m(-LF-d-1.35,1.55,z0-.04),d<5||d>9?0x4a2c1e:0x2a2320);
-    F3.letreiroRua(B,f,q,LF-1,-4.4,3.62,3.6,1,'Prato Cheio');F3.letreiroRua(B,Qd(f.pt(-LF-5,0,z0-.98),f.e.h+PI/2),-1,0,0,3.62,3.8,1,'Prato Cheio');
-    for(let i=0;i<4;i++){const y=5.4+i*3;for(const a of[-5.4,-1,3.2,6.2])jan(B,f,q,LF-.02,a,y,1.3,1.35,0xb9b29c);B.par.geo(new T.BoxGeometry(D-2,.22,1.3),f.m(-LF-D/2-.4,y-.75,z0-.62),0xd9dae4);B.liso.geo(new T.BoxGeometry(D-2,.06,.06),f.m(-LF-D/2-.4,y+.35,z0-1.22),0xb99a5a);for(let d=1.6;d<D-.6;d+=w0.det>1?.32:.9)B.liso.geo(new T.BoxGeometry(.05,.95,.05),f.m(-LF-d,y-.15,z0-1.22),0xb99a5a);for(const d of[4,8.6,13])B.liso.geo(new T.BoxGeometry(2.6,2.15,.05),f.m(-LF-d,y+.45,z0-.03),0x39424a);B.par.geo(new T.BoxGeometry(.3,2.9,1.2),f.m(-LF-6.4,y+.7,z0-.6),0xd3d4df)}
-    base(w0,B,s,w,q,LF,8);for(let d=s-.3;d<s+w;d+=4){const A=w0.quadro(d),E=w0.quadro(Math.min(d+4,s+w+.4));B.calc.quad(A.pt(-LF,.245),E.pt(-LF,.245),E.pt(-11.6,.245),A.pt(-11.6,.245),UP,[0,d/3,1.1,d/3+1.3]);B.reb.quad(A.pt(-11.6,.02),E.pt(-11.6,.02),E.pt(-11.6,.245),A.pt(-11.6,.245),A.R.clone(),[0,0,.5,.03],0xd9d4c8)}for(let i=0;i<5;i++)I.moto.push(f.m(-10.4,.05,-4+i*1.1,-1.57+(r()-.5)*.3,1))},724);
+  ha(707.6,()=>{const s=707.6,w=15.6;pratoCheio(w0,B,I);for(let d=s-.3;d<s+w;d+=4){const A=w0.quadro(d),E=w0.quadro(Math.min(d+4,s+w+.4));B.calc.quad(A.pt(-LF,.245),E.pt(-LF,.245),E.pt(-11.6,.245),A.pt(-11.6,.245),UP,[0,d/3,1.1,d/3+1.3]);B.reb.quad(A.pt(-11.6,.02),E.pt(-11.6,.02),E.pt(-11.6,.245),A.pt(-11.6,.245),A.R.clone(),[0,0,.5,.03],0xd9d4c8)}},724);
   // esquina da Disparada: comeca reta e acompanha a curva
   for(let u=Math.ceil(a/11)*11;u<b;u+=11)if(u>500&&u<700)for(const q of[-1,1])if(r()<.5)I['gente'+(1+(r()*4|0))].push(w0.quadro(u+r()*6).m(q*(13.4+r()),.24,0,r()<.5?0:PI,1))}
 function placaLoja2(w0,B,k,s,w,q,L,h,cor){const[,,,,W]=UVde(k),{f}=caixa(w0,B,s,w,q,L,12,-1.2,h,'#'+cor.toString(16).padStart(6,'0'));frente(B,f,q,L-.01,w,-1.2,h,cor);vitrine(B,f,q,L,w);face(B,k,f.pt(q*(L-.14),2.95,W/2*q),f.F.clone().multiplyScalar(-q),f.R.clone().multiplyScalar(-q),[]);return f}
@@ -65,7 +64,7 @@ function largo(w0,B,I,r){const w=reto(w0,0),det=w0.det>1;
   // o chao do largo e a rua que segue por tras do Mercado
   lote(w0,B,w,'hexR',-12.3,31.7,0,62,.035);
   for(let d=0;d<78;d+=6){const A=w.quadro(d),D=w.quadro(d+6);B.calc.quad(A.pt(-LF,.24),D.pt(-LF,.24),D.pt(-12.2,.24),A.pt(-12.2,.24),UP,[0,d/3,.95,d/3+2]);B.reb.quad(A.pt(-12.2,.03),D.pt(-12.2,.03),D.pt(-12.2,.24),A.pt(-12.2,.24),A.R.clone(),[0,0,.5,.03],0xd9d4c8)}
-  lj(w,B,{k:'tdeb',s:1.5,q:-1,L:LF,D:14});lj(w,B,{k:'torra',s:17.7,q:-1,L:LF,D:14});for(const[s,n,c]of[[40,3,0xd9d2c2],[52,2,0xc9d6d4],[64,3,0xe4d3b0]])andares(w,B,s,11.8,-1,LF,12,-.4,n,c);
+  quadraMercado(w,B,I);
   fecha(w0,B,[[3.6,6.4],[8.6,6.4],[13.6,6.4],[18.4,6]],-1);
   // ilha com a tenda vermelha e a arvore
   const f=w.quadro(38);for(let d=24;d<50;d+=3)for(let l=-3;l<22;l+=3){const P=w.quadro(d+1.5).pt(l+1.5,0),g=w0.p1.perto(P.x,P.z).d;if(g<10.6||l<-3+(d-24)*.0||l>22-(50-d)*.2||d>49)continue;const A=w.quadro(d),D=w.quadro(d+3);B.hexR.quad(A.pt(l,.2),D.pt(l,.2),D.pt(l+3,.2),A.pt(l+3,.2),UP,[.03,d/15,.23,(d+3)/15])}

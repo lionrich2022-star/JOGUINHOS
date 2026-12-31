@@ -73,6 +73,18 @@ h1{font-family:var(--font-display);font-size:clamp(1.7rem,6vw,2.3rem);
 .dest .bai{background:var(--accent-soft,rgba(139,92,246,.18));color:var(--text);font-size:.9rem}.instalado .dest .bai{display:none}
 .dest a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.dest a.foto:focus-visible{outline-offset:-3px}
 @media (max-width:620px){.dest img{aspect-ratio:16/11}.dest .baixo{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px 16px}.dest .bts .jogar{flex:1}}
+.kry{width:min(100%,720px);background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(14,165,233,.14)),var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow);display:grid;gap:14px}
+.kry .topo{display:flex;gap:14px;align-items:center}.kry .topo img{width:64px;height:64px;border-radius:16px;flex:none}
+.kry h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.25rem,4.5vw,1.5rem);line-height:1.15;text-wrap:balance}
+.kry p{margin-top:4px;color:var(--muted);font-weight:700;font-size:.92rem;text-wrap:pretty}
+.kry .ramos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kry .ramos a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:9px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--text);text-decoration:none;line-height:1.2}
+.kry .ramos b{font-family:var(--font-display);font-weight:800;font-size:1.02rem}.kry .ramos span{color:var(--muted);font-weight:700;font-size:.78rem}
+.kry .ramos a:hover{border-color:var(--accent)}
+.kry .ir{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:#6d28d9;color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.08rem;text-decoration:none}
+.kry a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:620px){.kry .ramos{grid-template-columns:repeat(2,1fr)}.kry{padding:16px}}
+footer a{color:var(--accent);font-weight:800}
 footer{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;font-weight:600;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -88,8 +100,13 @@ footer{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;font-
 <p class="sub">Escolha um jogo. Depois de aberto uma vez, ele funciona sem internet. Para ter o jogo no aparelho, toque em 📲 Instalar.</p>
 <section class="dest" id="salinas-turbo" tabindex="-1" aria-label="Jogo em destaque: Salinas Turbo">
 <a class="foto" href="salinasturbo/" tabindex="-1" aria-hidden="true"><img src="icons/salinasturbo-destaque.webp" alt="" width="1280" height="640"></a>
-<div class="baixo"><a class="txt" href="salinasturbo/"><span class="t">Salinas Turbo</span><span class="d">Passeio e corrida 3D pelas ruas de Salinas: 10 fases, carros, motos e bicicletas!</span><span class="lead" id="lead-salinasturbo"></span></a>
+<div class="baixo"><a class="txt" href="salinasturbo/"><span class="t">Salinas Turbo</span><span class="d">Passeio e corrida 3D pelas ruas de Salinas: 11 fases, carros, motos e bicicletas!</span><span class="lead" id="lead-salinasturbo"></span></a>
 <div class="bts"><a class="jogar" href="salinasturbo/">Jogar</a><a class="bai" href="salinasturbo/#instalar" aria-label="Instalar Salinas Turbo">📲 Instalar</a></div></div>
+</section>
+<section class="kry" aria-labelledby="kryT">
+<div class="topo"><img src="icons/kryon-systems.webp" alt="" width="64" height="64"><div><h2 id="kryT">Tem uma loja ou um negócio?</h2><p>Quem faz estes jogos também faz sistemas de gestão. Toque no seu ramo e conheça, com teste grátis.</p></div></div>
+<div class="ramos"><a href="https://www.kryonsystems.com.br/?sistema=kryon-moda"><b>Moda</b><span>Lojas de roupas e calçados</span></a><a href="https://www.kryonsystems.com.br/?sistema=kryon-celular"><b>Celular</b><span>Lojas e assistências</span></a><a href="https://www.kryonsystems.com.br/?sistema=kryon-10"><b>Kryon 10</b><span>Lojas de R$ 10</span></a><a href="https://www.kryonsystems.com.br/?sistema=kryon-pet"><b>Pet</b><span>Pet shops e veterinárias</span></a><a href="https://www.kryonsystems.com.br/?sistema=kryon-auto"><b>Auto</b><span>Oficinas mecânicas</span></a><a href="https://www.kryonsystems.com.br/?sistema=kryon-agenda"><b>Agenda</b><span>Clínicas, salões e dentistas</span></a><a href="https://www.kryonsystems.com.br/?sistema=kryon-lava-rapido"><b>Lava Rápido</b><span>Lava-jatos e estética automotiva</span></a><a href="https://www.kryonsystems.com.br/?sistema=kryon-drive"><b>Drive</b><span>Locadoras de carros e motos</span></a></div>
+<a class="ir" href="https://www.kryonsystems.com.br/">Conhecer a Kryon Systems</a>
 </section>
 <main class="grid">
 <div class="cx"><a class="card" href="kryonvelocity/"><img src="kryonvelocity/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Kryon Velocity</span><br><span class="d">Corrida 3D de naves numa cidade neon: turbo, derrapagem, rampas e três rivais!</span><span class="lead" id="lead-kryonvelocity"></span></span></a><a class="inst" href="kryonvelocity/#instalar" aria-label="Instalar Kryon Velocity"><b>📲</b>Instalar</a></div>
@@ -139,7 +156,7 @@ footer{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;font-
 <div class="cx"><a class="card" href="jonas3d/"><img src="jonas3d/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Jonas e o Grande Peixe</span><br><span class="d">A história de Jonas em 3D: tempestade, o grande peixe e Nínive</span><span class="lead" id="lead-jonas3d"></span></span></a><a class="inst" href="jonas3d/#instalar" aria-label="Instalar Jonas e o Grande Peixe"><b>📲</b>Instalar</a></div>
 <div class="cx"><a class="card" href="basquete3d/"><img src="basquete3d/icons/icon-192.png" alt="" width="72" height="72"><span><span class="t">Basquete 3D</span><br><span class="d">Arremesse na arena iluminada e fique em chamas</span><span class="lead" id="lead-basquete3d"></span></span></a><a class="inst" href="basquete3d/#instalar" aria-label="Instalar Basquete 3D"><b>📲</b>Instalar</a></div>
 </main>
-<footer>Criado por Wesley de Jesus<span id="installWrap" hidden> · <button id="installBtn" type="button">📲 Instalar no aparelho</button></span></footer>
+<footer>Criado por Wesley de Jesus · <a href="https://www.kryonsystems.com.br/">Kryon Systems</a><span id="installWrap" hidden> · <button id="installBtn" type="button">📲 Instalar no aparelho</button></span></footer>
 <script>
 (function(){
   function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }

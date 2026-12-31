@@ -2,7 +2,18 @@ import * as T from '../lib/three.js';
 import {Malha,sorteador} from './util.js';
 import {pegaKit} from './mundo.js';
 import {urb} from './cidade.js';
-const M=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler(0,0,0,'YXZ'),P=new T.Vector3,S=new T.Vector3,LN=[-5,-1.7,1.7,5];let G;
+const M=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler(0,0,0,'YXZ'),P=new T.Vector3,S=new T.Vector3,LN=[-3.5,-1.2,1.2,3.5];let G;
+// faixa livre da corrida: de 2 em 2 metros, ate onde o carro pode ir para cada lado sem encostar em carro parado, moto, poste ou arvore
+export class Corredor{constructor(m){const p=m.p,n=this.n=Math.ceil((p.comp+300)/2),A=this.a=new Float32Array(n),B=this.b=new Float32Array(n),g=new Map,K=6,ch=(x,z)=>Math.floor(x/K)*1e4+Math.floor(z/K);
+    for(const q of m.ped)for(const o of q.obs||[]){const k=ch(o[0],o[1]);g.has(k)?g.get(k).push(o):g.set(k,[o])}
+    const e={},bate=(s,x)=>{p.ec(s,x,e);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const L=g.get(ch(e.x+i*K,e.z+j*K));if(L)for(const o of L){const X=o[0]-e.x,Z=o[1]-e.z,R=o[2]+1;if(X*X+Z*Z<R*R)return true}}return false};
+    for(let i=0;i<n;i++){const s=i*2-100;A[i]=-5.95;B[i]=5.95;for(let x=.3;x<5.95;x+=.3)if(bate(s,x)){B[i]=Math.max(x-.3,1.2);break}for(let x=.3;x<5.95;x+=.3)if(bate(s,-x)){A[i]=-Math.max(x-.3,1.2);break}}
+    // afunila aos poucos, para o carro escorregar pelo lado em vez de travar
+    for(let i=1;i<n;i++){B[i]=Math.min(B[i],B[i-1]+.24);A[i]=Math.max(A[i],A[i-1]-.24)}for(let i=n-2;i>=0;i--){B[i]=Math.min(B[i],B[i+1]+.24);A[i]=Math.max(A[i],A[i+1]-.24)}}
+  k(s){return Math.max(0,Math.min(this.n-1,Math.round((s+100)/2)))}
+  esq(s){return this.a[this.k(s)]}
+  dir(s){return this.b[this.k(s)]}
+  poe(s,x,f=.4){return Math.max(this.esq(s)+f,Math.min(this.dir(s)-f,x))}}
 function geos(){if(G)return G;const k=pegaKit(),b=(c,e,o={})=>new T.MeshStandardMaterial({color:c,emissive:e,...o});
   const moeda=new Malha;moeda.geo(new T.CylinderGeometry(.5,.5,.12,28),new T.Matrix4().makeRotationX(1.571),0xffc21a);moeda.geo(new T.TorusGeometry(.5,.07,6,22),new T.Matrix4(),0xffe27a);moeda.geo(new T.CylinderGeometry(.3,.3,.17,5),new T.Matrix4().makeRotationX(1.571),0xffe98f);
   const nit=new Malha;nit.geo(new T.CylinderGeometry(.3,.3,.9,20),new T.Matrix4(),0x1590ff);nit.geo(new T.SphereGeometry(.3,20,10),new T.Matrix4().makeTranslation(0,.45,0),0x1590ff);nit.geo(new T.CylinderGeometry(.09,.12,.25,12),new T.Matrix4().makeTranslation(0,.8,0),0xe8eef5);nit.geo(new T.CylinderGeometry(.31,.31,.2,20),new T.Matrix4(),0xffffff);
@@ -16,14 +27,15 @@ function geos(){if(G)return G;const k=pegaKit(),b=(c,e,o={})=>new T.MeshStandard
     cone:[k.gCone,k.vc],feno:[feno.pronta(null).geometry,k.vc],barra:[bar.pronta(null).geometry,k.vc],rampa:[ra.pronta(null).geometry,k.rampa],lado:[lad.pronta(null).geometry,k.vc],
     anel:[new T.RingGeometry(.8,1,36).rotateX(-1.571),new T.MeshBasicMaterial({color:0xff1e1e,transparent:true,opacity:.85,depthWrite:false})],bom:[new T.RingGeometry(.72,.95,36).rotateX(-1.571),new T.MeshBasicMaterial({color:0x27e07a,transparent:true,opacity:.8,depthWrite:false})]}}
 const RAIO={cone:.75,feno:1.2,barra:1.55};
-export class Itens{constructor(cena,p,f){const g=geos(),r=sorteador(f.semente+31),L=this.l=[];this.p=p;this.cena=cena;const add=(t,s,x,y=0)=>L.push({t,s,x,y,vivo:true});
+export class Itens{constructor(cena,p,f,co){const g=geos(),r=sorteador(f.semente+31),L=this.l=[];this.p=p;this.cena=cena;const add=(t,s,x,y=0)=>L.push({t,s,x:co?co.poe(s,x,t=='cone'?.1:.4):x,y,vivo:true});
     let s=f.vazio?1e9:95,nn=0,nr=0,ni=0;while(s<p.comp-70){const zn=p.zona(s),ur=urb(zn)||zn=='ponte',q=r(),l=r()*4|0;
-        if(s>nn){nn=s+300;add('nitro',s,LN[l]);s+=16;continue}
+        if(s>nn){nn=s+300;add('nitro',s,[-1.2,0,1.2,0][l]);s+=16;continue}
         if(!ur&&s>nr&&s<p.comp-160&&Math.abs(p.val(p.k,s+20))<.004){nr=s+430;add('rampa',s,LN[1+(r()*2|0)]);const x=L.at(-1).x;for(let i=0;i<6;i++)add('moeda',s+7+i*5.5,x,1.5+Math.sin((i+.6)/6.4*3.14)*2);s+=62;continue}
-        if(s>ni&&s>400){ni=s+720;add('ima',s,LN[l]);for(let i=0;i<14;i++)add('moeda',s+22+i*4,LN[i%4]);s+=92;continue}
+        if(s>ni&&s>400){ni=s+720;add('ima',s,0);for(let i=0;i<14;i++)add('moeda',s+22+i*4,Math.sin(i*.75)*2.6);s+=92;continue}
         if(q<.42){const m=(l+1)%4;for(let i=0;i<6;i++)add('moeda',s+i*4.2,r()<0?0:LN[l]+(q<.2?(LN[m]-LN[l])*i/5:0));s+=38}
         else{const ti=ur?(r()<.6?'cone':'barra'):r()<.5?'feno':'cone',qt=Math.min(1+(r()*(1+f.dif*.4)|0),2),a=r()*4|0;for(let i=0;i<qt;i++){const x=LN[(a+i)%4];if(ti=='cone')for(const d of[-1,0,1])add('cone',s+Math.abs(d)*.8,x+d*.85);else add(ti,s,x)}
-          add('moeda',s-4,LN[(a+qt+1)%4]);add('moeda',s,LN[(a+qt+1)%4]);add('moeda',s+4,LN[(a+qt+1)%4]);s+=44-f.dif*3}s+=6+r()*12}
+          // as moedas ficam no vao mais folgado, longe do obstaculo
+          const ob=L.slice(-(ti=='cone'?qt*3:qt)),vao=LN.concat(-2.4,0,2.4).map(x=>co?co.poe(s,x):x).map(x=>[Math.min(...ob.map(o=>Math.abs(o.x-x))),x]).sort((m,n)=>n[0]-m[0])[0][1];for(const d of[-4,0,4])add('moeda',s+d,vao);s+=44-f.dif*3}s+=6+r()*12}
     this.m={};for(const t of['moeda','nitro','ima','cone','feno','barra','rampa']){const a=L.filter(o=>o.t==t);if(!a.length)continue;const m=this.mk(g[t],a.length,t!='moeda');a.forEach((o,i)=>{o.i=i;o.m=m});this.m[t]=m;if(t=='rampa')this.m.lado=this.mk(g.lado,a.length)}
     this.ob=L.filter(o=>RAIO[o.t]).sort((a,b)=>a.s-b.s);const bo=L.filter(o=>o.t=='nitro'||o.t=='ima');this.m.anel=this.mk(g.anel,this.ob.length,false);this.m.bom=this.mk(g.bom,bo.length,false);
     for(const o of L)this.poe(o,0);this.ob.forEach((o,i)=>{const e=p.ec(o.s,o.x),k=o.t=='cone'?.65:RAIO[o.t]*1.05;this.mat(this.m.anel,i,e,.085,0,k,-e.i);o.an=i});bo.forEach((o,i)=>{const e=p.ec(o.s,o.x);this.mat(this.m.bom,i,e,.085,0,1.1)});for(const k in this.m)this.m[k].instanceMatrix.needsUpdate=true}

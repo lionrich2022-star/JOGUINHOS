@@ -1,6 +1,6 @@
 /* Service worker: guarda tudo no aparelho para funcionar offline. */
 const PREFIX = 'joguinhos-hub-';
-const CACHE = PREFIX + 'v43';
+const CACHE = PREFIX + 'v44';
 const FILES = [
   "./",
   "./index.html",
@@ -28,6 +28,7 @@ const FILES = [
   "./kryonvelocity/lib/kv3d.js",
   "./kryonvelocity/manifest.webmanifest",
   "./icons/salinasturbo-destaque.webp",
+  "./icons/kryon-systems.webp",
   "./salinasturbo/",
   "./salinasturbo/icons/icon-192.png",
   "./salinasturbo/index.html",

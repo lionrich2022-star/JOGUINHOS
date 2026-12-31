@@ -2,15 +2,18 @@
 import * as T from '../lib/three.js';
 import {UVG3,UVP3} from '../dados/fachadas3.js';
 import {tela,tex,terreno} from './texturas.js';
-import {mix,sorteador} from './util.js';
+import {mix,lim,sorteador} from './util.js';
 import {predio,faixaPed} from './cidade.js';
 import {junta,face,caixa,loja,UVde,SO,carrega} from './real.js';
 import {larguraFlo as Wo,ROT,FIM_FLO} from './pista.js';
-import {RUAS,partes,livres,cheio,placasRua,letreiros,letra} from './ruas.js';
+import {RUAS,partes,livres,cheio,placasRua,letreiros,letra,bloqueio} from './ruas.js';
 import {UVG4,UVP4} from '../dados/fachadas4.js';
 export const letreiroRua=letra;let ok4=0;
 export async function fotos4(k,nivel){if(ok4)return;junta(nivel>1?UVG4:UVP4);const a=await carrega(nivel>1?'ruas4-g.webp':'ruas4-p.webp');ok4=1;k.foto4=new T.MeshStandardMaterial({map:a,emissiveMap:a,emissive:0xffffff,emissiveIntensity:.2,roughness:.82,envMapIntensity:.8})}
 import {montaFlo2} from './real5.js';
+import {postoCecilia} from './posto.js';
+import {carvel} from './carvel.js';
+import {igrejaBatista} from './igreja.js';
 const montaMerc0=(...a)=>montaFlo2(...a);
 export const V=(x,y,z)=>new T.Vector3(x,y,z),M4=()=>new T.Matrix4(),UP=V(0,1,0),FT='"Saira Condensed",sans-serif';let ok=0;
 export async function fotos3(k,nivel){placasRua(k);letreiros(k);if(ok)return;junta(nivel>1?UVG3:UVP3);const a=await carrega(nivel>1?'ruas3-g.webp':'ruas3-p.webp');ok=1;const m=o=>new T.MeshStandardMaterial(o);
@@ -62,7 +65,7 @@ function chao(w0,B,a,b){for(let u=a;u<b-.01;u+=4){const e=Math.min(u+4,b);if(u>=
       else{const L=wa+2.9,M=wb+2.9;B.pedraF.quad(A.pt(q*wa,.24),D.pt(q*wb,.24),D.pt(q*M,.24),A.pt(q*L,.24),UP,[0,u/3,.95,e/3])}}
     for(const[c0,c1]of CANT){const p=Math.max(u,c0),k=Math.min(e,c1);if(k-p<.2)continue;const X=w0.quadro(p),Y=w0.quadro(k);B.pedraF.quad(X.pt(-1.6,.25),Y.pt(-1.6,.25),Y.pt(1.6,.25),X.pt(1.6,.25),UP,[0,p/3,1.06,k/3]);for(const q of[-1,1])B.reb.quad(X.pt(q*1.6,.03),Y.pt(q*1.6,.03),Y.pt(q*1.6,.25),X.pt(q*1.6,.25),X.R.clone().multiplyScalar(q),[0,0,.5,.03],0xd9d4c8)}}
   for(const[c0,c1]of CANT)for(const c of[c0,c1])if(c>=a&&c<b){const f=w0.quadro(c);B.reb.geo(new T.CylinderGeometry(1.6,1.6,.24,20),f.m(0,.13),0x9b9a98)}}
-function canteiro(w0,B,I,a,b,r){let i=0;for(const[c0,c1]of CANT)for(let u=c0+3;u<c1-2;u+=8.5,i++){if(u<a||u>=b)continue;const f=w0.quadro(u);if(i%3==1&&u<420||i%5==4||u>495)I.oi.push(f.m(0,.24,0,r()*6,.78+r()*.25));else I.pal.push(f.m(0,.2,0,r()*6,1.15+r()*.25));if(i%4==2)barr(B,f,.6,3);if(i%3==0){B.metal.geo(new T.CylinderGeometry(.34,.34,1.3,8,1,true),f.m(-.3,.9,4.4),0x9a9f98);I.ar.push(f.m(-.3,.3,4.4,1,.5))}}}
+function canteiro(w0,B,I,a,b,r){let i=0;for(const[c0,c1]of CANT)for(let u=c0+3;u<c1-2;u+=8.5,i++){if(u<a||u>=b)continue;const f=w0.quadro(u);if(u>478&&u<517){r();r()}else if(u>533&&u<578)I.ar.push(f.m(0,.24,0,r()*6,.9+r()*.3));else if(i%3==1&&u<420||i%5==4||u>495)I.oi.push(u>684&&u<692?w0.quadro(683.6).m(0,.24,0,1,.74):f.m(0,.24,0,r()*6,.78+r()*.25));else I.pal.push(f.m(0,.2,0,r()*6,1.15+r()*.25));if(i%4==2)barr(B,f,.6,3);if(i%3==0){B.metal.geo(new T.CylinderGeometry(.34,.34,1.3,8,1,true),f.m(-.3,.9,4.4),0x9a9f98);I.ar.push(f.m(-.3,.3,4.4,1,.5))}}}
 // ---- rotatoria ----
 const polar=(w0,fi,R)=>{const f=w0.quadro(ROT),t=f.e.h+fi;return Qd(V(f.P.x+Math.sin(t)*R,f.P.y,f.P.z-Math.cos(t)*R),t+Math.PI/2)};
 const G=v=>v*Math.PI/180;
@@ -109,25 +112,68 @@ function voltaDaPraca(w0,B,I,r){const P=(fi,R=37)=>polar(w0,G(fi),R),lj=(k,f,o={
   {const f=lj('honda',lin(w0,[33.6,28.4],[10.7,42.7]),{D:24,cor:'#e9ebeb',F:[[1,1.6,26,1.25,1.5]]});face(B,'honda',f.pt(-24,.2,-13.53),f.R.clone(),f.F.clone().negate(),[],[15.2,0,11.8,1.65]);const t=Qd(f.pt(8.6,0,2.6),f.e.h+.5);for(const a of[-1,1])B.metal.geo(new T.CylinderGeometry(.13,.15,6.4,10),t.m(0,3.2,a),0xd0d4d7);for(const y of[2.6,4.2])B.metal.geo(new T.BoxGeometry(.08,.08,2),t.m(0,y,0),0xd0d4d7);B.liso.geo(new T.BoxGeometry(.5,3,3),t.m(0,7.6,0),0xc01c2e);{const n=t.R.clone(),U=t.F.clone();for(const z of[-1,1]){const O=t.pt(.27*z,7.3,-1.35*z),X=(x,y)=>V(O.x+U.x*x*z,O.y+y,O.z+U.z*x*z);B.foto3.quad(X(0,0),X(2.7,0),X(2.7,.75),X(0,.75),n.clone().multiplyScalar(z),SO('honda',11.2,1.89,3.7,.69))}}
     for(const[l,a]of[[2.6,-11.6],[2.9,-10.4],[3.3,-9.2]])for(let i=0;i<7;i++)I.ar.push(f.m(l,.1+i*.72,a,i*1.3,1.05-i*.09));B.liso.geo(new T.BoxGeometry(5,.34,8),f.m(5.6,.2,-9.4),0x5d8a3c);for(const a of[-3,5,9]){B.metal.geo(new T.CylinderGeometry(.04,.05,2.2,6),f.m(5.4,1.1,a),0x9aa0a4);B.liso.geo(new T.SphereGeometry(.22,10,8),f.m(5.4,2.35,a),0xf4f2ea)}
     for(let i=0;i<6;i++)I.moto.push(f.m(3.2,.24,-6+i*1.5,1.57+(r()-.5)*.3,1));for(const a of[0,8])I.pal.push(f.m(4.6,.2,a,r()*6,.36))}
-  // APACS: casinha verde, antes da rua
-  {const f=lin(w0,[9.8,44.4],[-.2,45.4]);caixa(preso(w0,f),B,0,10,-1,.05,9,0,4.2,'#7fa468');face(B,'apacs',f.pt(0,.1,-5),f.F.clone(),f.R.clone(),[],[2,.3,10,4.7]);telhado(B,Qd(f.pt(-.3,0,0),f.e.h),-1,0,9.6,10.4,4.1,1.5);B.liso.geo(new T.BoxGeometry(4,.3,9),f.m(3,.18),0x5d8a3c);I.pal.push(f.m(2.6,.2,-2,1,.3))}
-  // do outro lado da rua: Lucao e Pneustone
-  {const f=lj('lucao',lin(w0,[-10.8,46.4],[-18.8,45]),{D:14,cor:'#d9d3c4',F:[[0,0,8,2.4,.5]]});B.par.geo(new T.BoxGeometry(12,7.6,8.4),f.m(-7.4,8.8),0xece9e2);for(const y of[6.4,9.4])for(const a of[-2.6,0,2.6])B.liso.geo(new T.BoxGeometry(.1,1.3,1.3),f.m(-1.38,y+.65,a),0x2c4a66);for(const y of[6.4,9.4])for(const d of[4,8])B.liso.geo(new T.BoxGeometry(1.3,1.3,8.46),f.m(-d,y+.65),0x2c4a66)}
-  {const f=lj('pneust',lin(w0,[-20,44.2],[-32,37]),{D:15,cor:'#e6dcc6'});I.hatch.push(f.m(-2.6,8.35,-3.5,.1,.95));I.picape.push(P(135,33).m(0,.24,0,1.7,1.05))}
+  ladoDaLucao(w0,B,I,r);
   I.oi.push(P(-50,30.6).m(0,.2,0,2,1.35),P(-66,31).m(0,.2,0,4,1.1));
   // carros parados em volta
   for(const[t,k,d]of[[-150,'hatch'],[-141,'hatch'],[-134,'hatch'],[-125,'hatch'],[-117,'picape'],[-109,'hatch'],[126,'hatch'],[118,'hatch'],[111,'hatch'],[84,'hatch'],[77,'hatch'],[71,'hatch'],[64,'hatch'],[58,'picape'],[52,'hatch']])I[k].push(P(t,33).m(0,.24,0,(t<0?1.57:-1.57)+(r()-.5)*.16,1.05));{const f=lin(w0,[-15,-47.4],[-5.4,-43]);I.picape.push(f.m(5,.24,-1.2,1.57,1.05));const g=li(29.6,17);I.picape.push(g.m(5.4,.24,1,1.4,1.05));I.hatch.push(g.m(5.6,.24,-6,1.5,1.05),g.m(5.8,.24,-3,1.5,1.05))}
   for(const t of[-104,87])for(let i=0;i<3;i++)I.moto.push(P(t+i*1.9,33.5).m(0,.24,0,1.57+(r()-.5)*.3,1));for(const t of[-140,-112,-76,-60,55,80,112,138])I['gente'+(1+(r()*4|0))].push(P(t,35).m(0,.24,0,r()*6,1));
   for(const t of[-128,-74,86,40,-44,130]){const f=P(t,31);B.reb.geo(new T.CylinderGeometry(.13,.2,9,10),f.m(0,4.6),0xb9b4a9);I.obs.push([f.pt(0,0),.3]);B.metal.geo(new T.CylinderGeometry(.04,.04,2.6,6),f.m(1.2,8.2).multiply(M4().makeRotationZ(-1.3)))}
   for(const s of[-1,1])casasFundo(w0,B,I,r,s)}
-function casasFundo(w0,B,I,r,q){for(let i=0;i<14;i++){const an=q*(28+i*9.5);if(q<0&&an<-72&&an>-116||q>0&&an>86&&an<112)continue;const f=polar(w0,G(q*(28+i*9.5)),66+(i%3)*9),w=9+r()*5,h=4+(r()<.4?3.4:0)+r();B.par.geo(new T.BoxGeometry(w,h+2,w),f.m(0,h/2-1),[0xefe6d4,0xe0b89a,0xf4f2ec,0xcfdcd4,0xe6cf9a][i%5]);if(i%2)B.telha.geo(new T.ConeGeometry(w*.8,1.8,4),f.m(0,h+.9,0,.785))}}
+// ---- lado direito de quem desce: Pneustone na rotatoria e a ruazinha que vira para a Lucao (Rua Belo Horizonte) ----
+const RL={d:99,O:33.4,w:7.5,fim:41};
+function fusca(B,f,l,y,a,ry,c){const m=f.m(l,y,a,ry),X=(g,k,mt='liso')=>B[mt].geo(g,m,k),el=(x,yy,z,sx,sy,sz)=>new T.SphereGeometry(1,16,10).scale(sx,sy,sz).translate(x,yy,z);X(el(0,.62,0,.66,.36,1.95),c);X(el(0,.95,.15,.6,.5,.98),0x24333e);X(el(0,1.24,.15,.54,.24,.8),c);
+  for(const x of[-.62,.62])for(const z of[-1.2,1.2]){X(new T.CylinderGeometry(.32,.32,.2,14).rotateZ(1.571).translate(x*1.02,.32,z),0x17181a);X(new T.CylinderGeometry(.17,.17,.22,12).rotateZ(1.571).translate(x*1.02,.32,z),0xd5d8da,'metal');X(el(x,.52,z,.2,.3,.5),c)}for(const x of[-.45,.45])X(el(x,.72,-1.62,.13,.15,.08),0xf4f2e6);X(new T.BoxGeometry(1.3,.1,.08).translate(0,.4,-1.95),0xd5d8da,'metal');X(new T.BoxGeometry(1.3,.1,.08).translate(0,.4,1.95),0xd5d8da,'metal')}
+const garrafa=(B,f,l,a,k,h=2.5)=>{const P=[[0,0],[.3,0],[.31,.08],[.31,1.42],[.27,1.62],[.12,1.95],[.1,2.3],[.13,2.32],[.13,2.44],[0,2.46]].map(([x,y])=>new T.Vector2(x*h/2.5,y*h/2.5));B.liso.geo(new T.LatheGeometry(P,16),f.m(l,.3,a),0x5a2f18);B.liso.geo(new T.CylinderGeometry(.318*h/2.5,.318*h/2.5,.75,16,1,true),f.m(l,1.05,a),k);B.liso.geo(new T.CylinderGeometry(.322*h/2.5,.322*h/2.5,.2,16,1,true),f.m(l,1.1,a),0x2a2320);B.liso.geo(new T.CylinderGeometry(.13,.13,.2,12),f.m(l,2.68,a),0x1d1a18)};
+function ladoDaLucao(w0,B,I,r){const alto=w0.det>1,c=w0.quadro(ROT),t=c.e.h+G(RL.d),g=Qd(V(c.P.x+Math.sin(t)*RL.O,c.P.y,c.P.z-Math.cos(t)*RL.O),t),PI=Math.PI,Y=.27,hw=RL.w/2,X0=5.8;
+  // fD e fE: fachadas do lado direito e do esquerdo de quem entra, com o meio em d
+  const fD=(d,w,x=X0)=>{const f=Qd(g.pt(x,0,d),t+PI);f.w=w;return f},fE=(d,w,x=X0)=>{const f=Qd(g.pt(-x,0,d),t);f.w=w;return f};
+  // predio com foto na frente (aceita um pedaco dela)
+  const pr=(k,f,D,cor,crop,F=[],y=.36)=>{const[,,,,W,H]=UVde(k),q=crop||[0,0,W,H];caixa(preso(w0,f),B,-q[2]/2,q[2],-1,0,D,-.4,y+q[3],cor);face(B,k,f.pt(.02,y,-q[2]/2),f.F.clone(),f.R.clone(),F,crop);f.w=q[2];return f};
+  const vao=(f,a,w,h,y=.36)=>{pc(B,f,a,y,w,h,0x17191b,.03);pc(B,f,a,y+h,w+.24,.12,0xd9d6cf,.07);for(const z of[-1,1])pc(B,f,a+z*(w/2+.06),y,.12,h,0xd9d6cf,.07);if(alto)for(let i=0;i<5;i++)pc(B,f,a-w/2+.3+r()*(w-.6),y+.1+r()*(h-1),.3+r()*.4,.25+r()*.3,[0x8a8f94,0x9a4a3a,0x3c5a7a,0xb39a5a][r()*4|0],.045)};
+  // ---- chao da ruazinha ----
+  // perto da avenida o chao acompanha a ladeira; depois fica no nivel da rua
+  const ch=(x,d)=>{const p=g.pt(x,0,d),dx=p.x-c.P.x,dz=p.z-c.P.z,a=dx*c.F.x+dz*c.F.z,k=lim((d-19)/9,0,1);return mix(Math.max(Y,w0.quadro(ROT+a).P.y-c.P.y+.27),Y,k)},pg=(x,d,o=0)=>g.pt(x,ch(x,d)+o,d);
+  for(let d=-5.1;d<106;d+=d<20?2:6){const e=d+(d<20?2:6);for(const[x,z]of[[-hw,0],[0,hw]])B.asf.quad(pg(x,d),pg(x,e),pg(z,e),pg(z,d),UP,[x/8+.5,d/7,z/8+.5,e/7])}
+  {const L=x=>g.pt(x,ch(x,-5.1)-.24,-7.4);for(const[x,z]of[[-hw,0],[0,hw]])B.asf.quad(L(x),pg(x,-5.1),pg(z,-5.1),L(z),UP,[x/8+.5,0,z/8+.5,.34])}
+  for(const q of[-1,1])for(const[d0,d1]of[[-.5,42.6],[51.4,106]])for(let d=d0;d<d1-.1;d+=6){const e=Math.min(d+6,d1),a=q*hw,b=q*(X0+.4);B.calc.quad(g.pt(a,.39,d),g.pt(a,.39,e),g.pt(b,.39,e),g.pt(b,.39,d),UP,[0,d/3,.7,e/3]);B.reb.quad(g.pt(a,.2,d),g.pt(a,.2,e),g.pt(a,.39,e),g.pt(a,.39,d),g.R.clone().multiplyScalar(-q),[0,0,.5,.03],0xd9d4c8)}
+  // rua que cruza la na frente
+  for(let x=-54;x<54;x+=6)if(Math.abs(x+3)>hw)B.asf.quad(g.pt(x,Y-.004,43),g.pt(x,Y-.004,51),g.pt(x+6,Y-.004,51),g.pt(x+6,Y-.004,43),UP,[x/7,0,x/7+.86,1.1]);
+  // ---- Pneustone, de frente para a rotatoria ----
+  {const A=[-13.3,37.8],D=[-33,26],li=(x,w)=>lin(w0,...trecho(A,D,x,w));
+    pr('pne',li(0,8),7,'#e2ddd3',[2.2,0,8,5.6],[[2.2,1.72,8,.8,.12]],.24);
+    {const f=li(-1,9),k=Qd(f.pt(-3.4,0),f.e.h);k.w=9;pare(B,k,8.6,0xd9d3c7);B.par.geo(new T.BoxGeometry(6,8.6,9),f.m(-6.5,4.3),0xd9d3c7);for(const a of[-2.6,.6])pc(B,k,a,6.3,1.6,1.2,0x50636f,.03)}
+    {const f=li(8,5.6);caixa(preso(w0,f),B,-2.8,5.6,-1,0,12,-.4,5.2,'#dfe3e4');pare(B,f,5,0xe9e6de);pc(B,f,0,3.5,5.6,.75,0x2b9d9c,.05);pc(B,f,0,.2,5.6,1.1,0x3f78c4,.02);vao(f,-1.35,2.3,2.9,.24);vao(f,1.35,2.3,2.9,.24);B.liso.geo(new T.BoxGeometry(.9,2.05,8.3),f.m(.5,4.55),0x244a8c);chapa(B,'pnp',f,.97,3.7,0);B.metal.geo(new T.BoxGeometry(1.7,.1,4.4),f.m(.3,5.66),0x9aa0a4);fusca(B,f,.25,5.7,0,.02,0x2f9fc4)}
+    pr('pnd',li(13.6,9.4),13,'#cfcac5',null,[[0,5.35,9.4,.95,.35]],.24);for(const[x,k]of[[2,'hatch'],[5.2,'hatch'],[17,'picape'],[20.4,'hatch']])I[k].push(li(x,.1).m(4.1,.24,0,1.57+(r()-.5)*.14,1.05));
+    const f=li(18.5,1);for(let i=0;i<5;i++)B.liso.geo(new T.TorusGeometry(.27,.1,6,14).rotateX(PI/2),f.m(.6,.36+i*.2,.6),0x1a1b1d)}
+  // ---- Lucao Moto Pecas: so depois de virar ----
+  {const f=pr('lucf',fD(14.6,9),12,'#d4dadd',null,[[0,2.95,9,.4,.55]]);B.liso.geo(new T.BoxGeometry(1,1.7,9.1),f.m(.45,4.25),0x25272a);face(B,'lucp',f.pt(.96,3.55,-4.3),f.F.clone(),f.R.clone(),[],[.9,.05,8.4,1.42]);for(const a of[-3,0,3]){B.metal.geo(new T.CylinderGeometry(.025,.025,1.1,5).rotateZ(-.9),f.m(1.3,5.4,a),0x2b2d30);B.liso.geo(new T.BoxGeometry(.3,.14,.36),f.m(1.75,5.7,a),0x1d1f22)}
+    for(let i=0;i<8;i++)I.moto.push(f.m(2.9,.27,-4+i*1.06,1.57+(r()-.5)*.25,1));I.gente1.push(f.m(1.1,.4,2,2,1));I.gente3.push(f.m(1.2,.4,-2.6,.6,1))}
+  // recuo escuro do Serginho, com rodas na parede
+  {const f=fD(21,3.6,X0+2.4);pare(B,f,3.2,0x2c2a2a);for(let i=0;i<8;i++){B.liso.geo(new T.TorusGeometry(.24,.09,6,14).rotateY(PI/2),f.m(.12,.9+(i>>2)*.8,-1.3+(i%4)*.85),0x141517);B.metal.geo(new T.CylinderGeometry(.17,.17,.08,10).rotateZ(PI/2),f.m(.12,.9+(i>>2)*.8,-1.3+(i%4)*.85),0xc9cdd0)}}
+  {const f=pr('serg',fD(28,10),12,'#6a6462',null,[[0,0,10,1.85,.12]]);I.hatch.push(f.m(2.9,.27,-1.5,.03,1.05))}
+  {const f=pr('prim',fD(37.8,9.4),12,'#47484e',[0,0,9.4,5.4],[[.2,.85,2.9,1.15,.5]]);I.moto.push(f.m(2.8,.27,-3,1.4,1),f.m(2.8,.27,-2,1.6,1))}
+  // predio cinza de 4 andares atras
+  {const f=Qd(g.pt(21,0,33),t+PI);caixa(preso(w0,f),B,-7,14,-1,0,12,-.6,13.4,'#b9bcc0');for(let i=0;i<4;i++)for(const a of[-4.8,-1.6,1.6,4.8]){jan(B,f,-1,0,a,1.2+i*3.1,1.7,1.4,0x33434f)}}
+  // ---- APACS na esquina, com as garrafas gigantes ----
+  {const f=lin(w0,[10.8,43.5],[-1.2,45.2]),W=12.2,ap=5.8,sl=.215,yt=x=>.12+Math.abs(x-ap)*sl,n=alto?24:12,N=f.R.clone();
+    const P=(x,y,l=0)=>f.pt(l,.3+4.98-y,x-W/2);for(let i=0;i<n;i++){const x0=W*i/n,x1=W*(i+1)/n,a=yt(x0),b=yt(x1),m=Math.max(a,b);B.foto4.quad(P(x0,4.98),P(x1,4.98),P(x1,m),P(x0,m),N,SO('apcn',x0,m,x1-x0,4.98-m))}
+    const wl=P(0,yt(0)).y-f.P.y,wr=P(W,yt(W)).y-f.P.y,D=9;for(const[z,h,s]of[[-W/2,wl,-1],[W/2,wr,1]])B.par.quad(f.pt(0,-.3,z),f.pt(-D,-.3,z),f.pt(-D,h,z),f.pt(0,h,z),f.F.clone().multiplyScalar(s),[0,0,1,.4],0x3f5a42);
+    const cu=x=>.3+4.98-yt(x)+.06;for(const s of[-1,1]){const x=s<0?-.5:W+.5,nn=V(0,1,0).addScaledVector(f.F,s*sl).normalize();B.telha.quad(f.pt(.8,cu(ap),ap-W/2),f.pt(-D-.4,cu(ap),ap-W/2),f.pt(-D-.4,cu(x),x-W/2),f.pt(.8,cu(x),x-W/2),nn,[0,0,3,2]);for(let i=0;i<8;i++){const u=(i+.5)/8,xx=ap+(x-ap)*u;B.mad.geo(new T.BoxGeometry(.12,.2,Math.abs(x-ap)/8+.05).rotateX(-s*Math.atan(sl)),f.m(.78,cu(xx)-.12,xx-W/2),0x7a3b2c)}}
+    [[.75,0xe9e4d6],[2.6,0xf0ead8],[7.95,0xd8b45a],[9.55,0x7fc4cf]].forEach(([x,k])=>garrafa(B,f,.7,x-W/2,k,x>7?2.3:2.6));B.liso.geo(new T.BoxGeometry(2.6,.3,4.6),f.m(1.6,.2,-3.8),0x4f7a35);B.liso.geo(new T.BoxGeometry(2.6,.3,3.4),f.m(1.6,.2,3.6),0x4f7a35);for(let i=0;i<12;i++){const a=i<7?-5.8+i*.68:2.2+(i-7)*.7;I.ar.push(f.m(1.9+r()*.5,.3,a,r()*6,.62));if(alto)for(let k=0;k<5;k++)B.liso.geo(new T.IcosahedronGeometry(.07),f.m(1.7+r()*.9,.75+r()*.25,a+(r()-.5)*.6),0xe8632a)}}
+  // muros do lado esquerdo
+  const mE=(d0,d1,h,k,m='par')=>{const f=fE((d0+d1)/2,d1-d0);pare(B,f,h,k,m);return f};mE(20.6,25.4,2.7,0xb4b3ae);{const f=mE(25.4,31.6,2.9,0x6f9a78);portao(B,f,.6,3.3,2.6,0x8f979b)}mE(31.6,42.2,2.8,0xc9713f);
+  for(const[d,x,w,k]of[[27,-14.5,10,0xe6d6ba],[37,-13.5,9,0xd9b79a]]){const f=Qd(g.pt(x,0,d),t);B.par.geo(new T.BoxGeometry(9,3.9,w),f.m(0,1.8),k);telhado(B,Qd(f.pt(5,0),f.e.h),-1,.5,9,w,3.7,1.7)}I.oi.push(g.m(-9.4,.2,23.4,1,1.2),g.m(-9.2,.2,33,2,1));
+  // esquina do outro lado do cruzamento: TB
+  {const w=9,e=Qd(g.pt(-X0-w/2,0,51.6),t+PI/2);caixa(preso(w0,e),B,-w/2,w,-1,0,13,-.4,6.7,'#c9c4b8');face(B,'tbc',e.pt(.02,.36,-w/2),e.F.clone(),e.R.clone(),[[0,2.2,7.2,1.3,.5]])}
+  {const y=Object.create(w0);y.quadro=d=>Qd(g.pt(0,0,d),t);casas(y,B,-1e3,1e3,1,51.8,alto?104:78,'casario',sorteador(77),X0-10.9);casas(y,B,-1e3,1e3,-1,65,alto?104:78,'casario',sorteador(78),X0-10.9);B.par.geo(new T.BoxGeometry(20,6.8,9),g.m(0,3,alto?111:86),0xe6d3b0);B.telha.geo(new T.ConeGeometry(13,2.4,4),g.m(0,7.6,alto?111:86,.785),0xffffff);for(let i=0;i<5;i++)I.oi.push(g.m(-26+i*13,0,(alto?100:80)+r()*12,r()*6,1.3+r()*.4));const z=Object.create(w0);z.quadro=d=>Qd(g.pt(d,0,47),t+PI/2);for(const[q,a,b]of[[1,16,54],[-1,20,54],[1,-54,-16],[-1,-54,-15]])casas(z,B,-1e3,1e3,q,a,b,'casario',sorteador(90+a+q),5.6-10.9)}
+  // placa PARE, poste e cavalete no fim
+  {B.metal.geo(new T.CylinderGeometry(.04,.045,2.7,8),g.m(5.1,1.5,41.6),0x9aa0a4);for(const[R,c,z]of[[.42,0xf2f0ea,.05],[.375,0xc3161c,.075]])B.liso.geo(new T.CylinderGeometry(R,R,.03,8).rotateY(PI/8).rotateX(PI/2),g.m(5.1,2.7,41.6-z),c)}
+  bloqueio(B,g,RL.fim,RL.w-.3);for(const[x,d]of[[4.3,9],[-4.3,30]]){B.reb.geo(new T.CylinderGeometry(.13,.2,9,10),g.m(x,4.7,d),0xb9b4a9);I.obs.push([g.pt(x,0,d),.3])}
+  I.hatch.push(g.m(-2.9,.27,35,PI,1.05));I.gente2.push(g.m(-4.6,.4,28,0,1));}
+function casasFundo(w0,B,I,r,q){for(let i=0;i<14;i++){const an=q*(28+i*9.5);if(q<0&&an<-72&&an>-116||q>0&&an>70)continue;const f=polar(w0,G(q*(28+i*9.5)),66+(i%3)*9),w=9+r()*5,h=4+(r()<.4?3.4:0)+r();B.par.geo(new T.BoxGeometry(w,h+2,w),f.m(0,h/2-1),[0xefe6d4,0xe0b89a,0xf4f2ec,0xcfdcd4,0xe6cf9a][i%5]);if(i%2)B.telha.geo(new T.ConeGeometry(w*.8,1.8,4),f.m(0,h+.9,0,.785))}}
 // ---- predios da avenida ----
 const L=15.1;
-function igreja(w0,B,I){const s=262,w=30,q=1,f=w0.quadro(s+w/2),be=0xdccfb4;caixa(w0,B,s,w,q,18,24,-1.5,10.6,'#dccfb4');frente(B,f,q,17.98,w,-1,10.6,be);for(const a of[-14.8,-5,2,9,14.8])B.liso.geo(new T.BoxGeometry(.3,11,.5),f.m(17.9,5.2,a),0xf4f2ec);for(const a of[-2.9,-.4])jan(B,f,q,17.96,a+0,1.6,2.1,7.2,0x4f9ec4);
-  // marquise branca e rampa em curva
-  B.par.geo(new T.BoxGeometry(12,2.4,13),f.m(20,10.6,9.4),0xeeece6);B.par.geo(new T.BoxGeometry(9,.4,12),f.m(17.4,5.2,9),0xefeadf);for(const a of[4.4,14.6])B.reb.geo(new T.CylinderGeometry(.3,.3,10,14),f.m(14.6,5,a),0xf4f2ec);for(let i=0;i<10;i++)B.par.geo(new T.BoxGeometry(.3,1.2,3),f.m(16-Math.sin(i/9*1.57)*1.2,1+i*.24,-10+i*2.4),0xe6dcc6);
-  B.liso.geo(new T.CylinderGeometry(.8,.8,.12,24).rotateZ(1.571),f.m(17.85,4.6,4.6),0xe9eef2);B.liso.geo(new T.CylinderGeometry(.62,.62,.14,24).rotateZ(1.571),f.m(17.83,4.6,4.6),0x3b69a5);B.par.geo(new T.BoxGeometry(.3,2.4,10),f.m(15.4,1.3,9.5),0xcbbfa8);escrito(B,f,q,15.2,9.5,.5,7,1.9,2);
-  for(let a=-14;a<3.5;a+=2.3){B.reb.geo(new T.BoxGeometry(.25,2.1,.25),f.m(15.6,1,a),0x7a736a);for(let y=.4;y<1.9;y+=.28)B.liso.geo(new T.BoxGeometry(.06,.16,2.05),f.m(15.6,y,a+1.15),0xa9a298)}}
+function igreja(w0,B,I){igrejaBatista(w0,B,I)}
 function aridelco(w0,B,I,r){const K=[38,16.3],s0=368,s1=387,w=s1-s0,f=w0.quadro((s0+s1)/2),g=lin(w0,K,[34.2,28.2]),q=1,ME=0xdfe3e5,alto=w0.det>1,y0=w0.quadro(s0).P.y;
   const v=Qd(V(f.P.x,y0,f.P.z),f.e.h);// patio no nivel da esquina
   // cobertura de zinco: um lado para a avenida, o outro para a rotatoria
@@ -148,7 +194,7 @@ function aridelco(w0,B,I,r){const K=[38,16.3],s0=368,s1=387,w=s1-s0,f=w0.quadro(
 const LOJAS=[{k:'ekip',s:126.5,D:15,cor:'#e8ddc8',F:[[7.5,.7,3.9,2.3,1],[7.5,3.6,3.9,2.4,1],[7.5,6.7,3.9,2.2,1],[0,7.95,2.2,1.9,.7]]},{k:'meega',s:226,D:26,cor:'#e3e5e5',F:[[0,0,10,4.4,.3]]},{k:'n500',s:236.2,D:14,cor:'#dedad0'},{k:'cinz',s:375.6,D:14,F:[[0,0,12,2.2,.35]]},{k:'segur',s:387.9,F:[[0,0,4,1.8,.3]]},{k:'lincf',s:361,L:17,D:13,cor:'#ebe7dc'},{k:'treli',s:397.5,D:.4,cor:'#e9e6de'},{k:'salip',s:402,D:20,cor:'#e9e4d8',F:[[0,4.25,10,1.35,.9],[0,5.75,10,1.2,.35]]},{k:'tst',s:412.5,D:24,cor:'#e2e1e2',F:[[0,0,30,9.5,1.1]]},{k:'tmc',s:443,D:20,cor:'#e58a22',F:[[.3,.35,11.7,2,1.1]]},{k:'corre',s:455.4,D:22,cor:'#ece9e2',F:[[7.4,.7,3.6,1.1,.2]]},
   {k:'murocz',s:201.4,q:1,D:6},{k:'ataca',s:432.5,q:1,D:14,cor:'#26282a',F:[[0,0,17,3.05,.4]]},{k:'panor',s:460.6,q:1,D:12,F:[[0,0,11,2.3,.5]]},{k:'sacad',s:474,q:1,cor:'#d2a94e'}];
 const CR=RUAS.flo;
-const GR=[[330,(w,B,I,r)=>{rotatoria(w,B,I,r);voltaDaPraca(w,B,I,r)},382],[262,igreja,296],[366,aridelco,406],
+const GR=[[330,(w,B,I,r)=>{rotatoria(w,B,I,r);voltaDaPraca(w,B,I,r)},382],[262,igreja,296],[466.6,carvel,488],[498.5,postoCecilia,522],[366,aridelco,406],
  [104,(w0,B)=>{const f=w0.quadro(111),q=-1;caixa(w0,B,104,14,q,L,14,-1.5,11.6,'#dc9a2a');base(w0,B,104,14,q,L,14);frente(B,f,q,L-.02,14,-.6,3.9,0x3c5f8f);face(B,'amarp',f.pt(-L+.02,3.95,-7),f.F.clone(),f.R.clone(),[],[0,0,14,7.5]);for(const a of[-4,.2,4.4])jan(B,f,q,L-.03,a,.3,3,2.7,0x20262b);B.reb.geo(new T.BoxGeometry(1.3,.3,14.4),f.m(-L+.5,3.8),0x2f4d78)}],
  [141,(w0,B,I)=>{muro(w0,B,141,187,-1,L,2.3,0xffffff,'tij');for(const[s,c]of[[150,0xd9b06a],[170,0xb9aea0]]){const f=w0.quadro(s);B.par.geo(new T.BoxGeometry(9,3.4,13),f.m(-23,1.4),c);telhado(B,f,-1,18.4,9.2,13,3.1,1.6)}I.oi.push(w0.quadro(160).m(-18,0,0,1,1.1))},187],
  [201.4,(w0,B,I)=>{muro(w0,B,201.4,224,-1,L,1.6,0xa59a8c);const f=w0.quadro(212);B.par.geo(new T.BoxGeometry(9,3.3,18),f.m(-23.4,1.6),0xe9c878);telhado(B,f,-1,18.8,9.2,18,3.2,1.6);for(const a of[-5,0,5])jan(B,f,-1,18.86,a,1.2,1.3,1.2);for(const a of[-9,9])B.metal.geo(new T.SphereGeometry(.7,10,6,0,6.28,0,1.2),f.m(-19,5,a),0xe4e4e0)},224],
@@ -171,5 +217,5 @@ export function montaFlorips(w0,B,I,at,a,b,r){if(a>=FIM_FLO||b<-175)return;chao(
   for(const[u,l,n]of[[-60,13.2,10]])if(u>=a&&u<b){const f=w0.quadro(u);B.metal.geo(new T.CylinderGeometry(.04,.05,2.9,8),f.m(l,1.6));for(const z of[-1,1])escrito(B,f,0,l,-.06*z,2.5,1.7,.5,n,z)}
   for(const u of[60,240,420])if(u>=a&&u<b)redonda(B,w0.quadro(u),12.9,0,2.6);for(const u of[120,440])if(u>=a&&u<b)redonda(B,w0.quadro(u),-12.9,0,2.6,0,-1);
   // carros, motos e gente
-  for(let u=Math.ceil(a/6.2)*6.2;u<b;u+=6.2){if(u>704||SEM(u))continue;for(const q of[-1,1]){const mv=u>375||u>220&&u<300;if(r()<(mv?.62:.36)){const f=w0.quadro(u+2),t=r();if(t<.3&&mv)for(let i=0;i<4;i++)I.moto.push(f.m(q*11.3,.05,i*.95-1.4,1.571*q+(r()-.5)*.4,1));else I[t<.74?'hatch':t<.92?'picape':'van'].push(f.m(q*11.1,.05,0,(q>0?Math.PI:0)+(r()-.5)*.04,1.05))}if(r()<(mv?.4:.18))I['gente'+(1+(r()*4|0))].push(w0.quadro(u+r()*5).m(q*(13.3+r()),.24,0,r()<.5?0:Math.PI,1))}}
+  for(let u=Math.ceil(a/6.2)*6.2;u<b;u+=6.2){if(u>704||SEM(u))continue;for(const q of[-1,1]){if(q<0&&u>680)continue;const mv=u>375||u>220&&u<300;if(r()<(mv?.62:.36)&&!(q<0&&u>495&&u<519)){const f=w0.quadro(u+2),t=r(),cv=q<0&&(u>471&&u<478||u>643&&u<685);if(t<.3&&mv)for(let i=0;i<4;i++)(cv?[]:I.moto).push(f.m(q*11.3,.05,i*.95-1.4,1.571*q+(r()-.5)*.4,1));else(cv?[]:I[t<.74?'hatch':t<.92?'picape':'van']).push(f.m(q*11.1,.05,0,(q>0?Math.PI:0)+(r()-.5)*.04,1.05))}if(r()<(mv?.4:.18))I['gente'+(1+(r()*4|0))].push(w0.quadro(u+r()*5).m(q*(13.3+r()),.24,0,r()<.5?0:Math.PI,1))}}
   if(w0.p.relevo)fundo(w0,B,I,a,b,r,46,6,s=>Math.abs(s-ROT)<92||s>470);if(w0.f.mer!=null)montaMerc0(w0,B,I,at,a,b,r)}
