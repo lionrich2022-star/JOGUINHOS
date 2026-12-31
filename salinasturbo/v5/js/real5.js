@@ -8,6 +8,7 @@ import {casaCor,pratoCheio,quadraMercado,ruaAilton} from './casacor.js';
 import {lojasFlo2} from './lojasflo2.js';
 import {lojasFlo} from './lojasflo.js';
 import {esquinaRural} from './esquinas.js';
+import {fundoMercado} from './largo.js';
 import * as F3 from './real3.js';
 import {V,M4,UP,Qd,jan,frente,muro,telhado,casas,fundo,moitas,banco,base,preso,redonda} from './real3.js';
 const L0=10.95,LF=15.1,PI=Math.PI,G=v=>v*PI/180,F={...F3,caixa};
@@ -62,24 +63,18 @@ const CB=0xdcbcab,TE=0xa5613a;
 function painel(B,f,l,w,H,c,q){B.liso.quad(f.pt(l-.32*-q,.1,-w/2),f.pt(l-.32*-q,.1,w/2),f.pt(l-.32*-q,H,w/2),f.pt(l-.32*-q,H,-w/2),f.R.clone().multiplyScalar(-q),undefined,0x33211c);const n=Math.max(1,Math.round(w/2)),p=w/n;for(let i=0;i<n;i++)B.par.geo(new T.BoxGeometry(.5,H-.7,p*.8),f.m(l,H/2+.35,-w/2+p*(i+.5)),c);B.par.geo(new T.BoxGeometry(.6,.45,w),f.m(l,H-.1),c);B.par.geo(new T.BoxGeometry(.56,.7,w),f.m(l,.45),0xc2a392)}
 function largo(w0,B,I,r){const w=reto(w0,0),det=w0.det>1;
   // o chao do largo e a rua que segue por tras do Mercado
-  lote(w0,B,w,'hexR',-12.3,31.7,0,62,.035);
+  lote(w0,B,w,'hexR',-12.3,31.7,0,51,.035);lote(w0,B,w,'asf',-12.3,31.7,51,62,.035);
   for(let d=0;d<78;d+=6){const A=w.quadro(d),D=w.quadro(d+6);B.calc.quad(A.pt(-LF,.24),D.pt(-LF,.24),D.pt(-12.2,.24),A.pt(-12.2,.24),UP,[0,d/3,.95,d/3+2]);B.reb.quad(A.pt(-12.2,.03),D.pt(-12.2,.03),D.pt(-12.2,.24),A.pt(-12.2,.24),A.R.clone(),[0,0,.5,.03],0xd9d4c8)}
-  quadraMercado(w,B,I);
+  quadraMercado(w,B,I,false);
   fecha(w0,B,[[3.6,6.4],[8.6,6.4],[13.6,6.4],[18.4,6]],-1);
-  // ilha com a tenda vermelha e a arvore
-  const f=w.quadro(38);for(let d=24;d<50;d+=3)for(let l=-3;l<22;l+=3){const P=w.quadro(d+1.5).pt(l+1.5,0),g=w0.p1.perto(P.x,P.z).d;if(g<10.6||l<-3+(d-24)*.0||l>22-(50-d)*.2||d>49)continue;const A=w.quadro(d),D=w.quadro(d+3);B.hexR.quad(A.pt(l,.2),D.pt(l,.2),D.pt(l+3,.2),A.pt(l+3,.2),UP,[.03,d/15,.23,(d+3)/15])}
-  {const t=w.quadro(37.5),l=5;for(const x of[-1.9,1.9])for(const z of[-1.9,1.9])B.liso.geo(new T.BoxGeometry(.1,2.9,.1),t.m(l+x,1.6,z),0xb9bdc0);for(const[x,z,a,b]of[[0,-1.95,3.9,.06],[0,1.95,3.9,.06],[-1.95,0,.06,3.9]])B.liso.geo(new T.BoxGeometry(a,2.2,b),t.m(l+x,1.3,z),0xd4471f);B.liso.geo(new T.BoxGeometry(4,.35,4),t.m(l,2.85),0xc42a1a);B.liso.geo(new T.ConeGeometry(2.86,1.3,4).rotateY(PI/4),t.m(l,3.65),0xc42a1a)}
-  I.oi.push(f.m(0,.2,0,1,1.5),f.m(12.5,.2,2,2,1.15));B.liso.geo(new T.BoxGeometry(.06,2.6,.8),w.quadro(27).m(1.6,1.7,0,1),0xd8302a);for(let i=0;i<4;i++)I['gente'+(1+i)].push(f.m(3+i*2.2,.22,-4+r()*2,r()*6,1));
+  fundoMercado(w0,w,B,I,r,{lote,Qd,chaoEm});
   // paredao do Mercado visto do largo, com o painel marrom na ponta
   const m=Qd(w.quadro(62).pt(52,0),w.quadro(62).e.h-PI/2);// corre para a esquerda de quem chega
-  for(let x=-54;x<56;x+=4){const g=Qd(m.pt(0,0,x+2),m.e.h),k=x<-2;painel(B,g,0,4,k&&Math.round(x/4)%3!=1?7.6:7,k?(Math.round(x/4)%3!=1?TE:CB):CB,1)}
-  B.par.geo(new T.BoxGeometry(1.1,8.6,3.4),m.m(.4,4.3,-29),0xe3cdb8);B.par.geo(new T.CylinderGeometry(1.7,1.7,1.1,20).rotateZ(PI/2),m.m(.4,8.6,-29),0xe3cdb8);
   // telhado: o Mercado e um triangulo
-  {const P=[m.pt(1,7,55),m.pt(1,7,-53)],u=reto(w0,200),X=u.quadro(330).pt(-24,0);X.y=m.P.y+7;const n=9;for(let i=0;i<n;i++){const t=i/n,k=(i+1)/n,A=P[0].clone().lerp(P[1],t),D=P[0].clone().lerp(P[1],k);B.metal.quad(A,D,D.clone().lerp(X,.86),A.clone().lerp(X,.86),UP,[0,0,4,1],0xc9cdce)}}
+  {const P=[m.pt(1,5.2,55),m.pt(1,5.2,-53)],u=reto(w0,200),X=u.quadro(330).pt(-24,0);X.y=m.P.y+5.2;const n=9;for(let i=0;i<n;i++){const t=i/n,k=(i+1)/n,A=P[0].clone().lerp(P[1],t),D=P[0].clone().lerp(P[1],k);B.metal.quad(A,D,D.clone().lerp(X,.86),A.clone().lerp(X,.86),UP,[0,0,4,1],0xc9cdce)}}
   // cobertura das motos e estacionamento
   lote(w0,B,w,'asf',31.7,122,4,62,.035);
-  for(const[x,W]of[[-14,22],[-40,20]]){const g=Qd(m.pt(-3.4,0,x),m.e.h);B.metal.geo(new T.BoxGeometry(6,.14,W),g.m(0,3.1),0x6f7377);for(let a=-W/2+.5;a<=W/2;a+=(W-1)/4){B.liso.geo(new T.BoxGeometry(.12,3,.12),g.m(-2.6,1.5,a),0x4a3a30);B.liso.geo(new T.BoxGeometry(5.6,.12,.1),g.m(0,2.85,a),0x5b4636)}for(let i=0;i<W-2;i++)if(r()<.8)I.moto.push(g.m(.4,.05,-W/2+1+i,(r()-.5)*.3+1.57,1))}
-  for(const l of[12,18.4,29,35.4])for(let x=-50;x<40;x+=2.75){const P=m.pt(-l,0,x),g=w0.p1.perto(P.x,P.z);if(g.d<13.6||g.lat>0||r()<.14)continue;P.y=chaoEm(w0,P.x,P.z);const k=r();I[k<.72?'hatch':k<.93?'picape':'van'].push(Qd(P,m.e.h).m(0,.05,x,PI/2+(l>25?PI:0)+(r()-.5)*.05,1.05))}
+  for(const l of[6,12,18.4,29])for(let x=-66;x<-44;x+=2.75){const P=m.pt(-l,0,x),g=w0.p1.perto(P.x,P.z);if(g.d<13.6||g.lat>0||r()<.14)continue;P.y=chaoEm(w0,P.x,P.z);const k=r();I[k<.72?'hatch':k<.93?'picape':'van'].push(Qd(P,m.e.h).m(0,.05,x,PI/2+(l>25?PI:0)+(r()-.5)*.05,1.05))}
   // calcada, arvores e placas na beira do estacionamento
   oitis(w0,I,-1,74,106,8,9.2,1.05,r);{const g=w0.quadro(74);B.metal.geo(new T.CylinderGeometry(.04,.05,2.9,8),g.m(-8.2,1.5));redonda(B,g,-8.2,.4,2.5,0,-1)}
   for(const s of[56,66,81,92])I['gente'+(1+(r()*4|0))].push(w0.quadro(s).m(-9.6,.24,0,r()*6,1))}
